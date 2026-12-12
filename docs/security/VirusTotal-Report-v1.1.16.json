@@ -1,0 +1,43 @@
+{
+    "schema_version":  1,
+    "application":  "ESP32 Coder",
+    "version":  "1.1.16",
+    "release_tag":  "v1.1.16",
+    "audit_session_utc":  "2026-12-12T14:43:50Z",
+    "audit_session_id":  "94cfe0d9fd4f4ecb9c147155fabb06f0",
+    "filename":  "esp32coder.exe",
+    "sha256":  "531c72e7b0e59283547d08c3c547ac826e803a092c7ee8e21e9a8dad03456034",
+    "zip_filename":  "ESP32-Coder-1.1.16.zip",
+    "zip_sha256":  "660b438f4c523f1346b988ba1928081dd8b5dc8ecac30961dc72cdef8505c92a",
+    "windows_authenticode":  {
+                                 "verified":  false,
+                                 "status":  "not_signed",
+                                 "signer":  null
+                             },
+    "updater_ed25519_verified":  true,
+    "virustotal":  {
+                       "filename":  "esp32coder.exe",
+                       "sha256":  "531c72e7b0e59283547d08c3c547ac826e803a092c7ee8e21e9a8dad03456034",
+                       "scan_utc":  "2026-12-12T14:45:46Z",
+                       "malicious":  0,
+                       "suspicious":  0,
+                       "completed_engines":  62,
+                       "total_engines":  73,
+                       "coverage_status":  "partial",
+                       "url":  "https://www.virustotal.com/gui/file/531c72e7b0e59283547d08c3c547ac826e803a092c7ee8e21e9a8dad03456034/detection",
+                       "disclaimer":  "No detections is not a guarantee of security."
+                   },
+    "virustotal_zip":  {
+                           "filename":  "ESP32-Coder-1.1.16.zip",
+                           "sha256":  "660b438f4c523f1346b988ba1928081dd8b5dc8ecac30961dc72cdef8505c92a",
+                           "scan_utc":  "2026-12-12T14:51:13Z",
+                           "malicious":  0,
+                           "suspicious":  0,
+                           "completed_engines":  63,
+                           "total_engines":  73,
+                           "coverage_status":  "partial",
+                           "url":  "https://www.virustotal.com/gui/file/660b438f4c523f1346b988ba1928081dd8b5dc8ecac30961dc72cdef8505c92a/detection",
+                           "disclaimer":  "No detections is not a guarantee of security."
+                       },
+    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.16"
+}
