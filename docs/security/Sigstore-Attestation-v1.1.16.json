@@ -1,0 +1,17 @@
+{
+    "schema_version":  1,
+    "verified":  true,
+    "release_tag":  "v1.1.16",
+    "audit_session_utc":  "2026-12-12T14:43:50Z",
+    "audit_session_id":  "94cfe0d9fd4f4ecb9c147155fabb06f0",
+    "verification_completed_utc":  "2026-12-12T20:17:45Z",
+    "filename":  "esp32coder.exe",
+    "sha256":  "531c72e7b0e59283547d08c3c547ac826e803a092c7ee8e21e9a8dad03456034",
+    "zip_filename":  "ESP32-Coder-1.1.16.zip",
+    "zip_sha256":  "660b438f4c523f1346b988ba1928081dd8b5dc8ecac30961dc72cdef8505c92a",
+    "workflow":  "RAAMVZ/ESP32-Coder/.github/workflows/esp32-coder-release-attestation.yml",
+    "workflow_run_url":  "https://github.com/RAAMVZ/ESP32-Coder/actions/runs/49021241497",
+    "bundle_url":  "https://github.com/RAAMVZ/ESP32-Coder/releases/download/v1.1.16/ESP32-Coder-v1.1.16.sigstore.json",
+    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.16",
+    "scope":  "Released EXE and ZIP file digests; not a GitHub source build or malware-free certification."
+}
