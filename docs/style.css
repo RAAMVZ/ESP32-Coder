@@ -2673,7 +2673,7 @@ html.feed-page .trust-badge.is-verified .trust-check{display:block}
 .brand{align-items:center;justify-content:center;}
 .brand img.brand-logo-full{
   display:block;object-fit:contain;object-position:center;
-  background:#000;padding:4px 8px;border-radius:10px;box-shadow:none;
+  background:#000;padding:4px;border-radius:10px;box-shadow:none;
 }
 #shared-projects{scroll-margin-top:calc(var(--header-h, 88px) + 1rem);}
 
