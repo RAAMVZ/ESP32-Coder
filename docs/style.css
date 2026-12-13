@@ -2669,19 +2669,13 @@ html.feed-page .trust-badge.is-verified .trust-check{display:block}
   color:#ffffff;
 }
 
-/* v1.1.12: center the white ESP32 wordmark inside its dark logo plate.
-   The plate itself stays left-aligned in the site header. */
+/* Transparent wordmark artwork for the light site header. */
 .brand{align-items:center;justify-content:center;}
 .brand img.brand-logo-full{
-  display:block;box-sizing:border-box;
-  object-fit:contain;object-position:center center;
-  background:#090e13;
-  padding:7px 11px;
-  border-radius:10px;
+  display:block;object-fit:contain;object-position:center;
+  background:none;padding:0;border-radius:0;box-shadow:none;
 }
-@media(max-width:680px){
-  .brand img.brand-logo-full{padding:5px 8px;border-radius:8px;}
-}
+#shared-projects{scroll-margin-top:calc(var(--header-h, 88px) + 1rem);}
 
 /* FAQ dark reverse: enforce white lettering over global typography overrides. */
 html body .faq-grid details[open] summary,
