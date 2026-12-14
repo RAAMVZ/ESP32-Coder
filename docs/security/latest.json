@@ -1,14 +1,14 @@
 {
     "schema_version":  1,
     "application":  "ESP32 Coder",
-    "version":  "1.1.17",
-    "release_tag":  "v1.1.17",
-    "audit_session_utc":  "2026-12-13T21:55:39Z",
-    "audit_session_id":  "b45ad334b24b4fe8a8f16a8ac4bdcc48",
+    "version":  "1.1.18",
+    "release_tag":  "v1.1.18",
+    "audit_session_utc":  "2026-12-14T06:15:41Z",
+    "audit_session_id":  "91211d194aa547cdba8d38b42fc78d7a",
     "filename":  "esp32coder.exe",
-    "sha256":  "bc598d1fc5630c2d80733c1fb3628f0f4025fe115c18b5395679501a232cacc2",
-    "zip_filename":  "ESP32-Coder-1.1.17.zip",
-    "zip_sha256":  "ccf24dee7752ab02261c65800dbb6cce3cd3d14d4ff9a5dd047590d98ed3a37a",
+    "sha256":  "c432f2e4402260c9214ee3d4714ef634fff2682081075a7cf747df123820785f",
+    "zip_filename":  "ESP32-Coder-1.1.18.zip",
+    "zip_sha256":  "10ebfee194f2c7232918056dcc6478304bc3375812538c0b47d1fdde9d843f41",
     "windows_authenticode":  {
                                  "verified":  false,
                                  "status":  "not_signed",
@@ -17,27 +17,27 @@
     "updater_ed25519_verified":  true,
     "virustotal":  {
                        "filename":  "esp32coder.exe",
-                       "sha256":  "bc598d1fc5630c2d80733c1fb3628f0f4025fe115c18b5395679501a232cacc2",
-                       "scan_utc":  "2026-12-13T21:56:39Z",
+                       "sha256":  "c432f2e4402260c9214ee3d4714ef634fff2682081075a7cf747df123820785f",
+                       "scan_utc":  "2026-12-14T06:16:29Z",
                        "malicious":  0,
                        "suspicious":  0,
                        "completed_engines":  65,
                        "total_engines":  73,
                        "coverage_status":  "partial",
-                       "url":  "https://www.virustotal.com/gui/file/bc598d1fc5630c2d80733c1fb3628f0f4025fe115c18b5395679501a232cacc2/detection",
+                       "url":  "https://www.virustotal.com/gui/file/c432f2e4402260c9214ee3d4714ef634fff2682081075a7cf747df123820785f/detection",
                        "disclaimer":  "No detections is not a guarantee of security."
                    },
     "virustotal_zip":  {
-                           "filename":  "ESP32-Coder-1.1.17.zip",
-                           "sha256":  "ccf24dee7752ab02261c65800dbb6cce3cd3d14d4ff9a5dd047590d98ed3a37a",
-                           "scan_utc":  "2026-12-13T21:59:49Z",
+                           "filename":  "ESP32-Coder-1.1.18.zip",
+                           "sha256":  "10ebfee194f2c7232918056dcc6478304bc3375812538c0b47d1fdde9d843f41",
+                           "scan_utc":  "2026-12-14T06:21:22Z",
                            "malicious":  0,
                            "suspicious":  0,
-                           "completed_engines":  62,
+                           "completed_engines":  61,
                            "total_engines":  73,
                            "coverage_status":  "partial",
-                           "url":  "https://www.virustotal.com/gui/file/ccf24dee7752ab02261c65800dbb6cce3cd3d14d4ff9a5dd047590d98ed3a37a/detection",
+                           "url":  "https://www.virustotal.com/gui/file/10ebfee194f2c7232918056dcc6478304bc3375812538c0b47d1fdde9d843f41/detection",
                            "disclaimer":  "No detections is not a guarantee of security."
                        },
-    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.17"
+    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.18"
 }
