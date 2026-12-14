@@ -3,19 +3,19 @@
 <html lang="ru"><head>
 <meta charset="utf-8"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ESP32 Coder — документация: импорт Arduino-библиотек, libs и сборка</title>
-<meta name="description" content="Подробная инструкция ESP32 Coder: импорт библиотек Arduino IDE в папку libs, автоматическое удаление неиспользуемых после первой успешной сборки, новые проекты, компиляция и прошивка ESP32.">
+<title>ESP32 Coder — документация по MicroPython и Arduino C++</title>
+<meta name="description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ESP32 Coder">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="ESP32 Coder — документация: импорт Arduino-библиотек, libs и сборка">
-<meta property="og:description" content="Подробная инструкция ESP32 Coder: импорт библиотек Arduino IDE в папку libs, автоматическое удаление неиспользуемых после первой успешной сборки, новые проекты, компиляция и прошивка ESP32.">
+<meta property="og:title" content="ESP32 Coder — документация по MicroPython и Arduino C++">
+<meta property="og:description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/docs-ru.html">
 <meta property="og:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ESP32 Coder — документация: импорт Arduino-библиотек, libs и сборка">
-<meta name="twitter:description" content="Подробная инструкция ESP32 Coder: импорт библиотек Arduino IDE в папку libs, автоматическое удаление неиспользуемых после первой успешной сборки, новые проекты, компиляция и прошивка ESP32.">
+<meta name="twitter:title" content="ESP32 Coder — документация по MicroPython и Arduino C++">
+<meta name="twitter:description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -28,16 +28,16 @@
 <div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
 <header class="site-header"><div class="container header-inner">
 <a aria-label="ESP32 Coder" class="brand" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a>
-<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="#first-run">Начало</a><a href="#arduino">Arduino IDE</a><a href="#platformio">PlatformIO</a></nav>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="#first-run">Начало</a><a href="#arduino">Arduino IDE</a><a href="#platformio">PlatformIO</a><a href="#micropython">MicroPython</a></nav>
 <a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">Скачать ↗</a>
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Документы</span></div>
 <div class="eyebrow">РУКОВОДСТВО / ESP32 CODER <span class="wver" data-doc-version>v1.1.13</span></div>
 <h1>Начните работать <em>без лишних настроек</em></h1>
-<p>Пошаговая инструкция по первой настройке, открытию проекта ESP32 Coder и импорту из Arduino IDE и PlatformIO.</p>
+<p>Первый запуск, проекты MicroPython, импорт из Arduino IDE и PlatformIO.</p>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#troubleshooting">08 · Частые вопросы</a></aside><div class="docs-body">
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#troubleshooting">09 · Частые вопросы</a></aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / ПЕРВЫЙ ЗАПУСК</div><h2>Установка — в отдельную папку</h2>
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>ESP32 Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">последний релиз ESP32 Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev\</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>ESP32 Coder</code> целиком</strong>. В результате получится <code>C:\Dev\ESP32 Coder\</code>.</li><li>Запускайте <code>esp32coder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
@@ -155,7 +155,23 @@ monitor_speed = 115200</code></pre>
 <section class="docs-section" id="build-upload"><div class="docs-step">07 / РАБОТА С ПЛАТОЙ</div><h2>Проверка, сборка, прошивка</h2>
 <div class="docs-action-grid"><div><strong>Проверить</strong><p>Проверка проекта и зависимостей без прошивки.</p></div><div><strong>Собрать</strong><p>Компиляция и создание файла прошивки BIN.</p></div><div><strong>Загрузить</strong><p>Сборка и прошивка через выбранный COM-порт.</p></div></div>
 <p>Для диагностики используйте <strong>«Монитор и плоттер»</strong>; скорость порта должна совпадать с <code>Serial.begin(...)</code>, в примерах — <code>115200</code>.</p></section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">08 / СОВЕТЫ</div><h2>Если что-то не получается</h2>
+<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON</div><h2>Первый проект MicroPython</h2>
+<ol>
+<li>Подключите ESP32 по USB, выберите модель платы и её COM-порт в Coder. Переключите язык редактора на <strong>MicroPython</strong>.</li>
+<li>В разделе <strong>«Компоненты» → «MicroPython»</strong> при необходимости установите Python и mpremote. Если на плате ещё нет MicroPython, нажмите <strong>«Скачать прошивку .bin»</strong>, затем <strong>«Прошить .bin…»</strong> и выберите скачанный образ для своей платы. Для записи нужна установленная утилита esptool.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong>, например <code>HelloESP32</code>. Coder создаст <code>Projects/HelloESP32/main.py</code>. Вставьте код ниже в <code>main.py</code> и нажмите <kbd>Ctrl+S</kbd>.</li>
+<li>Нажмите <strong>«Запустить»</strong>. Во вкладке <strong>«Вывод»</strong> появятся три строки от <code>Hello from ESP32! 1</code> до <code>Hello from ESP32! 3</code>. Примеру достаточно платы и USB-кабеля.</li>
+<li>Для автозапуска нажмите <strong>«Копировать на плату»</strong>, пока открыт <code>main.py</code>. После копирования откройте монитор порта на <code>115200</code> бод и нажмите на плате <strong>RESET</strong> или <strong>EN</strong>. MicroPython запустит <code>/main.py</code>.</li>
+</ol>
+<pre class="docs-code"><code>from time import sleep_ms
+
+for step in range(1, 4):
+    print("Hello from ESP32!", step)
+    sleep_ms(500)</code></pre>
+<p><a href="examples/micropython/main.py" download>Скачать main.py</a></p>
+<p>Для нескольких файлов используйте <strong>«Файлы на плату»</strong>. Размещайте <code>main.py</code> в корне файловой системы ESP32, а модули — по путям, которые ожидает ваш код. Если COM-порт занят, отключите монитор порта перед запуском или копированием. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">Порядок запуска MicroPython</a>.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">09 / СОВЕТЫ</div><h2>Если что-то не получается</h2>
 <details><summary>Нет SDK или toolchain</summary><p>Выберите нужную плату и откройте «Компоненты». Дождитесь установки для соответствующего семейства ESP32 и повторите сборку.</p></details>
 <details><summary>Импорт не видит .ino или platformio.ini</summary><p>Выбирайте корневую папку: для Arduino — каталог с главным .ino, для PlatformIO — каталог с platformio.ini.</p></details>
 <details><summary>Нет COM-порта</summary><p>Проверьте USB-кабель, драйвер USB-UART и не занят ли порт другим монитором. После подключения обновите список портов.</p></details>

@@ -3,19 +3,19 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ESP32 Coder Docs — Import Arduino Libraries, libs Cleanup &amp; Build</title>
-<meta name="description" content="ESP32 Coder guide: import Arduino IDE libraries into project-local libs, automatically remove unused libraries after the first successful build, configure new projects, compile and flash ESP32.">
+<title>ESP32 Coder Documentation — MicroPython and Arduino C++</title>
+<meta name="description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ESP32 Coder">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="ESP32 Coder Docs — Import Arduino Libraries, libs Cleanup &amp; Build">
-<meta property="og:description" content="ESP32 Coder guide: import Arduino IDE libraries into project-local libs, automatically remove unused libraries after the first successful build, configure new projects, compile and flash ESP32.">
+<meta property="og:title" content="ESP32 Coder Documentation — MicroPython and Arduino C++">
+<meta property="og:description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/docs-en.html">
 <meta property="og:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ESP32 Coder Docs — Import Arduino Libraries, libs Cleanup &amp; Build">
-<meta name="twitter:description" content="ESP32 Coder guide: import Arduino IDE libraries into project-local libs, automatically remove unused libraries after the first successful build, configure new projects, compile and flash ESP32.">
+<meta name="twitter:title" content="ESP32 Coder Documentation — MicroPython and Arduino C++">
+<meta name="twitter:description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -28,16 +28,16 @@
 <div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
 <header class="site-header"><div class="container header-inner">
 <a aria-label="ESP32 Coder" class="brand" href="en.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a>
-<nav aria-label="Navigation" class="main-nav docs-top-nav"><a href="en.html">Home</a><a href="#first-run">Quick start</a><a href="#arduino">Arduino IDE</a><a href="#platformio">PlatformIO</a></nav>
+<nav aria-label="Navigation" class="main-nav docs-top-nav"><a href="en.html">Home</a><a href="#first-run">Quick start</a><a href="#arduino">Arduino IDE</a><a href="#platformio">PlatformIO</a><a href="#micropython">MicroPython</a></nav>
 <a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">Download ↗</a>
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="en.html">Home</a><span>/</span><span>Docs</span></div>
 <div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.13</span></div>
 <h1>Get started <em>without a complex setup</em></h1>
-<p>A practical guide to first launch, native ESP32 Coder projects, and importing Arduino IDE and PlatformIO projects.</p>
+<p>First launch, MicroPython projects, and importing Arduino IDE and PlatformIO projects.</p>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">ON THIS PAGE</div><a href="#install">01 · Install</a><a href="#first-run">02 · First launch</a><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Import &amp; clean libs</a><a href="#build-upload">07 · Build &amp; flash</a><a href="#troubleshooting">08 · Troubleshooting</a></aside><div class="docs-body">
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">ON THIS PAGE</div><a href="#install">01 · Install</a><a href="#first-run">02 · First launch</a><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Import &amp; clean libs</a><a href="#build-upload">07 · Build &amp; flash</a><a href="#micropython">08 · MicroPython project</a><a href="#troubleshooting">09 · Troubleshooting</a></aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / INSTALLATION</div><h2>Run from a dedicated folder</h2>
 <div class="docs-notice"><strong>We recommend downloading the ZIP archive containing the <code>ESP32 Coder</code> folder.</strong> On the <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">latest GitHub release page</a>, choose the ZIP file. The separate <code>.exe</code> release asset is intended for automatic updates. Never run the app directly from the archive or a temporary directory: components, caches, projects, and settings need a permanent writable folder.</div>
 <ol><li>Open the <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">latest ESP32 Coder release</a> and download the <strong>ZIP archive</strong>.</li><li>Create a permanent parent folder, such as <code>C:\Dev\</code>, preferably outside OneDrive.</li><li>Extract the complete <strong><code>ESP32 Coder</code> folder</strong> from the ZIP into it. The app will be at <code>C:\Dev\ESP32 Coder\</code>.</li><li>Run <code>esp32coder.exe</code> from that folder. Keep the entire working directory together; the standalone EXE release asset is reserved for the automatic update workflow.</li></ol>
@@ -155,7 +155,23 @@ monitor_speed = 115200</code></pre>
 <section class="docs-section" id="build-upload"><div class="docs-step">07 / DEVICE WORKFLOW</div><h2>Check, build and flash</h2>
 <div class="docs-action-grid"><div><strong>Check</strong><p>Inspect project configuration and dependencies without flashing.</p></div><div><strong>Build</strong><p>Compile and generate a firmware BIN.</p></div><div><strong>Upload</strong><p>Build and flash using the selected COM port.</p></div></div>
 <p>For debugging, open <strong>Serial Monitor and Plotter</strong>. Match its baud rate to <code>Serial.begin(...)</code>; these examples use <code>115200</code>.</p></section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">08 / TROUBLESHOOTING</div><h2>Common questions</h2>
+<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON</div><h2>Your first MicroPython project</h2>
+<ol>
+<li>Connect your ESP32 over USB, select the board and its COM port in Coder, and switch the editor language to <strong>MicroPython</strong>.</li>
+<li>In <strong>Components → MicroPython</strong>, install Python and mpremote if needed. If the board needs MicroPython firmware, click <strong>Download firmware .bin</strong>, then <strong>Flash .bin…</strong> and select the image for your board. Flashing requires esptool.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New Project</strong> and enter a name such as <code>HelloESP32</code>. Coder creates <code>Projects/HelloESP32/main.py</code>. Paste the example below into <code>main.py</code> and press <kbd>Ctrl+S</kbd>.</li>
+<li>Click <strong>Run</strong>. Look for three lines in <strong>Output</strong>, from <code>Hello from ESP32! 1</code> through <code>Hello from ESP32! 3</code>. All you need for this example is the board and a USB cable.</li>
+<li>To run it at boot, keep <code>main.py</code> open and click <strong>Copy to board</strong>. After copying, open the serial monitor at <code>115200</code> baud and press <strong>RESET</strong> or <strong>EN</strong> on the board. MicroPython runs <code>/main.py</code>.</li>
+</ol>
+<pre class="docs-code"><code>from time import sleep_ms
+
+for step in range(1, 4):
+    print("Hello from ESP32!", step)
+    sleep_ms(500)</code></pre>
+<p><a href="examples/micropython/main.py" download>Download main.py</a></p>
+<p>Use <strong>Files to board</strong> for multiple files. Place <code>main.py</code> in the root of the ESP32 filesystem and upload modules where your code expects them. If the COM port is busy, disconnect the serial monitor before running or copying files. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">MicroPython boot sequence</a>.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">09 / TROUBLESHOOTING</div><h2>Common questions</h2>
 <details><summary>SDK or toolchain missing</summary><p>Select your target board and open Components. Install the correct package for that ESP32 family, then retry the build.</p></details>
 <details><summary>Importer cannot find .ino or platformio.ini</summary><p>Select the project root: a folder containing the main .ino for Arduino IDE or platformio.ini for PlatformIO.</p></details>
 <details><summary>COM port missing</summary><p>Check the USB cable, USB-UART driver and whether another serial monitor has claimed the port. Refresh the port list.</p></details>

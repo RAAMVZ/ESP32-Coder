@@ -1,4 +1,3 @@
-https://raamvz.github.io/ESP32-Coder/
 https://raamvz.github.io/ESP32-Coder/ru.html
 https://raamvz.github.io/ESP32-Coder/en.html
 https://raamvz.github.io/ESP32-Coder/docs-ru.html
