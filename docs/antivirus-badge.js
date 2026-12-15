@@ -35,7 +35,7 @@
       return response.ok ? response.json() : null;
     };
     const report = await fetchJson('latest');
-    if (!report || report.schema_version !== 3 || report.status !== 'passed' ||
+    if (!report || ![3, 4].includes(report.schema_version) || report.status !== 'passed' ||
         report.application !== 'ESP32 Coder' || report.release_tag !== current ||
         report.version !== current.slice(1) || report.filename !== 'esp32coder.exe' ||
         report.zip_filename !== 'ESP32-Coder-' + report.version + '.zip' ||
@@ -43,7 +43,7 @@
         report.github_release !== releaseBase + current || report.updater_ed25519_verified !== true ||
         typeof report.windows_authenticode?.verified !== 'boolean') return null;
 
-    for (const provider of Object.keys(providers)) {
+    for (const provider of (report.schema_version === 4 ? ["microsoft_defender"] : Object.keys(providers))) {
       if (!validEvidence(report.scans?.[provider]?.exe, provider, report.filename, report.sha256) ||
           !validEvidence(report.scans?.[provider]?.zip, provider, report.zip_filename, report.zip_sha256)) return null;
     }
