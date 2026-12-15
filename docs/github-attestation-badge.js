@@ -12,23 +12,15 @@
   const workflow = repository + '/.github/workflows/esp32-coder-release-attestation.yml';
   (async () => {
     try {
-      const [vr, ar] = await Promise.all([
-        fetch('./security/latest.json?cacheBust='+Date.now(), {cache:'no-store'}),
+      const [report, ar] = await Promise.all([
+        window.loadAntivirusReport(),
         fetch('./security/attestation.json?cacheBust='+Date.now(), {cache:'no-store'})
       ]);
-      if (!vr.ok || !ar.ok) return;
-      const report = await vr.json();
+      if (!report || !ar.ok) return;
       const proof = await ar.json();
       const current = window.ESP32_SITE_CONFIG && window.ESP32_SITE_CONFIG.publishedVersion;
       if (!/^v\d+\.\d+\.\d+$/.test(current || '') || report.release_tag !== current || proof.release_tag !== current) return;
-      // A completed Codex report for this release must refer to the same bytes.
-      const cr = await fetch('./security/ai-latest.json?cacheBust='+Date.now(), {cache:'no-store'});
-      if (cr.ok) {
-        const codex = await cr.json();
-        if (codex.schema_version === 2 && codex.provider === 'OpenAI Codex CLI' && codex.status === 'completed' &&
-            (codex.release_tag !== current || codex.exe_sha256 !== report.sha256 || codex.zip_sha256 !== report.zip_sha256)) return;
-      }
-      if (!report || !proof || report.schema_version !== 1 || proof.schema_version !== 1 ||
+      if (!proof || proof.schema_version !== 1 ||
           proof.verified !== true ||
           !/^v\d+\.\d+\.\d+$/.test(report.release_tag || '') ||
           proof.release_tag !== report.release_tag ||
@@ -40,8 +32,6 @@
           report.github_release !== gh + '/releases/tag/' + report.release_tag ||
           report.github_release !== proof.github_release ||
           report.updater_ed25519_verified !== true ||
-          !report.virustotal || report.virustotal.malicious !== 0 ||
-          report.virustotal.suspicious !== 0 ||
           proof.workflow !== workflow ||
           proof.bundle_url !== gh + '/releases/download/' + report.release_tag +
                   '/ESP32-Coder-' + report.release_tag + '.sigstore.json' ||
