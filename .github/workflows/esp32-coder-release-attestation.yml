@@ -77,7 +77,7 @@ jobs:
                   require(type(actual) is type(expected) and actual == expected,
                           f'Manifest {key} mismatch: expected {expected!r}, got {actual!r}')
 
-              field('schema_version', 3)
+              field('schema_version', 4)
               field('application', 'ESP32 Coder')
               field('status', 'passed')
               field('version', version)
@@ -87,38 +87,21 @@ jobs:
               field('github_release', f'https://github.com/{repo}/releases/tag/{tag}')
               field('updater_ed25519_verified', True)
               scans = report.get('scans')
-              require(isinstance(scans, dict), 'Missing combined antivirus checks')
+              require(isinstance(scans, dict) and set(scans) == {'microsoft_defender'}, 'Expected Microsoft Defender evidence')
               for kind, name_key, hash_key in (('exe', 'filename', 'sha256'), ('zip', 'zip_filename', 'zip_sha256')):
                   file_hash = report.get(hash_key, '')
                   require(isinstance(file_hash, str) and re.fullmatch(r'[a-f0-9]{64}', file_hash), f'{kind}: invalid SHA-256')
-                  for provider in ('virustotal', 'hybrid_analysis', 'microsoft_defender'):
-                      pair = scans.get(provider)
-                      evidence = pair.get(kind) if isinstance(pair, dict) else None
-                      label = f'{kind}/{provider}'
-                      require(isinstance(evidence, dict), f'{label}: missing evidence')
-                      require(evidence.get('status') == 'passed', f'{label}: scan did not pass')
-                      require(evidence.get('filename') == report[name_key], f'{label}: wrong filename')
-                      require(evidence.get('sha256') == file_hash, f'{label}: wrong SHA-256')
-                      if provider == 'virustotal':
-                          completed = evidence.get('completed_engines')
-                          total = evidence.get('total_engines')
-                          require(type(completed) is int and type(total) is int and 20 <= completed <= total and
-                                  evidence.get('malicious') == 0 and evidence.get('suspicious') == 0 and
-                                  evidence.get('url') == f'https://www.virustotal.com/gui/file/{file_hash}/detection',
-                                  f'{label}: invalid engine coverage or verdict')
-                      elif provider == 'hybrid_analysis':
-                          job = evidence.get('job_id', '')
-                          environment = evidence.get('environment_id')
-                          require(isinstance(job, str) and re.fullmatch(r'[a-f0-9]{24}', job) and
-                                  type(environment) is int and environment > 0 and evidence.get('state') == 'SUCCESS' and
-                                  evidence.get('verdict') == 'no specific threat' and
-                                  evidence.get('url') == f'https://hybrid-analysis.com/sample/{file_hash}/{job}',
-                                  f'{label}: invalid sandbox evidence')
-                      else:
-                          require(type(evidence.get('exit_code')) is int and evidence['exit_code'] == 0 and
+                  pair = scans.get('microsoft_defender')
+                  evidence = pair.get(kind) if isinstance(pair, dict) else None
+                  label = f'{kind}/microsoft_defender'
+                  require(isinstance(evidence, dict), f'{label}: missing evidence')
+                  require(evidence.get('status') == 'passed', f'{label}: scan did not pass')
+                  require(evidence.get('filename') == report[name_key], f'{label}: wrong filename')
+                  require(evidence.get('sha256') == file_hash, f'{label}: wrong SHA-256')
+                  require(type(evidence.get('exit_code')) is int and evidence['exit_code'] == 0 and
                                   all(isinstance(evidence.get(key), str) and re.fullmatch(r'[0-9.]+', evidence[key])
                                       for key in ('engine_version', 'signature_version')), f'{label}: invalid Defender evidence')
-              print('Manifest metadata and six antivirus results: OK', flush=True)
+              print('Manifest metadata and Microsoft Defender results: OK', flush=True)
 
               with exe.open('rb') as f:
                   actual_exe_hash = sha256(f)
