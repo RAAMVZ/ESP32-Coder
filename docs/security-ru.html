@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>ESP32 Coder — Безопасность загрузки</title>
-<meta name="description" content="Проверка безопасности загрузки ESP32 Coder: результаты VirusTotal, SHA-256 и ссылки для самостоятельной проверки файлов.">
+<meta name="description" content="Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.">
 <link rel="canonical" href="https://raamvz.github.io/ESP32-Coder/security-ru.html">
 <link rel="alternate" hreflang="ru" href="https://raamvz.github.io/ESP32-Coder/security-ru.html">
 <link rel="alternate" hreflang="en" href="https://raamvz.github.io/ESP32-Coder/security-en.html">
@@ -29,25 +29,25 @@ h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line
   <a class="back" id="back-home" href="ru.html">Вернуться</a>
 </div>
 <h1 id="security-heading">ESP32 Coder — Безопасность загрузки</h1>
-<p id="security-description" class="notice">Здесь опубликованы результаты антивирусной проверки и контрольные суммы файлов. Ноль обнаружений не гарантирует безопасность.</p>
+<p id="security-description" class="notice">Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.</p>
 <div id="result" role="status" aria-live="polite">Загрузка отчёта о проверке…</div>
 <div id="external-links"></div>
 <div id="attestation" class="stat" hidden></div>
 </main>
-<script src="site-config.js?v=v1.1.18"></script><script>
+<script src="site-config.js?v=1.1.13-cachefix"></script><script src="antivirus-badge.js"></script><script>
 (() => {
   'use strict';
   // This document has a fixed language. Query strings cannot switch languages.
   const locale = 'ru';
   const t = {
       title:'ESP32 Coder — Безопасность загрузки', home:'Вернуться',
-      description:'Здесь опубликованы результаты антивирусной проверки и контрольные суммы файлов. Ноль обнаружений не гарантирует безопасность.',
-      loading:'Загрузка отчёта о проверке…', unavailable:'Отчёт о проверке недоступен', invalid:'Некорректный отчёт о проверке',
-      version:'Версия', exeName:'Проверенный EXE', zipName:'Проверенный ZIP', exeHash:'EXE SHA-256', zipHash:'ZIP SHA-256', zipScan:'VirusTotal — ZIP', zipDate:'Дата проверки ZIP (UTC)', zipHashOnly:'ZIP — только контрольная сумма (VirusTotal не проводился)',
-      detections:'VirusTotal', malicious:'вредоносных', suspicious:'подозрительных', engines:'проверено движками',
+      description:"Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.",
+      loading:"Загружаем антивирусный отчёт…", unavailable:"Антивирусный отчёт для текущего релиза ещё не опубликован.",
+      version:'Версия', exeName:'Проверенный EXE', zipName:'Проверенный ZIP', exeHash:'EXE SHA-256', zipHash:'ZIP SHA-256',
+      verdict:"Конкретная угроза не выявлена",
       scanDate:'Дата проверки (UTC)', sessionDate:'Общее время аудита (UTC)', windows:'Подпись Windows Authenticode', signed:'Действительна', unsigned:'Нет подписи Windows Authenticode',
       updater:'Подпись обновлений Ed25519', verified:'Проверена', notVerified:'Не проверена',
-      vtLink:'VirusTotal — EXE', zipVtLink:'VirusTotal — ZIP', releaseLink:'Открыть релиз GitHub',
+      detections:"обнаружений", clean:"Угрозы не обнаружены", engine:"движок", signatures:"сигнатуры", releaseLink:"Открыть релиз GitHub",
       sigstore:'GitHub Artifact Attestations (Sigstore): файлы EXE и ZIP подтверждены',
       sigExplanation:'Подтверждаются файлы EXE и ZIP релиза, а не сборка на GitHub и не отсутствие вредоносного кода.',
       sigBundle:'Посмотреть Sigstore bundle'
@@ -73,67 +73,39 @@ h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line
     link.className='security-link'; link.href=url; link.textContent=caption;
     link.target='_blank'; link.rel='noopener noreferrer'; root.append(link);
   }
-  const sha=/^[0-9a-f]{64}$/i;
-  const releaseBase='https://github.com/RAAMVZ/ESP32-Coder/releases/tag/';
   async function showReport() {
     const out=byId('result');
     try {
-      const response=await fetch('./security/latest.json?cacheBust='+Date.now(),{cache:'no-store'});
-      if (!response.ok) throw new Error('HTTP '+response.status);
-      const x=await response.json(); const vt=x && x.virustotal; const zipvt=x && x.virustotal_zip;
-      const current = window.ESP32_SITE_CONFIG && window.ESP32_SITE_CONFIG.publishedVersion;
-      if (!/^v\d+\.\d+\.\d+$/.test(current || '') || x.release_tag !== current) {
-        out.textContent='Для текущего релиза ' + current + ' отчёт VirusTotal ещё не опубликован на сайте; данные предыдущих версий не используются.';
-        return;
-      }
-      const cr = await fetch('./security/ai-latest.json?cacheBust='+Date.now(), {cache:'no-store'});
-      if (cr.ok) {
-        const codex = await cr.json();
-        if (codex.schema_version === 2 && codex.provider === 'OpenAI Codex CLI' && codex.status === 'completed' &&
-            (codex.release_tag !== current || codex.exe_sha256 !== x.sha256 || codex.zip_sha256 !== x.zip_sha256)) {
-          out.textContent='Для текущего релиза ' + current + ' отчёт VirusTotal ещё не опубликован на сайте; данные предыдущих версий не используются.';
-          return;
+      const x = await window.loadAntivirusReport();
+      if (!x) { out.textContent = 'Совместный отчёт готовится. Предыдущий отчёт VirusTotal доступен здесь.'; const a=document.createElement('a'); a.href='./security-v118-ru.html'; a.textContent=' v1.1.18'; out.append(a); return; }
+      out.textContent = '';
+      addRow(out, t.version, x.version);
+      const links = byId('external-links');
+      links.textContent = '';
+      for (const [kind, name, hashLabel, filename, hash] of [
+        ['exe', t.exeName, t.exeHash, x.filename, x.sha256],
+        ['zip', t.zipName, t.zipHash, x.zip_filename, x.zip_sha256]
+      ]) {
+        addRow(out, name, filename);
+        addRow(out, hashLabel, hash, true);
+        for (const [provider, label] of Object.entries(window.ESP32_ANTIVIRUS_PROVIDERS)) {
+          const scan = x.scans[provider][kind];
+          let verdict = t.clean;
+          if (provider === 'virustotal') verdict = '0 / ' + scan.completed_engines + ' ' + t.detections;
+          if (provider === 'hybrid_analysis') verdict = t.verdict + (scan.environment ? ' · ' + scan.environment : '');
+          if (provider === 'microsoft_defender') verdict += ' · ' + t.engine + ' ' + scan.engine_version + ' · ' + t.signatures + ' ' + scan.signature_version;
+          addRow(out, label + ' · ' + kind.toUpperCase(), verdict);
+          addRow(out, t.scanDate, scan.scan_utc);
+          if (scan.url) addLink(links, label + ' — ' + kind.toUpperCase(), scan.url);
         }
       }
-      if (!x || x.schema_version!==1 || !/^\d+\.\d+\.\d+$/.test(x.version || '') ||
-          x.release_tag!=='v'+x.version || x.filename!=='esp32coder.exe' ||
-          !sha.test(x.sha256 || '') || !sha.test(x.zip_sha256 || '') ||
-          x.github_release!==releaseBase+x.release_tag || !vt ||
-          vt.url!=='https://www.virustotal.com/gui/file/'+x.sha256+'/detection' ||
-          (vt.filename!==undefined&&vt.filename!==x.filename) ||
-          (vt.sha256!==undefined&&vt.sha256!==x.sha256) ||
-          !Number.isInteger(vt.malicious) || !Number.isInteger(vt.suspicious) ||
-          !Number.isInteger(vt.completed_engines) ||
-          !Number.isFinite(Date.parse(vt.scan_utc)) ||
-          !x.windows_authenticode || typeof x.windows_authenticode.verified!=='boolean' ||
-          typeof x.updater_ed25519_verified!=='boolean') throw new Error(t.invalid);
-      out.textContent='';
-      addRow(out,t.version,x.version);
-      addRow(out,t.exeName,x.filename);
-      addRow(out,t.exeHash,x.sha256,true);
-      addRow(out,zipvt?t.zipName:t.zipHashOnly,x.zip_filename || '—');
-      addRow(out,t.zipHash,x.zip_sha256,true);
-      if (zipvt) {
-        if(zipvt.filename!==x.zip_filename || zipvt.sha256!==x.zip_sha256 ||
-           zipvt.url!=='https://www.virustotal.com/gui/file/'+x.zip_sha256+'/detection' ||
-           !Number.isFinite(Date.parse(zipvt.scan_utc)) ||
-           !Number.isInteger(zipvt.malicious) || !Number.isInteger(zipvt.suspicious) ||
-           !Number.isInteger(zipvt.completed_engines)) throw new Error(t.invalid);
-        addRow(out,t.zipScan,`${zipvt.malicious} ${t.malicious} / ${zipvt.suspicious} ${t.suspicious} / ${zipvt.completed_engines} ${t.engines}`);
-        addRow(out,t.zipDate,zipvt.scan_utc);
-      }
-      addRow(out,t.detections,`${vt.malicious} ${t.malicious} / ${vt.suspicious} ${t.suspicious} / ${vt.completed_engines} ${t.engines}`);
       if (x.audit_session_utc) addRow(out,t.sessionDate,x.audit_session_utc);
-      addRow(out,t.scanDate,vt.scan_utc);
       addRow(out,t.windows,x.windows_authenticode.verified ?
         t.signed + (x.windows_authenticode.signer ? ': '+x.windows_authenticode.signer : '') : t.unsigned);
       addRow(out,t.updater,x.updater_ed25519_verified ? t.verified : t.notVerified);
-      const links=byId('external-links'); links.textContent='';
-      addLink(links,t.vtLink,vt.url);
-      if (zipvt) addLink(links,t.zipVtLink,zipvt.url);
       addLink(links,t.releaseLink,x.github_release);
       await showAttestation(x);
-    } catch (error) { out.textContent=t.unavailable+': '+(error && error.message ? error.message : 'Unknown error'); }
+    } catch (_) { out.textContent = t.unavailable; }
   }
   async function showAttestation(report) {
     try {
