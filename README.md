@@ -4,8 +4,8 @@
 
 ### Free portable offline IDE for ESP32 on Windows
 
-The simplicity of Arduino sketches + the power of PlatformIO projects — in one standalone app.<br>
-No VS Code, no plugins, no VPN.
+Arduino C++ and MicroPython in one standalone app, with Arduino IDE and PlatformIO project import.<br>
+No VS Code or plugins required.
 
 [![Latest release](https://img.shields.io/github/v/release/RAAMVZ/ESP32-Coder?label=release&color=2ea44f)](https://github.com/RAAMVZ/ESP32-Coder/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/RAAMVZ/ESP32-Coder/total?color=blue)](https://github.com/RAAMVZ/ESP32-Coder/releases)
@@ -30,7 +30,7 @@ No VS Code, no plugins, no VPN.
 
 | | |
 |---|---|
-| ◎ **Works offline** | No VPN needed. Fully offline once components are installed. |
+| ◎ **Works offline** | Fully offline once components are installed. A VPN may interfere with downloads and updates. |
 | ▣ **All in one app** | Editor, compiler, flasher, Serial Monitor and Plotter. |
 | ϟ **Turbo builds** | Multicore parallel compilation, persistent object cache, ccache. |
 | ◇ **Smart dependency scan** | Finds required libraries via `#include` and skips unused sources. |
@@ -43,8 +43,8 @@ No VS Code, no plugins, no VPN.
 1. Download the **ZIP archive** from the [latest release](https://github.com/RAAMVZ/ESP32-Coder/releases/latest)
    *(the separate `.exe` asset is used by the built-in updater)*.
 2. Unpack it anywhere — no installation required — and run **ESP32 Coder**.
-3. Open **Components** and install the Arduino ESP32 Core and toolchain for your chip.
-4. Create a project or import an existing one, pick your board and port, then press **Upload**.
+3. Open **Components** and install the tools for Arduino C++ or MicroPython. Shared tools include esptool and 7-Zip.
+4. Create or import a project, select your board and port, then upload firmware or transfer your MicroPython files.
 
 Want to try it right away? Grab a sample project:
 [ESP32 Smart Monitor](docs/assets/ESP32_Smart_Monitor_Coder.zip) ·
@@ -93,14 +93,14 @@ Want to try it right away? Grab a sample project:
 
 - Library Manager: install, update, pin versions, import from a folder
 - Search libraries on GitHub; detect dependencies from `#include`
-- Components Manager: Arduino ESP32 Core, SDK and toolchain for the selected chip
+- Components Manager: shared esptool and 7-Zip, Arduino ESP32 Core, SDK and toolchain, plus Python, mpremote and MicroPython firmware
 - Version check for core, SDK, tools and libraries
 </details>
 
 <details>
 <summary><b>Flashing & tools</b></summary>
 
-- Upload compiled firmware or flash a ready-made `.bin` via esptool
+- Inspect board information, including chip and flash details; upload compiled firmware or flash a ready-made `.bin` via esptool
 - Build and flash LittleFS filesystem images separately
 - Serial Monitor and graphical Plotter
 </details>
@@ -109,8 +109,8 @@ Want to try it right away? Grab a sample project:
 
 Every release is checked and signed, and the reports are public:
 
-- **[VirusTotal scan results](https://raamvz.github.io/ESP32-Coder/security-en.html)**
-- **[Sigstore build attestation](https://raamvz.github.io/ESP32-Coder/sigstore-en.html)** — proves the binary was built by GitHub Actions from this repository
+- **[Antivirus report](https://raamvz.github.io/ESP32-Coder/security-en.html)** — published scan results for the release artifacts
+- **[Sigstore build attestation](https://raamvz.github.io/ESP32-Coder/sigstore-en.html)** — verifies the identity of the published release artifacts
 - **[Code security audit](https://raamvz.github.io/ESP32-Coder/audit-en.html)**
 
 ## ❓ FAQ
