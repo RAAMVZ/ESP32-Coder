@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>ESP32 Coder — Безопасность загрузки</title>
-<meta name="description" content="Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.">
+<meta name="description" content="Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.">
 <link rel="canonical" href="https://raamvz.github.io/ESP32-Coder/security-ru.html">
 <link rel="alternate" hreflang="ru" href="https://raamvz.github.io/ESP32-Coder/security-ru.html">
 <link rel="alternate" hreflang="en" href="https://raamvz.github.io/ESP32-Coder/security-en.html">
@@ -29,19 +29,19 @@ h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line
   <a class="back" id="back-home" href="ru.html">Вернуться</a>
 </div>
 <h1 id="security-heading">ESP32 Coder — Безопасность загрузки</h1>
-<p id="security-description" class="notice">Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.</p>
+<p id="security-description" class="notice">Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.</p>
 <div id="result" role="status" aria-live="polite">Загрузка отчёта о проверке…</div>
 <div id="external-links"></div>
 <div id="attestation" class="stat" hidden></div>
 </main>
-<script src="site-config.js?v=1.1.13-cachefix"></script><script src="antivirus-badge.js"></script><script>
+<script src="site-config.js?v=v1.1.19"></script><script src="antivirus-badge.js"></script><script>
 (() => {
   'use strict';
   // This document has a fixed language. Query strings cannot switch languages.
   const locale = 'ru';
   const t = {
       title:'ESP32 Coder — Безопасность загрузки', home:'Вернуться',
-      description:"Отчёт VirusTotal, Hybrid Analysis и Microsoft Defender с SHA-256 для EXE и ZIP.",
+      description:"Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.",
       loading:"Загружаем антивирусный отчёт…", unavailable:"Антивирусный отчёт для текущего релиза ещё не опубликован.",
       version:'Версия', exeName:'Проверенный EXE', zipName:'Проверенный ZIP', exeHash:'EXE SHA-256', zipHash:'ZIP SHA-256',
       verdict:"Конкретная угроза не выявлена",
@@ -77,7 +77,7 @@ h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line
     const out=byId('result');
     try {
       const x = await window.loadAntivirusReport();
-      if (!x) { out.textContent = 'Совместный отчёт готовится. Предыдущий отчёт VirusTotal доступен здесь.'; const a=document.createElement('a'); a.href='./security-v118-ru.html'; a.textContent=' v1.1.18'; out.append(a); return; }
+      if (!x) { out.textContent = t.unavailable; return; }
       out.textContent = '';
       addRow(out, t.version, x.version);
       const links = byId('external-links');
@@ -89,7 +89,8 @@ h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line
         addRow(out, name, filename);
         addRow(out, hashLabel, hash, true);
         for (const [provider, label] of Object.entries(window.ESP32_ANTIVIRUS_PROVIDERS)) {
-          const scan = x.scans[provider][kind];
+          const scan = x.scans[provider]?.[kind];
+          if (!scan || (x.schema_version === 4 && provider !== "microsoft_defender")) continue;
           let verdict = t.clean;
           if (provider === 'virustotal') verdict = '0 / ' + scan.completed_engines + ' ' + t.detections;
           if (provider === 'hybrid_analysis') verdict = t.verdict + (scan.environment ? ' · ' + scan.environment : '');
