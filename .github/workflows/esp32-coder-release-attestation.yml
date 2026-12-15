@@ -33,7 +33,7 @@ jobs:
           gh release download "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --dir release \
             --pattern 'esp32coder.exe' \
             --pattern "ESP32-Coder-${version}.zip" \
-            --pattern "VirusTotal-Report-${RELEASE_TAG}.json"
+            --pattern "Antivirus-Report-${RELEASE_TAG}.json"
       - name: Verify release manifest and file SHA-256 before attesting
         shell: bash
         env:
@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PYTHON'
-          import hashlib, json, os, pathlib, sys, zipfile, traceback
+          import hashlib, json, os, pathlib, re, sys, zipfile, traceback
 
           # Validate the prebuilt release bytes; NEVER claim these were compiled in Actions.
           # Print actionable diagnostics to the job log instead of an opaque AssertionError.
@@ -52,7 +52,7 @@ jobs:
               root = pathlib.Path('release')
               exe = root / 'esp32coder.exe'
               archive = root / f'ESP32-Coder-{version}.zip'
-              manifest_path = root / f'VirusTotal-Report-{tag}.json'
+              manifest_path = root / f'Antivirus-Report-{tag}.json'
 
               def require(test, message):
                   if not test:
@@ -71,25 +71,54 @@ jobs:
 
               # utf-8-sig also accepts normal UTF-8 without a BOM.
               report = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
-              require(isinstance(report, dict), 'VirusTotal manifest is not a JSON object')
+              require(isinstance(report, dict), 'Antivirus manifest is not a JSON object')
               def field(key, expected):
                   actual = report.get(key)
                   require(type(actual) is type(expected) and actual == expected,
                           f'Manifest {key} mismatch: expected {expected!r}, got {actual!r}')
 
-              field('schema_version', 1)
+              field('schema_version', 3)
+              field('application', 'ESP32 Coder')
+              field('status', 'passed')
               field('version', version)
               field('release_tag', tag)
               field('filename', 'esp32coder.exe')
               field('zip_filename', archive.name)
               field('github_release', f'https://github.com/{repo}/releases/tag/{tag}')
               field('updater_ed25519_verified', True)
-              vt = report.get('virustotal')
-              require(isinstance(vt, dict), 'VirusTotal section missing in JSON report')
-              for key in ('malicious', 'suspicious'):
-                  require(type(vt.get(key)) is int and vt[key] == 0,
-                          f'VirusTotal {key} is not zero: {vt.get(key)!r}')
-              print('Manifest metadata and VirusTotal zero detections: OK', flush=True)
+              scans = report.get('scans')
+              require(isinstance(scans, dict), 'Missing combined antivirus checks')
+              for kind, name_key, hash_key in (('exe', 'filename', 'sha256'), ('zip', 'zip_filename', 'zip_sha256')):
+                  file_hash = report.get(hash_key, '')
+                  require(isinstance(file_hash, str) and re.fullmatch(r'[a-f0-9]{64}', file_hash), f'{kind}: invalid SHA-256')
+                  for provider in ('virustotal', 'hybrid_analysis', 'microsoft_defender'):
+                      pair = scans.get(provider)
+                      evidence = pair.get(kind) if isinstance(pair, dict) else None
+                      label = f'{kind}/{provider}'
+                      require(isinstance(evidence, dict), f'{label}: missing evidence')
+                      require(evidence.get('status') == 'passed', f'{label}: scan did not pass')
+                      require(evidence.get('filename') == report[name_key], f'{label}: wrong filename')
+                      require(evidence.get('sha256') == file_hash, f'{label}: wrong SHA-256')
+                      if provider == 'virustotal':
+                          completed = evidence.get('completed_engines')
+                          total = evidence.get('total_engines')
+                          require(type(completed) is int and type(total) is int and 20 <= completed <= total and
+                                  evidence.get('malicious') == 0 and evidence.get('suspicious') == 0 and
+                                  evidence.get('url') == f'https://www.virustotal.com/gui/file/{file_hash}/detection',
+                                  f'{label}: invalid engine coverage or verdict')
+                      elif provider == 'hybrid_analysis':
+                          job = evidence.get('job_id', '')
+                          environment = evidence.get('environment_id')
+                          require(isinstance(job, str) and re.fullmatch(r'[a-f0-9]{24}', job) and
+                                  type(environment) is int and environment > 0 and evidence.get('state') == 'SUCCESS' and
+                                  evidence.get('verdict') == 'no specific threat' and
+                                  evidence.get('url') == f'https://hybrid-analysis.com/sample/{file_hash}/{job}',
+                                  f'{label}: invalid sandbox evidence')
+                      else:
+                          require(type(evidence.get('exit_code')) is int and evidence['exit_code'] == 0 and
+                                  all(isinstance(evidence.get(key), str) and re.fullmatch(r'[0-9.]+', evidence[key])
+                                      for key in ('engine_version', 'signature_version')), f'{label}: invalid Defender evidence')
+              print('Manifest metadata and six antivirus results: OK', flush=True)
 
               with exe.open('rb') as f:
                   actual_exe_hash = sha256(f)
