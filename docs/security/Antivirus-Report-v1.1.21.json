@@ -4,12 +4,12 @@
     "status":  "passed",
     "version":  "1.1.21",
     "release_tag":  "v1.1.21",
-    "audit_session_utc":  "2026-12-17T09:36:16Z",
-    "audit_session_id":  "7479740266f74bfba24546c525668214",
+    "audit_session_utc":  "2026-12-17T14:56:54Z",
+    "audit_session_id":  "1a4b6d59127942428b3c3f05d5da594e",
     "filename":  "esp32coder.exe",
-    "sha256":  "90c215a1dae6b18ece5ec9b0331894a23cb8851493319736c8b35514fc03e0f3",
+    "sha256":  "15227e11450cd7b4c4bceefaaf4159ba1fa912554e34ed0bf8feaf9c2ab33137",
     "zip_filename":  "ESP32-Coder-1.1.21.zip",
-    "zip_sha256":  "5e67ec864cb641e88c13219bc4a463bc3ed1c3f0a86afa0762289d8030d0e026",
+    "zip_sha256":  "97f54863c1adc68341258ab5413f7dfa9456d48bcb06f8db256d8afd1b8953ae",
     "windows_authenticode":  {
                                  "verified":  false,
                                  "status":  "not_signed",
@@ -20,20 +20,20 @@
                   "microsoft_defender":  {
                                              "exe":  {
                                                          "filename":  "esp32coder.exe",
-                                                         "sha256":  "90c215a1dae6b18ece5ec9b0331894a23cb8851493319736c8b35514fc03e0f3",
+                                                         "sha256":  "15227e11450cd7b4c4bceefaaf4159ba1fa912554e34ed0bf8feaf9c2ab33137",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-17T09:36:28Z",
-                                                         "scan_started_utc":  "2026-12-17T09:36:23Z",
+                                                         "scan_utc":  "2026-12-17T14:57:05Z",
+                                                         "scan_started_utc":  "2026-12-17T14:57:00Z",
                                                          "engine_version":  "1.1.26110.10",
                                                          "signature_version":  "1.467.28.0",
                                                          "exit_code":  0
                                                      },
                                              "zip":  {
                                                          "filename":  "ESP32-Coder-1.1.21.zip",
-                                                         "sha256":  "5e67ec864cb641e88c13219bc4a463bc3ed1c3f0a86afa0762289d8030d0e026",
+                                                         "sha256":  "97f54863c1adc68341258ab5413f7dfa9456d48bcb06f8db256d8afd1b8953ae",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-17T09:36:38Z",
-                                                         "scan_started_utc":  "2026-12-17T09:36:32Z",
+                                                         "scan_utc":  "2026-12-17T14:57:13Z",
+                                                         "scan_started_utc":  "2026-12-17T14:57:08Z",
                                                          "engine_version":  "1.1.26110.10",
                                                          "signature_version":  "1.467.28.0",
                                                          "exit_code":  0
