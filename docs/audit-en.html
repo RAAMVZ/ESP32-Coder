@@ -1,23 +1,29 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff"><title>ESP32 Coder — First-party malicious behavior audit</title>
-<meta name="description" content="ESP32 Coder first-party behavior audit with Codex CLI: reviewed application code, public findings and limitations.">
+<meta name="description" content="ESP32 Coder first-party behavior audit with OpenAI Codex CLI and DeepSeek API: reviewed application code, public findings and limitations.">
 <link rel="canonical" href="https://raamvz.github.io/ESP32-Coder/audit-en.html">
 <link rel="alternate" hreflang="ru" href="https://raamvz.github.io/ESP32-Coder/audit-ru.html">
 <link rel="alternate" hreflang="en" href="https://raamvz.github.io/ESP32-Coder/audit-en.html">
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon"><style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#10191c;background:#f7f9f9;color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:35px 18px}main{max-width:860px;margin:auto;border-radius:16px;border:1px solid #d3e0db;background:#fff;padding:clamp(20px,4vw,40px);box-shadow:0 5px 28px #0b28200a}h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line-height:1.6}.back{display:inline-block;margin:2px 0 22px}a{color:#086d63;overflow-wrap:anywhere}.notice{border-left:3px solid #15847a;padding-left:13px;margin:18px 0 26px}.stat{padding:14px 0;border-top:1px solid #d7e4df;overflow-wrap:anywhere}.stat dt{font-weight:700;margin-bottom:5px}.stat dd{margin:0;line-height:1.5}.hash{font-family:ui-monospace,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}.finding{border-top:1px solid #d7e4df;padding:14px 0}.finding h3{font-size:1rem}.subtle{color:#344850}.scope-note{color:#10191c;line-height:1.6;margin:10px 0 20px;padding-left:13px;border-left:3px solid #15847a}.status{padding:14px 0;font-weight:600}.footer{border-top:1px solid #d7e4df;margin-top:24px;padding-top:18px}
-</style></head><body><main><a class="back" href="en.html">Back</a><h1>ESP32 Coder — First-party malicious behavior audit</h1><p class="notice">Checking for potentially malicious actions performed by ESP32 Coder against its users, not for exploitable vulnerabilities. Analysis with Codex CLI (ChatGPT Plus). Model findings are hypotheses requiring human verification. All included runtime JavaScript modules are reviewed; static analysis cannot guarantee executable safety.</p><div id="audit" role="status" aria-live="polite">Checking for an audit report…</div><div id="findings"></div><div class="footer"><p id="provider-note">The developer runs this audit using the Codex CLI; the public website does not send visitors’ source code.</p><p><a href="security-en.html">Microsoft Defender report and signature verification</a></p></div></main><script>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#10191c;background:#f7f9f9;color-scheme:light}*{box-sizing:border-box}body{margin:0;padding:35px 18px}main{max-width:860px;margin:auto;border-radius:16px;border:1px solid #d3e0db;background:#fff;padding:clamp(20px,4vw,40px);box-shadow:0 5px 28px #0b28200a}h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line-height:1.6}.back{display:inline-block;margin:2px 0 22px}a{color:#086d63;overflow-wrap:anywhere}.notice{border-left:3px solid #15847a;padding-left:13px;margin:18px 0 26px}.provider-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}.provider-tabs button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #b9d2cb;background:#f4faf8;color:#0b5f56;border-radius:999px;padding:9px 16px}.provider-tabs button[aria-selected="true"]{background:#086d63;border-color:#086d63;color:#fff}.provider-tabs button:hover{border-color:#086d63}.stat{padding:14px 0;border-top:1px solid #d7e4df;overflow-wrap:anywhere}.stat dt{font-weight:700;margin-bottom:5px}.stat dd{margin:0;line-height:1.5}.hash{font-family:ui-monospace,Consolas,monospace;font-size:.86rem;overflow-wrap:anywhere}.finding{border-top:1px solid #d7e4df;padding:14px 0}.finding h3{font-size:1rem}.subtle{color:#344850}.scope-note{color:#10191c;line-height:1.6;margin:10px 0 20px;padding-left:13px;border-left:3px solid #15847a}.status{padding:14px 0;font-weight:600}.footer{border-top:1px solid #d7e4df;margin-top:24px;padding-top:18px}
+</style></head><body><main><a class="back" href="en.html">Back</a><h1>ESP32 Coder — First-party malicious behavior audit</h1><p class="notice">Checking for potentially malicious actions performed by ESP32 Coder against its users, not for exploitable vulnerabilities. Two independent reports are available: OpenAI Codex CLI (ChatGPT Plus) and DeepSeek API (deepseek-chat). Model findings are hypotheses requiring human verification. All included runtime JavaScript modules are reviewed; static analysis cannot guarantee executable safety.</p><div class="provider-tabs" id="provider-tabs" role="tablist" aria-label="AI audit provider"><button type="button" role="tab" data-provider="codex" aria-selected="true">OpenAI Codex CLI</button><button type="button" role="tab" data-provider="deepseek" aria-selected="false">DeepSeek API</button></div><div id="audit" role="status" aria-live="polite">Checking for an audit report…</div><div id="findings"></div><div class="footer"><p id="provider-note">The developer runs this audit using OpenAI Codex CLI or DeepSeek API; the public website does not send visitors’ source code.</p><p><a href="security-en.html">Microsoft Defender report and signature verification</a></p></div></main><script src="site-config.js?v=v1.1.22"></script><script>
 (()=>{'use strict';
-const t={"invalid": "The published report is invalid or includes private metadata.", "waiting": "The audit is not published or has not completed.", "intro": "This public report includes only anonymized results. Filenames, code excerpts and line numbers are not published.", "version": "Version", "model": "Model", "scope": "Scope", "coverage": "Coverage", "chunks": "chunks", "files": "files", "sample": "All application JavaScript modules", "sampleWhy": "Every JavaScript file that participates in starting and running ESP32 Coder is reviewed in full, without sampled lines. The actual coverage is displayed here. This is static AI analysis, not an execution test of the EXE or third-party dependencies.", "complete": "Previous sampled audit", "date": "Common audit session (UTC)", "scan": "AI review completed (UTC)", "confirmed": "Evidence-confirmed", "false_positive": "Evidence-verified false positives", "needs_review": "Pending human review", "reviewed": "Second AI pass", "limited": "Second-pass request limit reached; remaining findings require review.", "five": "Five threat categories", "found": "Anonymized findings", "noissues": "No signs of malicious behavior by ESP32 Coder were identified in the runtime JavaScript source reviewed. This result applies only to the coverage shown above.", "potential": "potential harmful actions", "noThreat": "No findings in reviewed JavaScript source", "disclaimer": "AI findings are hypotheses. Final confirmed/false-positive decisions require human evidence.", "json": "View anonymized JSON", "signature": "Ed25519 signature (.sig)", "detailed": "Detailed public report (no source filenames)", "screened": "Out-of-scope vulnerability reports excluded", "status": "Status", "risk": "Category", "severity": "Severity", "ai": "Second-pass AI assessment", "supported": "Possible issue", "unsupported": "Possibly false positive", "unclear": "Insufficient context", "not_checked": "Second pass not run", "releaseLabel": "Release evidence", "releaseOk": "Published Hybrid Analysis and Sigstore records match this audit session and EXE/ZIP hashes.", "releasePending": "Independent Hybrid Analysis/Sigstore release evidence is not yet published or does not match this audit. The Codex review below is shown separately and is not certified as a published release."}, threatLabels={"data_theft": "Data theft", "malware_installation": "Additional malware installation", "spying": "Spying / surveillance", "rat": "Remote access / control (RAT)", "destructive_actions": "Destructive actions"};
-const root=document.getElementById('audit'), entries=document.getElementById('findings');
+const providers={
+ codex:{label:'OpenAI Codex CLI',provider:'OpenAI Codex CLI',model:'Codex CLI default (ChatGPT account)',report:'security/ai-latest.json',sig:'ai-latest.json.sig',sigName:'ai-latest.json.sig',detail:'security/ai-detailed-{lang}.html'},
+ deepseek:{label:'DeepSeek API',provider:'DeepSeek API',model:'deepseek-chat',report:'security/deepseek-latest.json',sig:'deepseek-latest.json.sig',sigName:'deepseek-latest.json.sig',detail:'security/deepseek-detailed-{lang}.html'}
+};
+const t={"invalid": "The published report is invalid or includes private metadata.", "waiting": "The audit is not published or has not completed.", "intro": "This public report includes only anonymized results. Filenames, code excerpts and line numbers are not published.", "version": "Version", "provider": "Provider", "model": "Model", "scope": "Scope", "coverage": "Coverage", "chunks": "chunks", "files": "files", "sample": "All application JavaScript modules", "sampleWhy": "Every JavaScript file that participates in starting and running ESP32 Coder is reviewed in full, without sampled lines. The actual coverage is displayed here. This is static AI analysis, not an execution test of the EXE or third-party dependencies.", "complete": "Previous sampled audit", "date": "Common audit session (UTC)", "scan": "AI review completed (UTC)", "confirmed": "Evidence-confirmed", "false_positive": "Evidence-verified false positives", "needs_review": "Pending human review", "reviewed": "Second AI pass", "limited": "Second-pass request limit reached; remaining findings require review.", "five": "Five threat categories", "found": "Anonymized findings", "noissues": "No signs of malicious behavior by ESP32 Coder were identified in the runtime JavaScript source reviewed. This result applies only to the coverage shown above.", "potential": "potential harmful actions", "noThreat": "No findings in reviewed JavaScript source", "disclaimer": "AI findings are hypotheses. Final confirmed/false-positive decisions require human evidence.", "json": "View anonymized JSON", "signature": "Ed25519 signature (.sig)", "detailed": "Detailed public report (no source filenames)", "screened": "Out-of-scope vulnerability reports excluded", "status": "Status", "risk": "Category", "severity": "Severity", "ai": "Second-pass AI assessment", "supported": "Possible issue", "unsupported": "Possibly false positive", "unclear": "Insufficient context", "not_checked": "Second pass not run", "releaseLabel": "Release evidence", "releaseOk": "Published Microsoft Defender and Sigstore records match this audit session and EXE/ZIP hashes.", "releasePending": "Independent Microsoft Defender/Sigstore release evidence is not yet published or does not match this audit. The selected provider review below is shown separately and is not certified as a published release."};
+const threatLabels={"data_theft": "Data theft", "malware_installation": "Additional malware installation", "spying": "Spying / surveillance", "rat": "Remote access / control (RAT)", "destructive_actions": "Destructive actions"};
+const root=document.getElementById('audit'), entries=document.getElementById('findings'), tabs=document.getElementById('provider-tabs');
 const sha=/^[a-f0-9]{64}$/i;
+let selected='codex'; const loaded={codex:null,deepseek:null};
 function element(tag,text,cls){const node=document.createElement(tag);node.textContent=String(text);if(cls)node.className=cls;return node;}
 function row(label,value,cls){const block=element('dl','','stat');block.append(element('dt',label));block.append(element('dd',value,cls));root.append(block);}
-function validPublic(d){
+function validPublic(d,p){
  const safeRoots=new Set(['schema_version','public_report','audit_purpose','application','version','provider','model','status','audit_session_utc','scan_utc','release_tag','exe_sha256','zip_sha256','scope','coverage_status','coverage_method','coverage','review','findings','threat_assessment','signature','signature_file','disclaimer']);
  const safeFinding=new Set(['id','severity','threat_type','review_status','ai_assessment']);
  if(!d||d.schema_version!==2||d.public_report!==true||d.audit_purpose!=='first-party-malicious-behavior'||d.status!=='completed'||
-    d.provider!=='OpenAI Codex CLI'||d.model!=='Codex CLI default (ChatGPT account)'||
-    d.signature_file!=='ai-latest.json.sig'||!sha.test(d.exe_sha256||'')||!sha.test(d.zip_sha256||'')||
+    d.provider!==p.provider||d.model!==p.model||
+    d.signature_file!==p.sigName||!sha.test(d.exe_sha256||'')||!sha.test(d.zip_sha256||'')||
     !/^\d+\.\d+\.\d+$/.test(d.version||'')||
     !Array.isArray(d.findings)||!d.coverage||!d.review||
     !Number.isInteger(d.coverage.reviewed_chunks)||!Number.isInteger(d.coverage.planned_chunks)||
@@ -28,31 +34,51 @@ function validPublic(d){
    !/^F\d{3,}$/.test(f.id||'')||!['confirmed','false_positive','needs_review'].includes(f.review_status))return false;}
  return true;
 }
-async function load(){try{
- const response=await fetch('security/ai-latest.json?cacheBust='+Date.now(),{cache:'no-store'});
- if(!response.ok){root.textContent=t.waiting;return;}
- const d=await response.json();
- if(!validPublic(d)){root.textContent=t.invalid;return;}
- // The Codex audit is its OWN signed report. GitHub release and attestation
- // may be published later; do not hide a completed audit merely because a
- // separate Hybrid Analysis/Sigstore release step has not yet happened.
+async function fetchProvider(key){
+ const p=providers[key];
+ try{
+  const response=await fetch(p.report+'?cacheBust='+Date.now(),{cache:'no-store'});
+  if(!response.ok)return null;
+  const d=await response.json();
+  return validPublic(d,p)?d:undefined;
+ }catch(_){return null;}
+}
+function syncTabs(){
+ for(const button of tabs.querySelectorAll('button[data-provider]')){
+  const key=button.getAttribute('data-provider'),state=loaded[key];
+  button.setAttribute('aria-selected',key===selected?'true':'false');
+  button.textContent=providers[key].label+(state===null?' · no report':state===undefined?' · invalid format':'');
+ }
+}
+function render(){
+ syncTabs();
+ root.textContent='';entries.textContent='';
+ const p=providers[selected],d=loaded[selected];
+ if(!d){
+  root.textContent=loaded[selected]===undefined?t.invalid:(t.waiting+' ('+p.label+')');
+  if(loaded[selected]===null){const other=selected==='codex'?'deepseek':'codex';if(loaded[other]===null)root.textContent=t.waiting;}
+  return;
+ }
+ renderReport(d,p);
+}
+async function renderReport(d,p){
  let releaseMatched=false;
- try {
+ try{
   const peers=await Promise.all([
     fetch('security/latest.json?cacheBust='+Date.now(),{cache:'no-store'}),
     fetch('security/attestation.json?cacheBust='+Date.now(),{cache:'no-store'})]);
   if(peers.every(r=>r.ok)){
-   const [vt,sg]=await Promise.all(peers.map(r=>r.json()));
-   releaseMatched=!!(vt&&sg&&vt.schema_version===1&&sg.schema_version===1&&sg.verified===true&&
-     vt.version===d.version&&vt.release_tag===d.release_tag&&sg.release_tag===d.release_tag&&
-     vt.sha256===d.exe_sha256&&vt.zip_sha256===d.zip_sha256&&
+   const [latest,sg]=await Promise.all(peers.map(r=>r.json()));
+   releaseMatched=!!(latest&&sg&&latest.schema_version===1&&sg.schema_version===1&&sg.verified===true&&
+     latest.version===d.version&&latest.release_tag===d.release_tag&&sg.release_tag===d.release_tag&&
+     latest.sha256===d.exe_sha256&&latest.zip_sha256===d.zip_sha256&&
      sg.sha256===d.exe_sha256&&sg.zip_sha256===d.zip_sha256&&
-     d.audit_session_utc&&vt.audit_session_utc===d.audit_session_utc&&
+     d.audit_session_utc&&latest.audit_session_utc===d.audit_session_utc&&
      sg.audit_session_utc===d.audit_session_utc);
   }
- }catch(_){ /* An absent release attestation does not invalidate the Codex report. */ }
- root.textContent='';root.append(element('p',t.intro,'subtle'));
- row(t.version,d.version);row(t.model,d.model);row(t.scope,(d.coverage_status==='all-runtime-javascript-reviewed'&&d.coverage_method==='all-runtime-javascript-files')?t.sample:(d.scope==='quick'?t.complete:t.complete));
+ }catch(_){/* An absent release attestation does not invalidate the AI report. */}
+ root.append(element('p',t.intro,'subtle'));
+ row(t.version,d.version);row(t.provider,d.provider);row(t.model,d.model);row(t.scope,(d.coverage_status==='all-runtime-javascript-reviewed'&&d.coverage_method==='all-runtime-javascript-files')?t.sample:(d.scope==='quick'?t.complete:t.complete));
  row(t.coverage,d.coverage.reviewed_files+' / '+d.coverage.source_files+' '+t.files+', '+d.coverage.reviewed_chunks+' '+t.chunks);
  if(d.coverage_status==='all-runtime-javascript-reviewed'&&d.coverage_method==='all-runtime-javascript-files')root.append(element('p',t.sampleWhy,'scope-note'));
  row(t.date,d.audit_session_utc);row(t.scan,d.scan_utc);
@@ -62,32 +88,59 @@ async function load(){try{
  if(d.review.second_pass_limited)root.append(element('p',t.limited,'subtle'));
  row(t.confirmed,d.review.confirmed);row(t.false_positive,d.review.false_positive);row(t.needs_review,d.review.needs_review);
  root.append(element('p',t.disclaimer,'subtle'));
- const jsonLink=element('a',t.json);jsonLink.href='security/ai-latest.json?cacheBust='+Date.now();root.append(jsonLink);
- const signatureLink=element('a',t.signature);signatureLink.href='security/ai-latest.json.sig?cacheBust='+Date.now();
+ const jsonLink=element('a',t.json);jsonLink.href=p.report+'?cacheBust='+Date.now();root.append(jsonLink);
+ const signatureLink=element('a',t.signature);signatureLink.href=p.sig+'?cacheBust='+Date.now();
  root.append(element('p',''));root.append(signatureLink);
- const detailed=element('a',t.detailed);detailed.href='security/ai-detailed-en.html';root.append(element('p',''));root.append(detailed);
+ const detailed=element('a',t.detailed);detailed.href=p.detail.replace('{lang}','en');root.append(element('p',''));root.append(detailed);
  entries.append(element('h2',t.five));
  for(const [key,label] of Object.entries(threatLabels)){
-   const list=d.findings.filter(f=>f.threat_type===key);
-   const section=element('section','','finding');section.append(element('h3',label));
-   section.append(element('p',list.length?list.length+' '+t.potential:t.noThreat));
-   if(list.length){
-     section.append(element('p',`${t.confirmed}: ${list.filter(f=>f.review_status==='confirmed').length} · `+
-       `${t.false_positive}: ${list.filter(f=>f.review_status==='false_positive').length} · `+
-       `${t.needs_review}: ${list.filter(f=>f.review_status==='needs_review').length}`));
-   }
-   entries.append(section);
+  const list=d.findings.filter(f=>f.threat_type===key);
+  const section=element('section','','finding');section.append(element('h3',label));
+  section.append(element('p',list.length?list.length+' '+t.potential:t.noThreat));
+  if(list.length){
+    section.append(element('p',`${t.confirmed}: ${list.filter(f=>f.review_status==='confirmed').length} · `+
+      `${t.false_positive}: ${list.filter(f=>f.review_status==='false_positive').length} · `+
+      `${t.needs_review}: ${list.filter(f=>f.review_status==='needs_review').length}`));
+  }
+  entries.append(section);
  }
  if(!d.findings.length){entries.append(element('p',t.noissues));return;}
  entries.append(element('h2',t.found));
  for(const f of d.findings.slice(0,250)){
-   const section=element('article','','finding');section.append(element('h3',`${f.id} · ${(f.severity||'info').toUpperCase()}`));
-   section.append(element('p',`${t.risk}: ${threatLabels[f.threat_type]||'Other'}`));
-   const statusText=f.review_status==='confirmed'?t.confirmed:f.review_status==='false_positive'?t.false_positive:t.needs_review;
-   section.append(element('p',`${t.status}: ${statusText}`));
-   const aiText=t[f.ai_assessment]||t.unclear;
-   section.append(element('p',`${t.ai}: ${aiText}`));entries.append(section);
+  const section=element('article','','finding');section.append(element('h3',`${f.id} · ${(f.severity||'info').toUpperCase()}`));
+  section.append(element('p',`${t.risk}: ${threatLabels[f.threat_type]||'Other'}`));
+  const statusText=f.review_status==='confirmed'?t.confirmed:f.review_status==='false_positive'?t.false_positive:t.needs_review;
+  section.append(element('p',`${t.status}: ${statusText}`));
+  const aiText=t[f.ai_assessment]||t.unclear;
+  section.append(element('p',`${t.ai}: ${aiText}`));entries.append(section);
  }
-}catch(error){root.textContent=t.invalid;}}
-load();})();
+}
+tabs.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-provider]');if(!button)return;
+ selected=button.getAttribute('data-provider');
+ try{history.replaceState(null,'','?provider='+selected);}catch(_){}
+ render();
+});
+(async()=>{
+ const requested=new URLSearchParams(location.search).get('provider');
+ const explicit=requested==='deepseek'?'deepseek':requested==='codex'?'codex':null;
+ selected=explicit||'codex';
+ const results=await Promise.all([fetchProvider('codex'),fetchProvider('deepseek')]);
+ loaded.codex=results[0];loaded.deepseek=results[1];
+ if(!explicit){
+  try{
+   const cfg=window.ESP32_SITE_CONFIG||window.AVR_SITE_CONFIG||{};
+   const current=typeof cfg.publishedVersion==='string'?cfg.publishedVersion:null;
+   if(current){
+    const codexMatch=loaded.codex&&loaded.codex.release_tag===current;
+    const deepseekMatch=loaded.deepseek&&loaded.deepseek.release_tag===current;
+    if(deepseekMatch&&!codexMatch)selected='deepseek';
+    else if(codexMatch&&!deepseekMatch)selected='codex';
+   }
+  }catch(_){}
+ }
+ if(loaded[selected]==null&&loaded[selected==='codex'?'deepseek':'codex']!=null)selected=selected==='codex'?'deepseek':'codex';
+ render();
+})();
+})();
 </script></body></html>
