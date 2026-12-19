@@ -34,7 +34,7 @@
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="en.html">Home</a><span>/</span><span>Docs</span></div>
-<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.13</span></div>
+<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.22</span></div>
 <h1>Get started <em>without a complex setup</em></h1>
 <p>First launch, MicroPython projects, and importing Arduino IDE and PlatformIO projects.</p>
 
@@ -73,7 +73,7 @@
 ├── SettingsStore.cpp
 └── esp32coder.ini      ← project configuration</code></pre><p class="docs-muted">Coder creates the project folder and \libs, but not \src or \include. The source and header files in this example sit directly in the project root.</p><p>New projects can use the same <a href="#libraries-new">automatic library cleanup</a>: after a successful build, Coder keeps the used libraries and their dependencies in <code>\libs</code>.</p>
 <ol><li><a download="" href="assets/ESP32_Smart_Monitor_Coder.zip">Download the native ESP32 Coder project ↓</a>.</li><li>Extract <code>ESP32_Smart_Monitor</code> into <code>C:\Dev\ESP32 Coder\Projects</code> or another permanent workspace.</li><li>In Coder, choose <strong>Open → Open project</strong> and select <code>ESP32_Smart_Monitor</code>.</li><li>Select ESP32 Dev Module and choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
-<div class="docs-note">The example uses ADC input <code>GPIO34</code> on a classic ESP32 Dev Module. Change the pin for ESP32-S3/C3 and other boards; verify hardware compatibility. Hardware testing of this example has not been performed.</div>
+<div class="docs-note">The example uses ADC input <code>GPIO34</code> on a classic ESP32 Dev Module. Change the pin for ESP32-S3/C3 and other boards; verify hardware compatibility.</div>
 <h3>Expected Serial Monitor output (115200 baud)</h3>
 <p>The firmware prints a ready message on startup. With logging enabled (the default), every 250 ms it prints the ADC voltage on GPIO34 and the exponentially filtered average:</p>
 <pre class="docs-code"><code>[SmartMonitor] System ready
@@ -93,7 +93,7 @@ ADC: 1.68 V | Avg: 1.54 V</code></pre>
 void setup() { Serial.begin(115200); pinMode(LED_PIN, OUTPUT); }
 void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW); delay(500); }</code></pre>
 <ol><li><a download="" href="assets/Arduino_Import_Example.zip">Download the Arduino import example ↓</a> and extract it <strong>outside</strong> Coder's Projects directory.</li><li>Choose <strong>Open → Import Arduino IDE project</strong>.</li><li>Select the <code>Arduino_Blink_Serial</code> <strong>folder</strong> containing the .ino file.</li><li>Set a new project name and confirm. The imported project appears under <code>\Projects</code>.</li><li>Confirm the board and dependencies, then choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
-<div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>\libs</code> and automatically prune unused libraries after a successful build</a>. This also works for new projects.</p></section>
+<div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>\libs</code> and automatically prune unused libraries after a successful build</a>.</p></section>
 <section class="docs-section" id="platformio"><div class="docs-step">05 / PLATFORMIO IMPORT</div><h2>Import a PlatformIO project</h2>
 <p>Select the <strong>root project folder</strong> containing <code>platformio.ini</code>, not <code>\src</code> by itself.</p>
 <p>This is the original PlatformIO layout, not the resulting Coder project:</p><pre class="docs-tree"><code>\PlatformIO_Blink_Serial
@@ -111,7 +111,7 @@ monitor_speed = 115200</code></pre>
 <div class="docs-note"><code>platformio.ini</code> is read for settings but is not copied into the Coder project. Coder creates <code>esp32coder.ini</code> instead. Local <code>\lib</code> libraries and available <code>\.pio\libdeps</code> caches may be copied into <code>\libs</code>; install any missing libraries separately.</div></section>
 <section class="docs-section" id="libraries-doc"><div class="docs-step">06 / LIBRARIES &amp; DEPENDENCIES</div><h2>Import Arduino libraries into libs and remove unused packages</h2>
 <p>ESP32 Coder keeps third-party libraries <strong>inside each project</strong>. Every library has its own subfolder under <code>\libs</code>, alongside the source files and <code>esp32coder.ini</code>. This makes projects easier to move between computers without relying on a separate global Arduino IDE library installation.</p>
-<div class="docs-notice"><strong>Particularly useful for imported Arduino projects:</strong> copy libraries from your Arduino IDE collection into <code>\libs</code> first. After the <strong>first successful compilation</strong>, Coder automatically removes project libraries that are not used by the current code or required by other dependencies. The same workflow also works for <strong>new Coder projects</strong>.</div>
+<div class="docs-notice"><strong>Particularly useful for imported Arduino projects:</strong> copy libraries from your Arduino IDE collection into <code>\libs</code> first. After the <strong>first successful compilation</strong>, Coder automatically removes project libraries that are not used by the current code or required by other dependencies.</div>
 <h3 id="libraries-import">1. Import libraries into a project</h3>
 <ol>
 <li><strong>Open or create a project</strong> in ESP32 Coder. If you are migrating an Arduino sketch, import the folder containing the main <code>.ino</code> first.</li>
@@ -177,7 +177,7 @@ for step in range(1, 4):
 <details><summary>Importer cannot find .ino or platformio.ini</summary><p>Select the project root: a folder containing the main .ino for Arduino IDE or platformio.ini for PlatformIO.</p></details>
 <details><summary>COM port missing</summary><p>Check the USB cable, USB-UART driver and whether another serial monitor has claimed the port. Refresh the port list.</p></details>
 <details><summary>Projects or cache do not persist</summary><p>Run the unpacked application from a dedicated writable folder, never from the ZIP or a temporary archive directory.</p></details>
-</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v1.1.13</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
+</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v1.1.22</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
 <span id="site-total-visits" class="site-total-visits" data-counter-locale="en" aria-label="Total site visits"></span>
 <script defer src="visit-counter.js?v=lang24h2"></script>
 </body></html>
