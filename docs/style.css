@@ -2735,7 +2735,7 @@ html.feed-page.feed-native-scroll{scroll-snap-type:none !important;scroll-behavi
 }
 
 @media (min-width:1191px){
-  .brand-partners{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-left:6px;}
+  .brand-partners{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:6px;}
   .brand-partner{
     display:inline-flex;align-items:center;justify-content:center;
     flex:0 0 auto;height:52px;padding:4px 10px;
