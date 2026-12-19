@@ -27,11 +27,41 @@
       /^[0-9.]+$/.test(scan.signature_version || '') && !scan.url;
   }
 
+  function auditConfig() {
+    return window.ESP32_SITE_CONFIG || window.AVR_SITE_CONFIG || null;
+  }
+  function repositoryName(config) {
+    return config && typeof config.repository === 'string' &&
+      /^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(config.repository) ? config.repository : '';
+  }
+  async function resolvePublishedVersion() {
+    const config = auditConfig();
+    const configured = config && typeof config.publishedVersion === 'string' ? config.publishedVersion.trim() : '';
+    if (/^v\d+\.\d+\.\d+$/.test(configured)) return configured;
+    const repository = repositoryName(config);
+    if (!repository) return '';
+    try {
+      const response = await fetch('https://api.github.com/repos/' + repository + '/releases/latest', {
+        headers: {'Accept': 'application/vnd.github+json'}, cache: 'no-store'
+      });
+      if (!response.ok) return '';
+      const release = await response.json();
+      const tag = String(release && release.tag_name || '').trim();
+      return /^v\d+\.\d+\.\d+$/.test(tag) ? tag : '';
+    } catch (_) { return ''; }
+  }
+
   async function loadReport() {
-    const current = window.ESP32_SITE_CONFIG?.publishedVersion;
+    const current = await resolvePublishedVersion();
     if (!/^v\d+\.\d+\.\d+$/.test(current || '')) return null;
+    const config = auditConfig();
+    const repository = repositoryName(config);
+    const localProtocol = typeof location !== 'undefined' && location.protocol ? location.protocol : 'https:';
+    const securityBase = localProtocol === 'file:' && repository
+      ? 'https://' + repository.split('/')[0].toLowerCase() + '.github.io/' + repository.split('/')[1] + '/security/'
+      : './security/';
     const fetchJson = async name => {
-      const response = await fetch('./security/' + name + '.json?cacheBust=' + Date.now(), {cache: 'no-store'});
+      const response = await fetch(securityBase + name + '.json?cacheBust=' + Date.now(), {cache: 'no-store'});
       return response.ok ? response.json() : null;
     };
     const report = await fetchJson('latest');

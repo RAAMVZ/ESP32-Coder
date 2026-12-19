@@ -11,7 +11,21 @@
 function row(name,val,hashed=false){const r=document.createElement('dl');r.className='stat';const k=document.createElement('dt');k.textContent=name;const v=document.createElement('dd');v.textContent=String(val);if(hashed)v.className='hash';r.append(k,v);panel.append(r)}
 function link(label,url){if(!/^https:\/\//.test(url))return;const a=document.createElement('a');a.textContent=label;a.href=url;a.rel='noopener noreferrer';a.target='_blank';const p=document.createElement('p');p.append(a);panel.append(p)}
 // A verified manifest from an older release is NOT proof for the latest release.
-const current=window.ESP32_SITE_CONFIG && window.ESP32_SITE_CONFIG.publishedVersion;
+const sigstoreCfg=window.ESP32_SITE_CONFIG||window.AVR_SITE_CONFIG||{};
+let current=typeof sigstoreCfg.publishedVersion==='string'?sigstoreCfg.publishedVersion.trim():'';
+if(!/^v\d+\.\d+\.\d+$/.test(current)){
+ const sigstoreRepo=typeof sigstoreCfg.repository==='string'&&/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(sigstoreCfg.repository)?sigstoreCfg.repository:'';
+ if(sigstoreRepo){
+  try{
+   const latestResponse=await fetch('https://api.github.com/repos/'+sigstoreRepo+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'},cache:'no-store'});
+   if(latestResponse.ok){
+    const latestRelease=await latestResponse.json();
+    const latestTag=String(latestRelease&&latestRelease.tag_name||'').trim();
+    if(/^v\d+\.\d+\.\d+$/.test(latestTag))current=latestTag;
+   }
+  }catch(_){}
+ }
+}
 const expectedTag=/^v\d+\.\d+\.\d+$/.test(current||'')?current:null;
 const noCurrent='Для текущего релиза пока нет опубликованной подтверждённой аттестации Sigstore.';
 try{const responses=await Promise.all([fetch('security/latest.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/attestation.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/ai-latest.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/deepseek-latest.json?cacheBust='+Date.now(),{cache:'no-store'})]);if(!responses[0].ok||!responses[1].ok)throw Error(noCurrent);const [release,a]=await Promise.all(responses.slice(0,2).map(x=>x.json()));
