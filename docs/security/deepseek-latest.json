@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "public_report": true,
+  "audit_purpose": "first-party-malicious-behavior",
+  "application": "ESP32 Coder",
+  "version": "1.1.22",
+  "provider": "DeepSeek API",
+  "model": "deepseek-chat",
+  "status": "completed",
+  "audit_session_utc": "2026-12-19T09:22:48Z",
+  "scan_utc": "2026-12-19T11:51:09.181Z",
+  "release_tag": "v1.1.22",
+  "exe_sha256": "486a41062840ec76189fac161f8c6b5a3b826a6e0f34c1e840359707a118c8f6",
+  "zip_sha256": "938af7dacfe4b261c4d308f8efbb853ae45f29ceef68658019cbf05baa22ef32",
+  "scope": "quick",
+  "coverage_status": "all-runtime-javascript-reviewed",
+  "coverage_method": "all-runtime-javascript-files",
+  "coverage": {
+    "source_files": 43,
+    "reviewed_files": 43,
+    "reviewed_chunks": 30,
+    "planned_chunks": 30
+  },
+  "review": {
+    "screened_out_candidates": 0,
+    "second_pass_completed": 0,
+    "second_pass_planned": 0,
+    "second_pass_limited": false,
+    "confirmed": 0,
+    "false_positive": 0,
+    "needs_review": 0
+  },
+  "findings": [],
+  "threat_assessment": [
+    {
+      "id": "data_theft",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "malware_installation",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "spying",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "rat",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "destructive_actions",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519 of SHA-256(JSON bytes)",
+    "available": true,
+    "public_key_sha256": "cca836c0c01e35fa692a6631dd4bb5c1e57271f1e10dff5149851b0f97a9ec53"
+  },
+  "signature_file": "deepseek-latest.json.sig",
+  "disclaimer": "All selected first-party runtime JavaScript source files were reviewed in full. This is static AI analysis, not proof of safe executable behavior or a malware-free binary."
+}
