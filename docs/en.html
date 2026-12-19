@@ -29,8 +29,8 @@
 <meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" name="twitter:image"/>
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
 <link href="assets/esp32coder-icon.png?v=117-cutout" rel="apple-touch-icon"/>
-<link href="style.css?v=compact-wordmark-3" rel="stylesheet"/>
-<script defer="" src="site-config.js?v=v1.1.21"></script>
+<link href="style.css?v=brand-partners-7" rel="stylesheet"/>
+<script defer="" src="site-config.js?v=v1.1.22"></script>
 <script defer="" src="app.js"></script>
 <script defer src="slide-navigation.js?v=113-adaptive-slides"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ESP32 Coder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://raamvz.github.io/ESP32-Coder/en.html", "image": "https://raamvz.github.io/ESP32-Coder/assets/social-preview.png", "description": "Free portable ESP32 IDE for Windows. Build and flash offline, import Arduino IDE and PlatformIO projects, manage libraries, use Serial Monitor and LittleFS.", "featureList": ["ESP32 C/C++ editor", "ESP32 and Arduino Core firmware compilation", "Standalone BIN firmware flashing", "Separate LittleFS filesystem image flashing", "Serial Monitor and plotter", "Library dependency analysis"], "softwareHelp": "https://github.com/RAAMVZ/ESP32-Coder/releases", "isAccessibleForFree": true, "downloadUrl": "https://github.com/RAAMVZ/ESP32-Coder/releases/latest", "inLanguage": "en", "sameAs": ["https://github.com/RAAMVZ/ESP32-Coder"]}</script>
@@ -42,9 +42,13 @@
 <div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
 <header class="site-header">
 <div class="container header-inner">
-<a aria-label="ESP32 Coder" class="brand" href="en.html">
+<a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="en.html">
 <img alt="ESP32 Coder" class="brand-logo-full" decoding="async" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/>
 </a>
+<div aria-label="Other RAAMVZ projects" class="brand-partners" role="group">
+<a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/" target="_blank" rel="noopener noreferrer"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a>
+<a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/" target="_blank" rel="noopener noreferrer"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+</div>
 <nav aria-label="Navigation" class="main-nav">
 <a href="#features">Features</a><a href="#libraries">Libraries</a><a href="#flashing">Flashing</a><a href="#workflow">Workflow</a><a href="docs-en.html">Docs</a><a href="#faq">FAQ</a><a href="ru.html" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
 </nav>
@@ -60,8 +64,8 @@
 <div aria-label="For Arduino IDE and PlatformIO users" class="audience-grid"><div class="audience-card"><span class="audience-label">ARDUINO IDE</span><strong>Easy to get started</strong><span>Import sketches and libraries</span></div><div class="audience-card"><span class="audience-label">PLATFORMIO</span><strong>Ready for bigger projects</strong><span>Projects, dependencies and cached builds</span></div></div>
 <div class="hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" id="hero-download"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"></path></svg>Download for Windows</a><a class="btn btn-subtle" href="#features">Explore the tools <span aria-hidden="true">↗</span></a></div>
 <p class="hero-live-release">Latest GitHub version: <a aria-label="Latest GitHub version" data-latest-version="" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">checking…</a></p>
-<div class="hero-security-panel" aria-label="OpenAI Codex CLI code security audit">
-  <div class="hero-security-heading"><svg class="trust-title-icon" viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><a href="./audit-en.html" class="hero-security-title">OpenAI Codex CLI code security audit</a></div>
+<div class="hero-security-panel" aria-label="OpenAI Codex CLI and DeepSeek API code security audit">
+  <div class="hero-security-heading"><svg class="trust-title-icon" viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><a id="hero-audit-link" data-audit-provider="pending" href="./audit-en.html" class="hero-security-title">Codex CLI / DeepSeek API code security audit</a></div>
   <div class="hero-security-badges">
     <a class="hero-antivirus-badge trust-badge" href="./security-en.html" data-antivirus-badge="en" aria-label="Open the combined antivirus report for the published EXE and ZIP" target="_blank" rel="noopener noreferrer"><img class="trust-brand-icon" src="./assets/antivirus-logos.svg" width="83" height="31" style="flex:0 0 83px;max-width:83px" alt="" title="Microsoft Defender"><span class="trust-badge-text">Antivirus report</span><svg class="trust-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="m4.7 8.2 2.2 2.1 4.5-4.7"/></svg></a>
     <a class="hero-github-attestation-badge trust-badge" href="./sigstore-en.html" data-github-attestation-badge="en" aria-label="Open GitHub Sigstore attestation results" target="_blank" rel="noopener noreferrer"><svg class="trust-brand-icon trust-brand-icon-gh" viewBox="0 0 24 24" width="29" height="29" aria-hidden="true" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.64c.55.1.76-.24.76-.54v-2.06c-3.09.68-3.74-1.31-3.74-1.31-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 .7 2.61.49 3.25.37.1-.72.39-1.21.71-1.49-2.47-.28-5.08-1.23-5.08-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14A10.7 10.7 0 0 1 12 6.72c.95 0 1.9.13 2.79.37 2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.2-5.1 5.48.4.35.76 1.03.76 2.08V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="trust-badge-text">Sigstore · Attestation results</span><svg class="trust-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="m4.7 8.2 2.2 2.1 4.5-4.7"/></svg></a>
