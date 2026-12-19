@@ -2771,3 +2771,55 @@ html.feed-page.feed-native-scroll{scroll-snap-type:none !important;scroll-behavi
   html.feed-page .main-nav a{padding-inline:clamp(5px,.65vw,8px);}
 }
 
+/* ============================================================
+   Mobile header: three Coder buttons in one vertical column.
+   The GitHub / Download button stays on the right.
+   ============================================================ */
+@media (max-width:950px){
+  .site-header .header-inner,
+  html.feed-page .site-header .header-inner{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    column-gap:12px;
+    row-gap:14px;
+    padding-block:10px;
+  }
+  .site-header .header-inner .main-nav,
+  html.feed-page .site-header .header-inner .main-nav{display:none !important;}
+  .site-header .header-inner .brand,
+  html.feed-page .site-header .header-inner .brand{
+    flex:0 0 auto;min-width:0;margin:0;justify-self:start;
+  }
+  .site-header .header-inner .brand-partner,
+  html.feed-page .site-header .header-inner .brand-partner{
+    display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;height:42px;padding:4px 8px;border-radius:9px;
+    background:#000;box-shadow:none;
+  }
+  .site-header .header-inner .brand-partner img,
+  html.feed-page .site-header .header-inner .brand-partner img{
+    display:block;height:34px;width:auto;max-width:none;object-fit:contain;object-position:center;
+  }
+  .site-header .header-inner .brand img.brand-logo-full,
+  html.feed-page .site-header .header-inner .brand img.brand-logo-full{
+    display:block;width:auto;height:42px;max-width:none;max-height:none;
+    padding:4px 8px;border-radius:9px;
+  }
+  .site-header .header-inner .nav-download,
+  html.feed-page .site-header .header-inner .nav-download{
+    grid-column:2;justify-self:end;align-self:center;
+    margin:0;font-size:12px;padding:9px 12px;
+  }
+  .site-header .header-inner .brand,
+  html.feed-page .site-header .header-inner .brand{grid-column:1;grid-row:1;}
+  .site-header .header-inner .brand-partners,
+  html.feed-page .site-header .header-inner .brand-partners{
+    grid-column:1;grid-row:2;
+    display:flex;flex-direction:column;align-items:flex-start;
+    gap:6px;margin:0;flex:0 0 auto;
+  }
+  .site-header .header-inner .nav-download,
+  html.feed-page .site-header .header-inner .nav-download{grid-row:1 / span 2;}
+
+}
