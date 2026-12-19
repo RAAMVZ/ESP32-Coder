@@ -14,6 +14,7 @@
     fail:'Не удалось проверить версию. Кнопка всё равно ведёт к последнему релизу GitHub.',
     found:'Последняя опубликованная версия',
     open:'Открыть последний релиз на GitHub ↗',
+    zip:'Скачать ZIP для Windows',
     size:'Размер ZIP',date:'Опубликовано',nozip:'В текущем релизе ZIP не найден — проверьте файлы на GitHub.'
   }:{
     checking:'Checking GitHub Releases…',
@@ -21,6 +22,7 @@
     fail:'Release details are unavailable. The button still opens the latest GitHub release.',
     found:'Latest published version',
     open:'Open latest release on GitHub ↗',
+    zip:'Download ZIP for Windows',
     size:'ZIP size',date:'Published',nozip:'No ZIP asset was found in this release — check its GitHub files.'
   };
   const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(String(config.publishedVersion||'')) ? (String(config.publishedVersion).startsWith('v')?String(config.publishedVersion):'v'+String(config.publishedVersion)) : 'v1.1.7';
@@ -41,10 +43,11 @@
   document.querySelectorAll('[data-repo-link]').forEach(link=>{
     link.href=link.getAttribute('data-repo-link')==='repo' ? root : releasesUrl;
   });
-  // Every Download CTA opens the release page, never a direct ZIP or EXE URL.
-  document.querySelectorAll('a.nav-download').forEach(link=>{link.href=root;});
+  // Download buttons open the release page until the latest ZIP asset is resolved.
+  document.querySelectorAll('a.nav-download:not([data-download-zip])').forEach(link=>{link.href=root;});
+  document.querySelectorAll('a[data-download-zip]').forEach(link=>{link.href=latestUrl;});
   if(elements.all)elements.all.href=releasesUrl;
-  if(elements.button){elements.button.href=latestUrl;elements.button.textContent=text.open;}
+  if(elements.button){elements.button.href=latestUrl;elements.button.textContent=text.zip;}
   if(elements.hero)elements.hero.href=latestUrl;
   if(!match){if(elements.status)elements.status.textContent=text.fail;return;}
   const controller=new AbortController();
@@ -70,9 +73,11 @@
     const date=release.published_at?new Date(release.published_at):null;
     if(date && !Number.isNaN(date.getTime()))parts.push(`${text.date}: ${new Intl.DateTimeFormat(locale==='ru'?'ru-RU':'en-US',{year:'numeric',month:'short',day:'numeric'}).format(date)}`);
     if(elements.meta)elements.meta.textContent=parts.join(' · ');
+    if(zip && zip.browser_download_url)document.querySelectorAll('a[data-download-zip]').forEach(link=>{link.href=zip.browser_download_url;});
+    if(!zip && elements.button)elements.button.textContent=text.open;
     if(!zip && elements.status)elements.status.textContent=text.nozip;
   })
-  .catch(()=>{if(elements.status)elements.status.textContent=text.fail;})
+  .catch(()=>{if(elements.status)elements.status.textContent=text.fail;if(elements.button)elements.button.textContent=text.open;})
   .finally(()=>clearTimeout(timeout));
 })();
 
