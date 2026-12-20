@@ -52,8 +52,8 @@
 │       └── esp32coder.ini
 └── \build_temp       (may be created on build)</code></pre><p class="docs-muted">The build_temp directory is normally created alongside the app when building. For Unicode or OneDrive paths, Coder may relocate temporary build files to a local Windows directory.</p>
 <p class="docs-muted">Avoid Program Files unless the directory is writable. ESP32 Coder creates Projects automatically.</p>
-<h3 id="shared-projects">Cloud or network projects</h3>
-<p>In ESP32 Coder 1.1.17 or later, open <strong>Quick Start → Set Projects folder</strong> in your local app. Select the built-in <code>Projects</code> folder in a cloud-synced directory or on a network share, for example <code>\\Computer\ESP32 Coder\Projects</code>. Coder verifies the folder by reading the adjacent <code>esp32coder.exe</code>. The remote copy can stay closed.</p>
+<h3 id="shared-projects">Shared projects folder for multiple PCs</h3>
+<p>In your local app, open <strong>Quick Start → Set Projects folder</strong>. Select the <code>Projects</code> folder on a network share or in a synced cloud folder, for example <code>\\Computer\ESP32 Coder\Projects</code>. The app verifies that project folders contain <code>esp32coder.ini</code> and checks write access. The remote app copy can stay closed.</p>
 <p>Editing requires write access. For cloud folders, your sync client transfers changes between computers, and builds run locally.</p>
 </section>
 <section class="docs-section" id="first-run"><div class="docs-step">02 / CONFIGURATION</div><h2>Select a board and install components</h2>
