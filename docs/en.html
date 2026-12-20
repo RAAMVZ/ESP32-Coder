@@ -2,7 +2,24 @@
 
 <html class="feed-page" lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><script>
+(function () {
+  try {
+    var ref = document.referrer || '';
+    var host = ref ? new URL(ref).hostname.toLowerCase() : '';
+    if (!/^(?:[a-z0-9-]+\.)*google\.[a-z.]+$/i.test(host)) return;
+    var lang = '';
+    try { lang = navigator.language || (navigator.languages && navigator.languages[0]) || navigator.userLanguage || ''; } catch (_) {}
+    if (!/^ru(?:[-_]|$)/i.test(String(lang))) return;
+    var path = location.pathname;
+    var target = '';
+    if (/\/en\.html$/i.test(path)) target = path.replace(/\/en\.html$/i, '/ru.html');
+    else if (/-en\.html$/i.test(path)) target = path.replace(/-en\.html$/i, '-ru.html');
+    if (!target || target === path) return;
+    location.replace(target + location.search + location.hash);
+  } catch (_) {}
+})();
+</script>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ESP32 Coder — Free Offline ESP32 IDE for Windows</title>
 <meta name="description" content="Free portable ESP32 IDE for Windows. Build and flash offline, import Arduino IDE and PlatformIO projects, manage libraries, use Serial Monitor and LittleFS.">
