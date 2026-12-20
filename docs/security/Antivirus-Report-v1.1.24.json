@@ -1,0 +1,44 @@
+{
+    "schema_version":  4,
+    "application":  "ESP32 Coder",
+    "status":  "passed",
+    "version":  "1.1.24",
+    "release_tag":  "v1.1.24",
+    "audit_session_utc":  "2026-12-20T18:58:18Z",
+    "audit_session_id":  "f0c8020d97564dd29a5c608c050ad5e1",
+    "filename":  "esp32coder.exe",
+    "sha256":  "7e81a1be8863359cf3d802bf2ffc26ec7eed12266a1c6d895fc4c16d331fcef9",
+    "zip_filename":  "ESP32-Coder-1.1.24.zip",
+    "zip_sha256":  "75619c3c85e1db6286908962ffed77ee4f09d5e24440e89266b7ef4307ba3f3d",
+    "windows_authenticode":  {
+                                 "verified":  false,
+                                 "status":  "not_signed",
+                                 "signer":  null
+                             },
+    "updater_ed25519_verified":  true,
+    "scans":  {
+                  "microsoft_defender":  {
+                                             "exe":  {
+                                                         "filename":  "esp32coder.exe",
+                                                         "sha256":  "7e81a1be8863359cf3d802bf2ffc26ec7eed12266a1c6d895fc4c16d331fcef9",
+                                                         "status":  "passed",
+                                                         "scan_utc":  "2026-12-20T18:58:31Z",
+                                                         "scan_started_utc":  "2026-12-20T18:58:26Z",
+                                                         "engine_version":  "1.1.26110.10",
+                                                         "signature_version":  "1.467.78.0",
+                                                         "exit_code":  0
+                                                     },
+                                             "zip":  {
+                                                         "filename":  "ESP32-Coder-1.1.24.zip",
+                                                         "sha256":  "75619c3c85e1db6286908962ffed77ee4f09d5e24440e89266b7ef4307ba3f3d",
+                                                         "status":  "passed",
+                                                         "scan_utc":  "2026-12-20T18:58:40Z",
+                                                         "scan_started_utc":  "2026-12-20T18:58:35Z",
+                                                         "engine_version":  "1.1.26110.10",
+                                                         "signature_version":  "1.467.78.0",
+                                                         "exit_code":  0
+                                                     }
+                                         }
+              },
+    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.24"
+}
