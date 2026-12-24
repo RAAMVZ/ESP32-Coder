@@ -3,19 +3,19 @@
 <html lang="ru"><head>
 <meta charset="utf-8"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ESP32 Coder — документация по MicroPython и Arduino C++</title>
-<meta name="description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
+<title>ESP32 Coder — документация по Arduino C++, MicroPython и Rust</title>
+<meta name="description" content="Настройка ESP32 Coder, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ESP32 Coder">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="ESP32 Coder — документация по MicroPython и Arduino C++">
-<meta property="og:description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
+<meta property="og:title" content="ESP32 Coder — документация по Arduino C++, MicroPython и Rust">
+<meta property="og:description" content="Настройка ESP32 Coder, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/docs-ru.html">
 <meta property="og:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ESP32 Coder — документация по MicroPython и Arduino C++">
-<meta name="twitter:description" content="Настройка ESP32 Coder, первый проект MicroPython с примером main.py, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
+<meta name="twitter:title" content="ESP32 Coder — документация по Arduino C++, MicroPython и Rust">
+<meta name="twitter:description" content="Настройка ESP32 Coder, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка ESP32.">
 <meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -36,9 +36,9 @@
 <div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Документы</span></div>
 <div class="eyebrow">РУКОВОДСТВО / ESP32 CODER <span class="wver" data-doc-version>v1.1.22</span></div>
 <h1>Начните работать <em>без лишних настроек</em></h1>
-<p>Первый запуск, проекты MicroPython, импорт из Arduino IDE и PlatformIO.</p>
+<p>Первый запуск, Arduino C++, MicroPython, Rust (beta), импорт из Arduino IDE и PlatformIO.</p>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#troubleshooting">09 · Частые вопросы</a></aside><div class="docs-body">
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#rust">09 · Rust (beta)</a><a href="#troubleshooting">10 · Частые вопросы</a></aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / ПЕРВЫЙ ЗАПУСК</div><h2>Установка — в отдельную папку</h2>
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>ESP32 Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">последний релиз ESP32 Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>ESP32 Coder</code> целиком</strong>. В результате получится <code>C:\Dev\ESP32 Coder</code>.</li><li>Запускайте <code>esp32coder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
@@ -51,7 +51,6 @@
 │       ├── MyProject1.cpp
 │       └── esp32coder.ini
 └── \build_temp       (возможна после сборки)</code></pre><p class="docs-muted">В обычном случае build_temp создаётся рядом с программой при сборке. Если путь содержит кириллицу или находится в OneDrive, Coder может перенести временную сборку в локальный каталог Windows.</p>
-<p class="docs-muted">Не рекомендуем <code>Program Files</code> без прав записи. Папка Projects создаётся программой автоматически.</p>
 <h3 id="shared-projects">Общая папка проектов для нескольких ПК</h3>
 <p>В локальной программе откройте <strong>«Быстрый старт» → «Задать папку проектов»</strong>. Выберите папку <code>Projects</code> на сетевом ресурсе или в синхронизируемом облаке, например <code>\\Компьютер\ESP32 Coder\Projects</code>. Программа проверит, что в папках проектов есть файл <code>esp32coder.ini</code>, и проверит доступ на запись. Удалённая копия программы может оставаться закрытой.</p>
 <p>Для редактирования нужен доступ на запись. При работе с облачной папкой клиент синхронизации передаёт изменения между компьютерами, а сборка выполняется локально.</p>
@@ -172,7 +171,18 @@ for step in range(1, 4):
 <p><a href="examples/micropython/main.py" download>Скачать main.py</a></p>
 <p>Для нескольких файлов используйте <strong>«Файлы на плату»</strong>. Размещайте <code>main.py</code> в корне файловой системы ESP32, а модули — по путям, которые ожидает ваш код. Если COM-порт занят, отключите монитор порта перед запуском или копированием. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">Порядок запуска MicroPython</a>.</p>
 </section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">09 / СОВЕТЫ</div><h2>Если что-то не получается</h2>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA)</div><h2>Rust на ESP32</h2>
+<p>В ESP32 Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты, сборка и прошивка без внешних IDE.</p>
+<ol>
+<li>Откройте <strong>«Компоненты» → «Rust»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> и <strong>espflash</strong>. Кнопка «Установить все компоненты» ставит всё отсутствующее.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> и <code>.cargo/config.toml</code> под выбранный чип.</li>
+<li>Нажмите <strong>«Проверить»</strong> (<code>cargo check --release</code>) или <strong>«Собрать»</strong> (<code>cargo build --release</code>). Платы Xtensa (ESP32/S2/S3) собираются тулчейном <code>esp</code>, RISC-V — стабильным Rust с установленным target.</li>
+<li>Подключите плату и нажмите <strong>«Загрузить»</strong> — прошивка записывается через <code>espflash</code>.</li>
+</ol>
+<p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
+<p class="docs-muted">Режим Rust помечен как beta: проверяйте сборку и работу прошивки на своей плате.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СОВЕТЫ</div><h2>Если что-то не получается</h2>
 <details><summary>Нет SDK или toolchain</summary><p>Выберите нужную плату и откройте «Компоненты». Дождитесь установки для соответствующего семейства ESP32 и повторите сборку.</p></details>
 <details><summary>Импорт не видит .ino или platformio.ini</summary><p>Выбирайте корневую папку: для Arduino — каталог с главным .ino, для PlatformIO — каталог с platformio.ini.</p></details>
 <details><summary>Нет COM-порта</summary><p>Проверьте USB-кабель, драйвер USB-UART и не занят ли порт другим монитором. После подключения обновите список портов.</p></details>
