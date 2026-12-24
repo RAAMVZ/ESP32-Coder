@@ -159,7 +159,6 @@ monitor_speed = 115200</code></pre>
     ├── \ArduinoJson
     ├── \ESP_Async_WebServer
     └── \Async_TCP       ← required dependency retained</code></pre>
-<div class="docs-note"><strong>Important:</strong> this is <strong>project library cleanup</strong>, not compiler cache cleaning. A library used only for another board configuration, future code, an external script, or a nonstandard dynamic inclusion might not be detected. Back up such libraries outside <code>\libs</code> before the first successful build. A normal copy-based import does not remove libraries from the shared Arduino IDE folder.</div>
 <h3 id="libraries-new">3. Use the same workflow for new projects</h3>
 <ol>
 <li>Create a new project, for example <code>MyProject2</code>. Coder creates the project folder and <code>\libs</code>.</li>
