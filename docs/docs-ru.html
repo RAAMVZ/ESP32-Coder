@@ -21,7 +21,7 @@
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="x-default" rel="alternate"/>
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
-<link href="style.css?v=brand-partners-8" rel="stylesheet"/>
+<link href="style.css?v=docs-modes-1" rel="stylesheet"/>
 <script defer src="site-config.js?v=v1.1.25"></script><script defer src="docs-version.js"></script><script defer src="download-zip.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://raamvz.github.io/ESP32-Coder/ru.html"}, {"@type": "ListItem", "position": 2, "name": "Документация", "item": "https://raamvz.github.io/ESP32-Coder/docs-ru.html"}]}</script>
 </head><body id="top">
@@ -29,17 +29,28 @@
 <header class="site-header docs-header"><div class="container header-inner">
 <a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a>
 <div aria-label="Другие проекты RAAMVZ" class="brand-partners" role="group"><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a></div>
-<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="#first-run">Начало</a><a href="#arduino">Arduino IDE</a><a href="#platformio">PlatformIO</a><a href="#micropython">MicroPython</a></nav>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="#mode-arduino">Arduino C++</a><a href="#mode-micropython">MicroPython</a><a href="#mode-rust">Rust (beta)</a></nav>
 <a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Документы</span></div>
 <div class="eyebrow">РУКОВОДСТВО / ESP32 CODER <span class="wver" data-doc-version>v1.1.22</span></div>
 <h1>Начните работать <em>без лишних настроек</em></h1>
-<p>Первый запуск, Arduino C++, MicroPython, Rust (beta), импорт из Arduino IDE и PlatformIO.</p>
+<p>Установка, первый запуск и три режима программирования: Arduino C++, MicroPython и Rust (beta).</p>
+<nav aria-label="Документация по режимам программирования" class="docs-mode-nav">
+<a href="#mode-arduino"><span>Режим 01</span><strong>Arduino C++</strong><small>Проекты, импорт Arduino IDE и PlatformIO, библиотеки и сборка</small></a>
+<a href="#mode-micropython"><span>Режим 02</span><strong>MicroPython</strong><small>Скрипты, запуск и файлы на плате</small></a>
+<a href="#mode-rust"><span>Режим 03</span><strong>Rust (beta)</strong><small>Cargo-проекты, сборка и прошивка</small></a>
+</nav>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#rust">09 · Rust (beta)</a><a href="#troubleshooting">10 · Частые вопросы</a></aside><div class="docs-body">
-<section class="docs-section" id="install"><div class="docs-step">01 / ПЕРВЫЙ ЗАПУСК</div><h2>Установка — в отдельную папку</h2>
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Общее</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Библиотеки проекта</a><a href="#build-upload">07 · Сборка и прошивка</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">MicroPython</div><a href="#micropython">08 · Первый проект MicroPython</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust на ESP32</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Справка</div><a href="#troubleshooting">10 · Частые вопросы</a></div>
+</aside><div class="docs-body">
+<section class="docs-section" id="install"><div class="docs-step">01 / ОБЩЕЕ · УСТАНОВКА</div><h2>Установка — в отдельную папку</h2>
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>ESP32 Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">последний релиз ESP32 Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>ESP32 Coder</code> целиком</strong>. В результате получится <code>C:\Dev\ESP32 Coder</code>.</li><li>Запускайте <code>esp32coder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
 <pre class="docs-tree"><code>C:\Dev\ESP32 Coder
@@ -55,10 +66,11 @@
 <p>В локальной программе откройте <strong>«Быстрый старт» → «Задать папку проектов»</strong>. Выберите папку <code>Projects</code> на сетевом ресурсе или в синхронизируемом облаке, например <code>\\Компьютер\ESP32 Coder\Projects</code>. Программа проверит, что в папках проектов есть файл <code>esp32coder.ini</code>, и проверит доступ на запись. Удалённая копия программы может оставаться закрытой.</p>
 <p>Для редактирования нужен доступ на запись. При работе с облачной папкой клиент синхронизации передаёт изменения между компьютерами, а сборка выполняется локально.</p>
 </section>
-<section class="docs-section" id="first-run"><div class="docs-step">02 / НАСТРОЙКА</div><h2>Выберите плату и установите компоненты</h2>
+<section class="docs-section" id="first-run"><div class="docs-step">02 / ОБЩЕЕ · ПЕРВЫЙ ЗАПУСК</div><h2>Выберите плату и установите компоненты</h2>
 <ol><li>Запустите ESP32 Coder и в меню <strong>«Плата, порт»</strong> выберите вашу модель. Для примеров ниже — <strong>ESP32 Dev Module</strong>.</li><li>Откройте <strong>«Компоненты»</strong> и установите предлагаемые для выбранной платы <strong>SDK/Arduino Core и toolchain</strong>. Набор зависит от семейства ESP32.</li><li>При необходимости откройте <strong>«Библиотеки»</strong> и установите внешние библиотеки проекта.</li><li>Подключите плату USB-кабелем с передачей данных и выберите её COM-порт.</li></ol>
 <p class="docs-muted">ESP32 Coder работает без VPN: для локального редактирования, сборки и прошивки он не нужен. Первоначальная загрузка SDK, инструментов и библиотек требует интернета; после установки можно работать оффлайн.</p></section>
-<section class="docs-section" id="coder-project"><div class="docs-step">03 / РОДНОЙ ФОРМАТ</div><h2>Готовый проект ESP32 Coder</h2>
+<div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Режим 01</span><h2>Arduino C++</h2><p>Проекты Coder, импорт Arduino IDE и PlatformIO, библиотеки и сборка прошивки.</p></div>
+<section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · ПРОЕКТ CODER</div><h2>Готовый проект ESP32 Coder</h2>
 <p>Демонстрационный <strong>ESP32_Smart_Monitor</strong> — проект с восемью исходными файлами: Wi-Fi точка доступа, HTTP-страница с JSON, чтение ADC и настройки через Preferences. Архив теперь содержит конфигурацию <code>esp32coder.ini</code> и каталог <code>\libs</code> — это формат проекта Coder.</p>
 <pre class="docs-tree"><code>\ESP32_Smart_Monitor
 ├── \libs                ← библиотеки проекта
@@ -81,7 +93,7 @@ ADC: 1.55 V | Avg: 1.51 V
 ADC: 1.60 V | Avg: 1.52 V
 ADC: 1.68 V | Avg: 1.54 V</code></pre>
 <p class="docs-muted">Числа здесь рассчитаны по алгоритму SensorHub из примерных значений ADC. При подключении настоящей ESP32 они будут зависеть от напряжения на GPIO34. Программа не выводит Wi-Fi SSID, IP-адрес или HTTP-статус в Serial.</p></section>
-<section class="docs-section" id="arduino"><div class="docs-step">04 / ИМПОРТ ИЗ ARDUINO IDE</div><h2>Как импортировать Arduino-скетч</h2>
+<section class="docs-section" id="arduino"><div class="docs-step">04 / ARDUINO C++ · ИМПОРТ ARDUINO IDE</div><h2>Как импортировать Arduino-скетч</h2>
 <p>ESP32 Coder импортирует <strong>папку проекта</strong> с главным файлом <code>.ino</code>, а не только содержимое открытого редактора.</p>
 <pre class="docs-tree"><code>\Arduino_Blink_Serial
 ├── Arduino_Blink_Serial.ino
@@ -93,7 +105,7 @@ void setup() { Serial.begin(115200); pinMode(LED_PIN, OUTPUT); }
 void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW); delay(500); }</code></pre>
 <ol><li><a download="" href="assets/Arduino_Import_Example.zip">Скачайте пример Arduino IDE ↓</a> и распакуйте его <strong>вне</strong> папки Coder Projects.</li><li>В программе нажмите <strong>«Открыть» → «Импорт проекта Arduino IDE»</strong>.</li><li>Выберите <strong>папку</strong> <code>Arduino_Blink_Serial</code> (в ней лежит <code>.ino</code>).</li><li>Укажите имя нового проекта и подтвердите импорт — он появится в <code>\Projects</code>.</li><li>Проверьте плату, библиотеки, затем нажмите <strong>«Проверить»</strong> или <strong>«Собрать»</strong>.</li></ol>
 <div class="docs-note">ESP32 Coder адаптирует Arduino-скетч к C++ и создаёт собственный <code>esp32coder.ini</code>. Оригинал из Arduino IDE остаётся на месте.</div><p>После импорта большого скетча удобно <a href="#libraries-doc">скопировать общие библиотеки Arduino IDE в <code>\libs</code> и после успешной сборки программа автоматически удалит лишние</a>.</p></section>
-<section class="docs-section" id="platformio"><div class="docs-step">05 / ИМПОРТ ИЗ PLATFORMIO</div><h2>Как импортировать проект PlatformIO</h2>
+<section class="docs-section" id="platformio"><div class="docs-step">05 / ARDUINO C++ · ИМПОРТ PLATFORMIO</div><h2>Как импортировать проект PlatformIO</h2>
 <p>Для импорта выберите <strong>корневую папку</strong> проекта, где находится <code>platformio.ini</code>. Не выбирайте отдельно <code>\src</code>.</p>
 <p>Структура ниже относится к исходному проекту PlatformIO, а не к проекту Coder:</p><pre class="docs-tree"><code>\PlatformIO_Blink_Serial
 ├── platformio.ini
@@ -108,7 +120,7 @@ framework = arduino
 monitor_speed = 115200</code></pre>
 <ol><li><a download="" href="assets/PlatformIO_Import_Example.zip">Скачайте пример PlatformIO ↓</a> и распакуйте в отдельное место.</li><li>Выберите <strong>«Открыть» → «Импорт проекта PlatformIO»</strong>.</li><li>Укажите папку <code>PlatformIO_Blink_Serial</code> с <code>platformio.ini</code>.</li><li>Подтвердите имя проекта. Кодер перенесёт исходники, настройки платы и сведения о зависимостях в собственный проект.</li><li>Проверьте выбранную плату и установленные библиотеки. Нажмите <strong>«Собрать»</strong>.</li></ol>
 <div class="docs-note"><code>platformio.ini</code> используется для чтения параметров, но в проект Coder не копируется. Вместо него создаётся <code>esp32coder.ini</code>. Локальные библиотеки из <code>\lib</code> и доступного кэша <code>\.pio\libdeps</code> могут импортироваться в <code>\libs</code>; отсутствующие зависимости устанавливаются отдельно.</div></section>
-<section class="docs-section" id="libraries-doc"><div class="docs-step">06 / БИБЛИОТЕКИ И ЗАВИСИМОСТИ</div><h2>Импорт библиотек Arduino IDE в папку libs и автоматическая очистка</h2>
+<section class="docs-section" id="libraries-doc"><div class="docs-step">06 / ARDUINO C++ · БИБЛИОТЕКИ И ЗАВИСИМОСТИ</div><h2>Импорт библиотек Arduino IDE в папку libs и автоматическая очистка</h2>
 <p>В ESP32 Coder библиотеки привязываются к <strong>конкретному проекту</strong>. Каждая внешняя библиотека хранится в своей подпапке <code>\libs</code>, рядом с исходниками и <code>esp32coder.ini</code>. Благодаря этому проект можно перенести на другой компьютер вместе с нужными библиотеками — их не придётся искать в общей папке Arduino IDE.</p>
 <div class="docs-notice"><strong>Особенно удобно при импорте больших Arduino-проектов.</strong> Можно сначала скопировать в <code>\libs</code> библиотеки из общей папки Arduino IDE, а после <strong>первой успешной компиляции</strong> ESP32 Coder сам удалит из проекта библиотеки, которые не используются в текущем коде и не требуются зависимостями.</div>
 <h3 id="libraries-import">1. Как импортировать библиотеки</h3>
@@ -151,10 +163,11 @@ monitor_speed = 115200</code></pre>
 </ol>
 <p>Если после этого добавите в проект новый модуль или <code>#include</code>, просто установите недостающую библиотеку в <code>\libs</code> и соберите снова. Это позволяет содержать проект компактным и не засорять его общим набором Arduino-библиотек.</p>
 </section>
-<section class="docs-section" id="build-upload"><div class="docs-step">07 / РАБОТА С ПЛАТОЙ</div><h2>Проверка, сборка, прошивка</h2>
+<section class="docs-section" id="build-upload"><div class="docs-step">07 / ARDUINO C++ · СБОРКА И ПРОШИВКА</div><h2>Проверка, сборка, прошивка</h2>
 <div class="docs-action-grid"><div><strong>Проверить</strong><p>Проверка проекта и зависимостей без прошивки.</p></div><div><strong>Собрать</strong><p>Компиляция и создание файла прошивки BIN.</p></div><div><strong>Загрузить</strong><p>Сборка и прошивка через выбранный COM-порт.</p></div></div>
 <p>Для диагностики используйте <strong>«Монитор и плоттер»</strong>; скорость порта должна совпадать с <code>Serial.begin(...)</code>, в примерах — <code>115200</code>.</p></section>
-<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON</div><h2>Первый проект MicroPython</h2>
+<div class="docs-mode-divider" id="mode-micropython"><span class="docs-mode-kicker">Режим 02</span><h2>MicroPython</h2><p>Скрипты Python, запуск на плате, копирование файлов и библиотеки MicroPython.</p></div>
+<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON · ПЕРВЫЙ ПРОЕКТ</div><h2>Первый проект MicroPython</h2>
 <ol>
 <li>Подключите ESP32 по USB, выберите модель платы и её COM-порт в Coder. Переключите язык редактора на <strong>MicroPython</strong>.</li>
 <li>В разделе <strong>«Компоненты» → «MicroPython»</strong> при необходимости установите Python и mpremote. Если на плате ещё нет MicroPython, нажмите <strong>«Скачать прошивку .bin»</strong>, затем <strong>«Прошить .bin…»</strong> и выберите скачанный образ для своей платы. Для записи нужна установленная утилита esptool.</li>
@@ -170,7 +183,8 @@ for step in range(1, 4):
 <p><a href="examples/micropython/main.py" download>Скачать main.py</a></p>
 <p>Для нескольких файлов используйте <strong>«Файлы на плату»</strong>. Размещайте <code>main.py</code> в корне файловой системы ESP32, а модули — по путям, которые ожидает ваш код. Если COM-порт занят, отключите монитор порта перед запуском или копированием. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">Порядок запуска MicroPython</a>.</p>
 </section>
-<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA)</div><h2>Rust на ESP32</h2>
+<div class="docs-mode-divider" id="mode-rust"><span class="docs-mode-kicker">Режим 03</span><h2>Rust (beta)</h2><p>Cargo-проекты, сборка и прошивка без внешних IDE.</p></div>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA) · ПРОЕКТ И СБОРКА</div><h2>Rust на ESP32</h2>
 <p>В ESP32 Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты, сборка и прошивка без внешних IDE.</p>
 <ol>
 <li>Откройте <strong>«Компоненты» → «Rust»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> и <strong>espflash</strong>. Кнопка «Установить все компоненты» ставит всё отсутствующее.</li>
@@ -181,7 +195,7 @@ for step in range(1, 4):
 <p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
 <p class="docs-muted">Режим Rust помечен как beta: проверяйте сборку и работу прошивки на своей плате.</p>
 </section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СОВЕТЫ</div><h2>Если что-то не получается</h2>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СПРАВКА · ЧАСТЫЕ ВОПРОСЫ</div><h2>Если что-то не получается</h2>
 <details><summary>Нет SDK или toolchain</summary><p>Выберите нужную плату и откройте «Компоненты». Дождитесь установки для соответствующего семейства ESP32 и повторите сборку.</p></details>
 <details><summary>Импорт не видит .ino или platformio.ini</summary><p>Выбирайте корневую папку: для Arduino — каталог с главным .ino, для PlatformIO — каталог с platformio.ini.</p></details>
 <details><summary>Нет COM-порта</summary><p>Проверьте USB-кабель, драйвер USB-UART и не занят ли порт другим монитором. После подключения обновите список портов.</p></details>
