@@ -20,19 +20,19 @@
 })();
 </script>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ESP32 Coder Documentation — MicroPython and Arduino C++</title>
-<meta name="description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
+<title>ESP32 Coder Documentation — Arduino C++, MicroPython and Rust</title>
+<meta name="description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ESP32 Coder">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="ESP32 Coder Documentation — MicroPython and Arduino C++">
-<meta property="og:description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
+<meta property="og:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython and Rust">
+<meta property="og:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/docs-en.html">
 <meta property="og:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ESP32 Coder Documentation — MicroPython and Arduino C++">
-<meta name="twitter:description" content="Set up ESP32 Coder, run your first MicroPython project with a main.py example, and import, build and flash Arduino IDE and PlatformIO projects.">
+<meta name="twitter:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython and Rust">
+<meta name="twitter:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -53,9 +53,9 @@
 <div class="docs-breadcrumb"><a href="en.html">Home</a><span>/</span><span>Docs</span></div>
 <div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.22</span></div>
 <h1>Get started <em>without a complex setup</em></h1>
-<p>First launch, MicroPython projects, and importing Arduino IDE and PlatformIO projects.</p>
+<p>First launch, Arduino C++, MicroPython and Rust (beta) projects, and importing Arduino IDE and PlatformIO projects.</p>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">ON THIS PAGE</div><a href="#install">01 · Install</a><a href="#first-run">02 · First launch</a><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Import &amp; clean libs</a><a href="#build-upload">07 · Build &amp; flash</a><a href="#micropython">08 · MicroPython project</a><a href="#troubleshooting">09 · Troubleshooting</a></aside><div class="docs-body">
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">ON THIS PAGE</div><a href="#install">01 · Install</a><a href="#first-run">02 · First launch</a><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Import &amp; clean libs</a><a href="#build-upload">07 · Build &amp; flash</a><a href="#micropython">08 · MicroPython project</a><a href="#rust">09 · Rust (beta)</a><a href="#troubleshooting">10 · Troubleshooting</a></aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / INSTALLATION</div><h2>Run from a dedicated folder</h2>
 <div class="docs-notice"><strong>We recommend downloading the ZIP archive containing the <code>ESP32 Coder</code> folder.</strong> On the <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">latest GitHub release page</a>, choose the ZIP file. The separate <code>.exe</code> release asset is intended for automatic updates. Never run the app directly from the archive or a temporary directory: components, caches, projects, and settings need a permanent writable folder.</div>
 <ol><li>Open the <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">latest ESP32 Coder release</a> and download the <strong>ZIP archive</strong>.</li><li>Create a permanent parent folder, such as <code>C:\Dev</code>, preferably outside OneDrive.</li><li>Extract the complete <strong><code>ESP32 Coder</code> folder</strong> from the ZIP into it. The app will be at <code>C:\Dev\ESP32 Coder</code>.</li><li>Run <code>esp32coder.exe</code> from that folder. Keep the entire working directory together; the standalone EXE release asset is reserved for the automatic update workflow.</li></ol>
@@ -68,7 +68,6 @@
 │       ├── MyProject1.cpp
 │       └── esp32coder.ini
 └── \build_temp       (may be created on build)</code></pre><p class="docs-muted">The build_temp directory is normally created alongside the app when building. For Unicode or OneDrive paths, Coder may relocate temporary build files to a local Windows directory.</p>
-<p class="docs-muted">Avoid Program Files unless the directory is writable. ESP32 Coder creates Projects automatically.</p>
 <h3 id="shared-projects">Shared projects folder for multiple PCs</h3>
 <p>In your local app, open <strong>Quick Start → Set Projects folder</strong>. Select the <code>Projects</code> folder on a network share or in a synced cloud folder, for example <code>\\Computer\ESP32 Coder\Projects</code>. The app verifies that project folders contain <code>esp32coder.ini</code> and checks write access. The remote app copy can stay closed.</p>
 <p>Editing requires write access. For cloud folders, your sync client transfers changes between computers, and builds run locally.</p>
@@ -189,7 +188,18 @@ for step in range(1, 4):
 <p><a href="examples/micropython/main.py" download>Download main.py</a></p>
 <p>Use <strong>Files to board</strong> for multiple files. Place <code>main.py</code> in the root of the ESP32 filesystem and upload modules where your code expects them. If the COM port is busy, disconnect the serial monitor before running or copying files. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">MicroPython boot sequence</a>.</p>
 </section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">09 / TROUBLESHOOTING</div><h2>Common questions</h2>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA)</div><h2>Rust on ESP32</h2>
+<p>ESP32 Coder includes a <strong>Rust (beta)</strong> mode: Cargo projects, builds and flashing without external IDEs.</p>
+<ol>
+<li>Open <strong>Components → Rust</strong> and install <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> and <strong>espflash</strong>. The “Install all components” button adds everything missing.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> and <code>.cargo/config.toml</code> for the selected chip.</li>
+<li>Click <strong>Check</strong> (<code>cargo check --release</code>) or <strong>Build</strong> (<code>cargo build --release</code>). Xtensa boards (ESP32/S2/S3) build with the <code>esp</code> toolchain; RISC-V boards use stable Rust with the installed target.</li>
+<li>Connect the board and click <strong>Upload</strong>; the firmware is flashed with <code>espflash</code>.</li>
+</ol>
+<p>In the <strong>Library Manager</strong>, open the <strong>Rust</strong> tab to see <code>Cargo.toml</code> dependencies, search GitHub for Rust crates and add dependencies to <code>Cargo.toml</code>.</p>
+<p class="docs-muted">Rust mode is beta: verify builds and firmware behavior on your own board.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / TROUBLESHOOTING</div><h2>Common questions</h2>
 <details><summary>SDK or toolchain missing</summary><p>Select your target board and open Components. Install the correct package for that ESP32 family, then retry the build.</p></details>
 <details><summary>Importer cannot find .ino or platformio.ini</summary><p>Select the project root: a folder containing the main .ino for Arduino IDE or platformio.ini for PlatformIO.</p></details>
 <details><summary>COM port missing</summary><p>Check the USB cable, USB-UART driver and whether another serial monitor has claimed the port. Refresh the port list.</p></details>
