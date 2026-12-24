@@ -2823,3 +2823,38 @@ html.feed-page.feed-native-scroll{scroll-snap-type:none !important;scroll-behavi
   html.feed-page .site-header .header-inner .nav-download{grid-row:1 / span 2;}
 
 }
+
+/* ============================================================
+   Documentation grouped by programming modes:
+   General / Arduino C++ / MicroPython / Rust (beta)
+   ============================================================ */
+.docs-sidebar{padding:16px;gap:2px}
+.docs-sidebar-title{margin-bottom:8px}
+.docs-nav-group{display:flex;flex-direction:column;gap:1px;min-width:0}
+.docs-nav-group + .docs-nav-group{margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.docs-nav-mode{font:750 9.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.56;padding:2px 9px 3px}
+html body .docs-sidebar a{display:block;padding:6px 9px;font-size:13.5px;line-height:1.32}
+@media(min-width:951px){
+  .docs-sidebar{max-height:calc(100vh - 130px);overflow-y:auto;scrollbar-width:thin}
+}
+.docs-mode-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:920px}
+.docs-mode-nav a{display:flex;flex-direction:column;gap:4px;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(108,240,199,.08);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+.docs-mode-nav a:hover,.docs-mode-nav a:focus-visible{border-color:#8acabe;transform:translateY(-2px);box-shadow:0 8px 22px rgba(20,72,83,.08)}
+.docs-mode-nav span{font:750 10px var(--font-mono);letter-spacing:.1em;color:var(--mint);text-transform:uppercase}
+.docs-mode-nav strong{font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.docs-mode-nav small{font-size:12px;line-height:1.5;color:var(--muted)}
+.docs-mode-divider{scroll-margin-top:115px;margin:2px 0 34px;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:14px;background:linear-gradient(135deg,rgba(108,240,199,.11),rgba(108,240,199,.02))}
+.docs-mode-kicker{display:block;font:750 10px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+.docs-mode-divider h2{margin:0 0 6px;font-size:clamp(24px,2.6vw,34px);line-height:1.15}
+.docs-mode-divider p{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+@media(max-width:950px){
+  .docs-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;align-items:start;padding:12px;max-height:none;overflow:visible}
+  .docs-nav-group + .docs-nav-group{margin-top:0;padding-top:0;border-top:0}
+  .docs-mode-nav{grid-template-columns:1fr;gap:8px;margin-top:20px}
+  .docs-mode-nav a{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:12px 14px}
+  .docs-mode-nav small{flex-basis:100%}
+}
+@media(max-width:680px){
+  .docs-sidebar{grid-template-columns:1fr}
+  .docs-mode-divider{padding:15px 16px;margin-bottom:24px;scroll-margin-top:78px}
+}
