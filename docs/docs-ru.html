@@ -176,7 +176,7 @@ monitor_speed = 115200</code></pre>
 <li>В разделе <strong>«Компоненты» → «MicroPython (beta)»</strong> при необходимости установите Python и mpremote. Если на плате ещё нет MicroPython, нажмите <strong>«Скачать прошивку .bin»</strong>, затем <strong>«Прошить .bin…»</strong> и выберите скачанный образ для своей платы. Для записи нужна установленная утилита esptool.</li>
 <li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong>, например <code>HelloESP32</code>. Coder создаст <code>\Projects\HelloESP32\main.py</code>. Вставьте код ниже в <code>main.py</code> и нажмите <kbd>Ctrl+S</kbd>.</li>
 <li>Нажмите <strong>«Запустить»</strong>. Во вкладке <strong>«Вывод»</strong> появятся три строки от <code>Hello from ESP32! 1</code> до <code>Hello from ESP32! 3</code>. Примеру достаточно платы и USB-кабеля.</li>
-<li>Для автозапуска нажмите <strong>«Копировать на плату»</strong>, пока открыт <code>main.py</code>. После копирования откройте монитор порта на <code>115200</code> бод и нажмите на плате <strong>RESET</strong> или <strong>EN</strong>. MicroPython запустит <code>/main.py</code>.</li>
+<li>Для автозапуска нажмите <strong>«Копировать на плату»</strong>, пока открыт <code>main.py</code>. После копирования откройте монитор порта на <code>115200</code> бод и нажмите на плате <strong>RESET</strong> или <strong>EN</strong>. MicroPython запустит <code>\main.py</code>.</li>
 </ol>
 <pre class="docs-code"><code>from time import sleep_ms
 
@@ -191,7 +191,7 @@ for step in range(1, 4):
 <p>В ESP32 Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты, сборка и прошивка без внешних IDE.</p>
 <ol>
 <li>Откройте <strong>«Компоненты» → «Rust (beta)»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> и <strong>espflash</strong>. Кнопка «Установить все компоненты» ставит всё отсутствующее.</li>
-<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust (beta)</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> и <code>.cargo/config.toml</code> под выбранный чип.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust (beta)</strong> — Coder создаст <code>Cargo.toml</code>, <code>src\main.rs</code>, <code>build.rs</code> и <code>.cargo\config.toml</code> под выбранный чип.</li>
 <li>Нажмите <strong>«Проверить»</strong> (<code>cargo check --release</code>) или <strong>«Собрать»</strong> (<code>cargo build --release</code>). Платы Xtensa (ESP32/S2/S3) собираются тулчейном <code>esp</code>, RISC-V — стабильным Rust с установленным target.</li>
 <li>Подключите плату и нажмите <strong>«Загрузить»</strong> — прошивка записывается через <code>espflash</code>.</li>
 </ol>
