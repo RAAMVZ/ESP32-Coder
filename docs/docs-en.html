@@ -64,7 +64,7 @@
 <div class="docs-nav-group"><div class="docs-nav-mode">General</div><a href="#install">01 · Installation</a><a href="#first-run">02 · First launch</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Project libraries</a><a href="#build-upload">07 · Build &amp; flash</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">MicroPython (beta)</div><a href="#micropython">08 · First MicroPython (beta) project</a></div>
-<div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust on ESP32</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust (beta) on ESP32</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Reference</div><a href="#troubleshooting">10 · Troubleshooting</a></div>
 </aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / GENERAL · INSTALLATION</div><h2>Run from a dedicated folder</h2>
@@ -204,15 +204,15 @@ for step in range(1, 4):
 <p>Use <strong>Files to board</strong> for multiple files. Place <code>main.py</code> in the root of the ESP32 filesystem and upload modules where your code expects them. If the COM port is busy, disconnect the serial monitor before running or copying files. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">MicroPython boot sequence</a>.</p>
 </section>
 <div class="docs-mode-divider" id="mode-rust"><span class="docs-mode-kicker">Mode 03</span><h2>Rust (beta)</h2><p>Cargo projects, builds and flashing without external IDEs.</p></div>
-<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA) · PROJECT &amp; BUILD</div><h2>Rust on ESP32</h2>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA) · PROJECT &amp; BUILD</div><h2>Rust (beta) on ESP32</h2>
 <p>ESP32 Coder includes a <strong>Rust (beta)</strong> mode: Cargo projects, builds and flashing without external IDEs.</p>
 <ol>
-<li>Open <strong>Components → Rust</strong> and install <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> and <strong>espflash</strong>. The “Install all components” button adds everything missing.</li>
-<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> and <code>.cargo/config.toml</code> for the selected chip.</li>
+<li>Open <strong>Components → Rust (beta)</strong> and install <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> and <strong>espflash</strong>. The “Install all components” button adds everything missing.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust (beta)</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> and <code>.cargo/config.toml</code> for the selected chip.</li>
 <li>Click <strong>Check</strong> (<code>cargo check --release</code>) or <strong>Build</strong> (<code>cargo build --release</code>). Xtensa boards (ESP32/S2/S3) build with the <code>esp</code> toolchain; RISC-V boards use stable Rust with the installed target.</li>
 <li>Connect the board and click <strong>Upload</strong>; the firmware is flashed with <code>espflash</code>.</li>
 </ol>
-<p>In the <strong>Library Manager</strong>, open the <strong>Rust</strong> tab to see <code>Cargo.toml</code> dependencies, search GitHub for Rust crates and add dependencies to <code>Cargo.toml</code>.</p>
+<p>In the <strong>Library Manager</strong>, open the <strong>Rust (beta)</strong> tab to see <code>Cargo.toml</code> dependencies, search GitHub for Rust crates and add dependencies to <code>Cargo.toml</code>.</p>
 <p class="docs-muted">Rust mode is beta: verify builds and firmware behavior on your own board.</p>
 </section>
 <section class="docs-section" id="troubleshooting"><div class="docs-step">10 / REFERENCE · TROUBLESHOOTING</div><h2>Common questions</h2>
