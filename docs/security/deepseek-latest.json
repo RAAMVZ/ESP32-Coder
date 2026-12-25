@@ -7,19 +7,19 @@
   "provider": "DeepSeek API",
   "model": "deepseek-chat",
   "status": "completed",
-  "audit_session_utc": "2026-12-25T06:29:04Z",
-  "scan_utc": "2026-12-25T06:30:26.864Z",
+  "audit_session_utc": "2026-12-25T21:22:16Z",
+  "scan_utc": "2026-12-25T21:23:05.316Z",
   "release_tag": "v1.1.25",
-  "exe_sha256": "e3ad805241a7080c346692f0297034050f55108eafceda42436e8084ba3f31d1",
-  "zip_sha256": "58530b4ab6374f16c79791ebecbde6c674a2759d46e64f561cfdba1042be3b4b",
+  "exe_sha256": "30a7d85a5d31e6bc597e68826bb5a1b99062fde227bc8b0f707270465ad27f14",
+  "zip_sha256": "98c0f7524f1c425a5e36e3970cbeb41f5c8eae24f1e8253b98cfe2f32fc17e17",
   "scope": "quick",
   "coverage_status": "all-runtime-javascript-reviewed",
   "coverage_method": "all-runtime-javascript-files",
   "coverage": {
-    "source_files": 44,
-    "reviewed_files": 44,
-    "reviewed_chunks": 34,
-    "planned_chunks": 34
+    "source_files": 57,
+    "reviewed_files": 57,
+    "reviewed_chunks": 38,
+    "planned_chunks": 38
   },
   "review": {
     "screened_out_candidates": 0,
