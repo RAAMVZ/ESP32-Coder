@@ -47,7 +47,7 @@
 <div class="docs-nav-group"><div class="docs-nav-mode">Общее</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Библиотеки проекта</a><a href="#build-upload">07 · Сборка и прошивка</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">MicroPython (beta)</div><a href="#micropython">08 · Первый проект MicroPython (beta)</a></div>
-<div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust на ESP32</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust (beta) на ESP32</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Справка</div><a href="#troubleshooting">10 · Частые вопросы</a></div>
 </aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / ОБЩЕЕ · УСТАНОВКА</div><h2>Установка — в отдельную папку</h2>
@@ -187,15 +187,15 @@ for step in range(1, 4):
 <p>Для нескольких файлов используйте <strong>«Файлы на плату»</strong>. Размещайте <code>main.py</code> в корне файловой системы ESP32, а модули — по путям, которые ожидает ваш код. Если COM-порт занят, отключите монитор порта перед запуском или копированием. <a href="https://docs.micropython.org/en/latest/reference/reset_boot.html">Порядок запуска MicroPython</a>.</p>
 </section>
 <div class="docs-mode-divider" id="mode-rust"><span class="docs-mode-kicker">Режим 03</span><h2>Rust (beta)</h2><p>Cargo-проекты, сборка и прошивка без внешних IDE.</p></div>
-<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA) · ПРОЕКТ И СБОРКА</div><h2>Rust на ESP32</h2>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA) · ПРОЕКТ И СБОРКА</div><h2>Rust (beta) на ESP32</h2>
 <p>В ESP32 Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты, сборка и прошивка без внешних IDE.</p>
 <ol>
-<li>Откройте <strong>«Компоненты» → «Rust»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> и <strong>espflash</strong>. Кнопка «Установить все компоненты» ставит всё отсутствующее.</li>
-<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> и <code>.cargo/config.toml</code> под выбранный чип.</li>
+<li>Откройте <strong>«Компоненты» → «Rust (beta)»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> и <strong>espflash</strong>. Кнопка «Установить все компоненты» ставит всё отсутствующее.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust (beta)</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> и <code>.cargo/config.toml</code> под выбранный чип.</li>
 <li>Нажмите <strong>«Проверить»</strong> (<code>cargo check --release</code>) или <strong>«Собрать»</strong> (<code>cargo build --release</code>). Платы Xtensa (ESP32/S2/S3) собираются тулчейном <code>esp</code>, RISC-V — стабильным Rust с установленным target.</li>
 <li>Подключите плату и нажмите <strong>«Загрузить»</strong> — прошивка записывается через <code>espflash</code>.</li>
 </ol>
-<p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
+<p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust (beta)</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
 <p class="docs-muted">Режим Rust помечен как beta: проверяйте сборку и работу прошивки на своей плате.</p>
 </section>
 <section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СПРАВКА · ЧАСТЫЕ ВОПРОСЫ</div><h2>Если что-то не получается</h2>
