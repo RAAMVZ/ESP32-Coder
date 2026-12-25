@@ -75,7 +75,7 @@
 ├── \runtime          (components)
 ├── \Projects
 │   └── \MyProject1
-│       ├── \libs
+│       ├── /libs
 │       ├── MyProject1.cpp
 │       └── esp32coder.ini
 └── \build_temp       (may be created on build)</code></pre><p class="docs-muted">The build_temp directory is normally created alongside the app when building. For Unicode or OneDrive paths, Coder may relocate temporary build files to a local Windows directory.</p>
@@ -88,9 +88,9 @@
 <p class="docs-muted">An internet connection is needed for the initial component download. Once installed, local editing, compilation and flashing can work offline.</p></section>
 <div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Mode 01</span><h2>Arduino C++</h2><p>Coder projects, Arduino IDE and PlatformIO imports (Arduino C++ only), libraries and firmware builds.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · NATIVE PROJECT</div><h2>Open a native ESP32 Coder example</h2>
-<p>The <strong>ESP32_Smart_Monitor</strong> example contains eight source files for a Wi-Fi access point, a small HTTP/JSON status endpoint, ADC sampling, and Preferences-based settings. Its ZIP now includes <code>esp32coder.ini</code> and <code>\libs</code>, which make it a native Coder project.</p>
+<p>The <strong>ESP32_Smart_Monitor</strong> example contains eight source files for a Wi-Fi access point, a small HTTP/JSON status endpoint, ADC sampling, and Preferences-based settings. Its ZIP now includes <code>esp32coder.ini</code> and <code>/libs</code>, which make it a native Coder project.</p>
 <pre class="docs-tree"><code>\ESP32_Smart_Monitor
-├── \libs                ← project-local libraries
+├── /libs                ← project-local libraries
 ├── ESP32_Smart_Monitor.cpp
 ├── AppConfig.h
 ├── SensorHub.h
@@ -99,7 +99,7 @@
 ├── WebDashboard.cpp
 ├── SettingsStore.h
 ├── SettingsStore.cpp
-└── esp32coder.ini      ← project configuration</code></pre><p class="docs-muted">Coder creates the project folder and \libs, but not \src or \include. The source and header files in this example sit directly in the project root.</p><p>New projects can use the same <a href="#libraries-new">automatic library cleanup</a>: after a successful build, Coder keeps the used libraries and their dependencies in <code>\libs</code>.</p>
+└── esp32coder.ini      ← project configuration</code></pre><p class="docs-muted">Coder creates the project folder and /libs, but not \src or \include. The source and header files in this example sit directly in the project root.</p><p>New projects can use the same <a href="#libraries-new">automatic library cleanup</a>: after a successful build, Coder keeps the used libraries and their dependencies in <code>/libs</code>.</p>
 <ol><li><a download="" href="assets/ESP32_Smart_Monitor_Coder.zip">Download the native ESP32 Coder project ↓</a>.</li><li>Extract <code>ESP32_Smart_Monitor</code> into <code>C:\Dev\ESP32 Coder\Projects</code> or another permanent workspace.</li><li>In Coder, choose <strong>Open → Open project</strong> and select <code>ESP32_Smart_Monitor</code>.</li><li>Select ESP32 Dev Module and choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
 <div class="docs-note">The example uses ADC input <code>GPIO34</code> on a classic ESP32 Dev Module. Change the pin for ESP32-S3/C3 and other boards; verify hardware compatibility.</div>
 <h3>Expected Serial Monitor output (115200 baud)</h3>
@@ -122,7 +122,7 @@ ADC: 1.68 V | Avg: 1.54 V</code></pre>
 void setup() { Serial.begin(115200); pinMode(LED_PIN, OUTPUT); }
 void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW); delay(500); }</code></pre>
 <ol><li><a download="" href="assets/Arduino_Import_Example.zip">Download the Arduino import example ↓</a> and extract it <strong>outside</strong> Coder's Projects directory.</li><li>Choose <strong>Open → Import Arduino IDE project</strong>.</li><li>Select the <code>Arduino_Blink_Serial</code> <strong>folder</strong> containing the .ino file.</li><li>Set a new project name and confirm. The imported project appears under <code>\Projects</code>.</li><li>Confirm the board and dependencies, then choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
-<div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>\libs</code> and automatically prune unused libraries after a successful build</a>.</p></section>
+<div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>/libs</code> and automatically prune unused libraries after a successful build</a>.</p></section>
 <section class="docs-section" id="platformio"><div class="docs-step">05 / ARDUINO C++ · PLATFORMIO IMPORT</div><h2>Import a PlatformIO project</h2>
 <p>Select the <strong>root project folder</strong> containing <code>platformio.ini</code>, not <code>\src</code> by itself.</p>
 <p class="docs-muted">PlatformIO project import is available only in Arduino C++ mode.</p>
@@ -131,57 +131,57 @@ void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW
 ├── \src
 │   └── main.cpp
 └── \include
-    └── BlinkConfig.h</code></pre><p>After importing into Coder, main.cpp and BlinkConfig.h are placed in the new project root; Coder also creates esp32coder.ini and \libs.</p>
+    └── BlinkConfig.h</code></pre><p>After importing into Coder, main.cpp and BlinkConfig.h are placed in the new project root; Coder also creates esp32coder.ini and /libs.</p>
 <pre class="docs-code"><code>[env:esp32dev]
 platform = espressif32
 board = esp32dev
 framework = arduino
 monitor_speed = 115200</code></pre>
 <ol><li><a download="" href="assets/PlatformIO_Import_Example.zip">Download the PlatformIO import example ↓</a> and extract it outside the Coder workspace.</li><li>Choose <strong>Open → Import PlatformIO project</strong>.</li><li>Select the <code>PlatformIO_Blink_Serial</code> folder with <code>platformio.ini</code>.</li><li>Confirm the new name. Coder copies source files, compatible board settings and dependency information into a native project.</li><li>Confirm the board and libraries, then choose <strong>Build</strong>.</li></ol>
-<div class="docs-note"><code>platformio.ini</code> is read for settings but is not copied into the Coder project. Coder creates <code>esp32coder.ini</code> instead. Local <code>\lib</code> libraries and available <code>\.pio\libdeps</code> caches may be copied into <code>\libs</code>; install any missing libraries separately.</div></section>
-<section class="docs-section" id="libraries-doc"><div class="docs-step">06 / ARDUINO C++ · LIBRARIES &amp; DEPENDENCIES</div><h2>Import Arduino libraries into libs and remove unused packages</h2>
-<p>ESP32 Coder keeps third-party libraries <strong>inside each project</strong>. Every library has its own subfolder under <code>\libs</code>, alongside the source files and <code>esp32coder.ini</code>. This makes projects easier to move between computers without relying on a separate global Arduino IDE library installation.</p>
-<div class="docs-notice"><strong>Particularly useful for imported Arduino projects:</strong> copy libraries from your Arduino IDE collection into <code>\libs</code> first. After the <strong>first successful compilation</strong>, Coder automatically removes project libraries that are not used by the current code or required by other dependencies.</div>
+<div class="docs-note"><code>platformio.ini</code> is read for settings but is not copied into the Coder project. Coder creates <code>esp32coder.ini</code> instead. Local <code>/lib</code> libraries and available <code>\.pio\libdeps</code> caches may be copied into <code>/libs</code>; install any missing libraries separately.</div></section>
+<section class="docs-section" id="libraries-doc"><div class="docs-step">06 / ARDUINO C++ · LIBRARIES &amp; DEPENDENCIES</div><h2>Import Arduino libraries into /libs and remove unused packages</h2>
+<p>ESP32 Coder keeps third-party libraries <strong>inside each project</strong>. Every library has its own subfolder under <code>/libs</code>, alongside the source files and <code>esp32coder.ini</code>. This makes projects easier to move between computers without relying on a separate global Arduino IDE library installation.</p>
+<div class="docs-notice"><strong>Particularly useful for imported Arduino projects:</strong> copy libraries from your Arduino IDE collection into <code>/libs</code> first. After the <strong>first successful compilation</strong>, Coder automatically removes project libraries that are not used by the current code or required by other dependencies.</div>
 <p class="docs-muted">Importing libraries from Arduino IDE is available only in Arduino C++ mode.</p>
 <h3 id="libraries-import">1. Import libraries into a project</h3>
 <ol>
 <li><strong>Open or create a project</strong> in ESP32 Coder. If you are migrating an Arduino sketch, import the folder containing the main <code>.ino</code> first.</li>
 <li>Open <strong>Libraries</strong> and choose the Arduino IDE library-folder import. Select the <strong>shared folder containing individual library subfolders</strong>, for example <code>C:\Users\&lt;user&gt;\Documents\Arduino\libraries</code>, or your custom Arduino libraries location.</li>
-<li>Confirm and allow the copy to finish. Coder places the imported libraries <strong>in the current project's <code>\libs</code> directory</strong>, shows copy progress, and does not pre-filter all files by ESP32 architecture.</li>
-<li>Inspect <code>\libs</code> in the project tree. A normal copy-based import leaves the original Arduino IDE library directory unchanged.</li>
+<li>Confirm and allow the copy to finish. Coder places the imported libraries <strong>in the current project's <code>/libs</code> directory</strong>, shows copy progress, and does not pre-filter all files by ESP32 architecture.</li>
+<li>Inspect <code>/libs</code> in the project tree. A normal copy-based import leaves the original Arduino IDE library directory unchanged.</li>
 </ol>
 <pre class="docs-tree"><code>\Projects
 └── \MyProject1
     ├── MyProject1.cpp
     ├── esp32coder.ini
-    └── \libs
+    └── /libs
         ├── \ArduinoJson
         ├── \ESP_Async_WebServer
         ├── \Async_TCP
         └── \Some_Unused_Library   ← initially copied too</code></pre>
-<p class="docs-muted">You can also install individual libraries through the Libraries manager, search GitHub, or copy library folders directly into <code>\libs</code>. Libraries already shipped with ESP32 Arduino Core usually do not need separate installation.</p>
+<p class="docs-muted">You can also install individual libraries through the Libraries manager, search GitHub, or copy library folders directly into <code>/libs</code>. Libraries already shipped with ESP32 Arduino Core usually do not need separate installation.</p>
 <h3 id="libraries-cleanup">2. What happens after the first successful build</h3>
 <ol>
 <li>Choose the target board and click <strong>Build</strong> (or complete a full <strong>Check</strong> that successfully compiles). Coder examines <code>#include</code> directives, library headers, and dependencies between libraries.</li>
 <li>Coder compiles and links the project. <strong>Cleanup runs only after successful compilation and linking</strong>, and after BIN generation for a Build operation. Libraries are not deleted when the operation fails or is cancelled.</li>
-<li>Libraries used directly or transitively are retained. Recognized unused library folders are removed <strong>from the project only</strong> (normally <code>\libs</code>; cleanup can also cover project-local <code>\lib</code> and <code>\.pio\libdeps</code>).</li>
+<li>Libraries used directly or transitively are retained. Recognized unused library folders are removed <strong>from the project only</strong> (normally <code>/libs</code>; cleanup can also cover project-local <code>/lib</code> and <code>\.pio\libdeps</code>).</li>
 <li>The Output console shows <code>LIBRARY CLEANUP REPORT AFTER SUCCESSFUL VERIFY/BUILD</code>, including the number of libraries scanned, removed, and kept. You can reinstall or reimport a library later if needed.</li>
 </ol>
 <pre class="docs-tree"><code>\MyProject1
 ├── MyProject1.cpp
 ├── esp32coder.ini
-└── \libs
+└── /libs
     ├── \ArduinoJson
     ├── \ESP_Async_WebServer
     └── \Async_TCP       ← required dependency retained</code></pre>
 <h3 id="libraries-new">3. Use the same workflow for new projects</h3>
 <ol>
-<li>Create a new project, for example <code>MyProject2</code>. Coder creates the project folder and <code>\libs</code>.</li>
-<li>Add likely dependencies using <strong>Libraries</strong> or copy folders into <code>\libs</code>.</li>
+<li>Create a new project, for example <code>MyProject2</code>. Coder creates the project folder and <code>/libs</code>.</li>
+<li>Add likely dependencies using <strong>Libraries</strong> or copy folders into <code>/libs</code>.</li>
 <li>Write your code with the necessary <code>#include</code> directives and complete the first successful Build.</li>
 <li>Review the cleanup report: Coder retains used libraries and their dependencies, removing the recognized extras.</li>
 </ol>
-<p>If you later add a new module or <code>#include</code>, install the missing library into <code>\libs</code> and build again. This keeps the project portable and avoids carrying your entire Arduino IDE library collection.</p>
+<p>If you later add a new module or <code>#include</code>, install the missing library into <code>/libs</code> and build again. This keeps the project portable and avoids carrying your entire Arduino IDE library collection.</p>
 </section>
 <section class="docs-section" id="build-upload"><div class="docs-step">07 / ARDUINO C++ · BUILD &amp; FLASH</div><h2>Check, build and flash</h2>
 <div class="docs-action-grid"><div><strong>Check</strong><p>Inspect project configuration and dependencies without flashing.</p></div><div><strong>Build</strong><p>Compile and generate a firmware BIN.</p></div><div><strong>Upload</strong><p>Build and flash using the selected COM port.</p></div></div>
