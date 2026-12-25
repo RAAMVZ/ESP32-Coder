@@ -2860,3 +2860,7 @@ html body .docs-sidebar a{display:block;padding:6px 9px;font-size:13.5px;line-he
   .docs-sidebar{grid-template-columns:1fr}
   .docs-mode-divider{padding:15px 16px;margin-bottom:24px;scroll-margin-top:78px}
 }
+
+/* Trema mirror note: Arduino C++ only */
+.trema-note{display:block;margin-top:7px;font-size:12px;font-weight:600;line-height:1.40;letter-spacing:0;color:var(--muted)}
+.spotlight-kicker .trema-note{display:inline;margin:0 0 0 5px;font-size:10px;font-weight:700;letter-spacing:.04em}
