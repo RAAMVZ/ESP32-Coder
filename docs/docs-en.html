@@ -193,7 +193,7 @@ monitor_speed = 115200</code></pre>
 <li>In <strong>Components → MicroPython (beta)</strong>, install Python and mpremote if needed. If the board needs MicroPython firmware, click <strong>Download firmware .bin</strong>, then <strong>Flash .bin…</strong> and select the image for your board. Flashing requires esptool.</li>
 <li>In <strong>Quick Start</strong>, click <strong>New Project</strong> and enter a name such as <code>HelloESP32</code>. Coder creates <code>\Projects\HelloESP32\main.py</code>. Paste the example below into <code>main.py</code> and press <kbd>Ctrl+S</kbd>.</li>
 <li>Click <strong>Run</strong>. Look for three lines in <strong>Output</strong>, from <code>Hello from ESP32! 1</code> through <code>Hello from ESP32! 3</code>. All you need for this example is the board and a USB cable.</li>
-<li>To run it at boot, keep <code>main.py</code> open and click <strong>Copy to board</strong>. After copying, open the serial monitor at <code>115200</code> baud and press <strong>RESET</strong> or <strong>EN</strong> on the board. MicroPython runs <code>/main.py</code>.</li>
+<li>To run it at boot, keep <code>main.py</code> open and click <strong>Copy to board</strong>. After copying, open the serial monitor at <code>115200</code> baud and press <strong>RESET</strong> or <strong>EN</strong> on the board. MicroPython runs <code>\main.py</code>.</li>
 </ol>
 <pre class="docs-code"><code>from time import sleep_ms
 
@@ -208,7 +208,7 @@ for step in range(1, 4):
 <p>ESP32 Coder includes a <strong>Rust (beta)</strong> mode: Cargo projects, builds and flashing without external IDEs.</p>
 <ol>
 <li>Open <strong>Components → Rust (beta)</strong> and install <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src), <strong>Rust targets</strong>, <strong>espup</strong>, <strong>Espressif Rust toolchain (esp)</strong> and <strong>espflash</strong>. The “Install all components” button adds everything missing.</li>
-<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust (beta)</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src/main.rs</code>, <code>build.rs</code> and <code>.cargo/config.toml</code> for the selected chip.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust (beta)</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src\main.rs</code>, <code>build.rs</code> and <code>.cargo\config.toml</code> for the selected chip.</li>
 <li>Click <strong>Check</strong> (<code>cargo check --release</code>) or <strong>Build</strong> (<code>cargo build --release</code>). Xtensa boards (ESP32/S2/S3) build with the <code>esp</code> toolchain; RISC-V boards use stable Rust with the installed target.</li>
 <li>Connect the board and click <strong>Upload</strong>; the firmware is flashed with <code>espflash</code>.</li>
 </ol>
