@@ -20,19 +20,19 @@
 })();
 </script>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ESP32 Coder Documentation — Arduino C++, MicroPython and Rust</title>
-<meta name="description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
+<title>ESP32 Coder Documentation — Arduino C++, MicroPython (beta) and Rust (beta)</title>
+<meta name="description" content="Set up ESP32 Coder, build Arduino C++, MicroPython (beta) and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="ESP32 Coder">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython and Rust">
-<meta property="og:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
+<meta property="og:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython (beta) and Rust (beta)">
+<meta property="og:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython (beta) and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/docs-en.html">
 <meta property="og:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython and Rust">
-<meta name="twitter:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
+<meta name="twitter:title" content="ESP32 Coder Documentation — Arduino C++, MicroPython (beta) and Rust (beta)">
+<meta name="twitter:description" content="Set up ESP32 Coder, build Arduino C++, MicroPython (beta) and Rust (beta) projects, and import, build and flash Arduino IDE and PlatformIO projects.">
 <meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/ESP32-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -46,24 +46,24 @@
 <header class="site-header docs-header"><div class="container header-inner">
 <a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="en.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a>
 <div aria-label="Other RAAMVZ projects" class="brand-partners" role="group"><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a></div>
-<nav aria-label="Navigation" class="main-nav docs-top-nav"><a href="en.html">Home</a><a href="#mode-arduino">Arduino C++</a><a href="#mode-micropython">MicroPython</a><a href="#mode-rust">Rust (beta)</a></nav>
+<nav aria-label="Navigation" class="main-nav docs-top-nav"><a href="en.html">Home</a><a href="#mode-arduino">Arduino C++</a><a href="#mode-micropython">MicroPython (beta)</a><a href="#mode-rust">Rust (beta)</a></nav>
 <a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Download ↗</a>
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="en.html">Home</a><span>/</span><span>Docs</span></div>
-<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.22</span></div>
+<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.24</span></div>
 <h1>Get started <em>without a complex setup</em></h1>
-<p>Installation, first launch and three programming modes: Arduino C++, MicroPython and Rust (beta).</p>
+<p>Installation, first launch and three modes: Arduino C++, MicroPython (beta) and Rust (beta). Arduino IDE and PlatformIO import is available only for Arduino C++.</p>
 <nav aria-label="Documentation by programming mode" class="docs-mode-nav">
-<a href="#mode-arduino"><span>Mode 01</span><strong>Arduino C++</strong><small>Projects, Arduino IDE and PlatformIO import, libraries and builds</small></a>
-<a href="#mode-micropython"><span>Mode 02</span><strong>MicroPython</strong><small>Scripts, running on the board and copying files</small></a>
+<a href="#mode-arduino"><span>Mode 01</span><strong>Arduino C++</strong><small>Projects, Arduino IDE and PlatformIO import (Arduino C++), libraries and builds</small></a>
+<a href="#mode-micropython"><span>Mode 02</span><strong>MicroPython (beta)</strong><small>Scripts, running on the board and copying files</small></a>
 <a href="#mode-rust"><span>Mode 03</span><strong>Rust (beta)</strong><small>Cargo projects, builds and flashing</small></a>
 </nav>
 
 </section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">ON THIS PAGE</div>
 <div class="docs-nav-group"><div class="docs-nav-mode">General</div><a href="#install">01 · Installation</a><a href="#first-run">02 · First launch</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Project libraries</a><a href="#build-upload">07 · Build &amp; flash</a></div>
-<div class="docs-nav-group"><div class="docs-nav-mode">MicroPython</div><a href="#micropython">08 · First MicroPython project</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">MicroPython (beta)</div><a href="#micropython">08 · First MicroPython (beta) project</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust on ESP32</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Reference</div><a href="#troubleshooting">10 · Troubleshooting</a></div>
 </aside><div class="docs-body">
@@ -86,7 +86,7 @@
 <section class="docs-section" id="first-run"><div class="docs-step">02 / GENERAL · FIRST LAUNCH</div><h2>Select a board and install components</h2>
 <ol><li>Launch ESP32 Coder and choose your board from <strong>Board / Port</strong>. Use <strong>ESP32 Dev Module</strong> for the examples.</li><li>Open <strong>Components</strong> and install the required <strong>SDK/Arduino Core and toolchain</strong> for the selected board.</li><li>If required, open <strong>Libraries</strong> and install any missing external dependencies.</li><li>Connect your board using a data-capable USB cable and select its COM port.</li></ol>
 <p class="docs-muted">An internet connection is needed for the initial component download. Once installed, local editing, compilation and flashing can work offline.</p></section>
-<div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Mode 01</span><h2>Arduino C++</h2><p>Coder projects, Arduino IDE and PlatformIO imports, libraries and firmware builds.</p></div>
+<div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Mode 01</span><h2>Arduino C++</h2><p>Coder projects, Arduino IDE and PlatformIO imports (Arduino C++ only), libraries and firmware builds.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · NATIVE PROJECT</div><h2>Open a native ESP32 Coder example</h2>
 <p>The <strong>ESP32_Smart_Monitor</strong> example contains eight source files for a Wi-Fi access point, a small HTTP/JSON status endpoint, ADC sampling, and Preferences-based settings. Its ZIP now includes <code>esp32coder.ini</code> and <code>\libs</code>, which make it a native Coder project.</p>
 <pre class="docs-tree"><code>\ESP32_Smart_Monitor
@@ -112,6 +112,7 @@ ADC: 1.68 V | Avg: 1.54 V</code></pre>
 <p class="docs-muted">These numbers are calculated from illustrative ADC input values using the SensorHub algorithm. On an actual ESP32 they depend on GPIO34 voltage. This example does not print Wi-Fi SSID, IP address, or HTTP status over Serial.</p></section>
 <section class="docs-section" id="arduino"><div class="docs-step">04 / ARDUINO C++ · ARDUINO IDE IMPORT</div><h2>Import an Arduino sketch</h2>
 <p>ESP32 Coder imports the <strong>whole sketch folder</strong> containing the main <code>.ino</code> file, rather than just an editor selection.</p>
+<p class="docs-muted">Arduino IDE project import is available only in Arduino C++ mode.</p>
 <pre class="docs-tree"><code>\Arduino_Blink_Serial
 ├── Arduino_Blink_Serial.ino
 └── BlinkConfig.h</code></pre>
@@ -124,6 +125,7 @@ void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW
 <div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>\libs</code> and automatically prune unused libraries after a successful build</a>.</p></section>
 <section class="docs-section" id="platformio"><div class="docs-step">05 / ARDUINO C++ · PLATFORMIO IMPORT</div><h2>Import a PlatformIO project</h2>
 <p>Select the <strong>root project folder</strong> containing <code>platformio.ini</code>, not <code>\src</code> by itself.</p>
+<p class="docs-muted">PlatformIO project import is available only in Arduino C++ mode.</p>
 <p>This is the original PlatformIO layout, not the resulting Coder project:</p><pre class="docs-tree"><code>\PlatformIO_Blink_Serial
 ├── platformio.ini
 ├── \src
@@ -140,6 +142,7 @@ monitor_speed = 115200</code></pre>
 <section class="docs-section" id="libraries-doc"><div class="docs-step">06 / ARDUINO C++ · LIBRARIES &amp; DEPENDENCIES</div><h2>Import Arduino libraries into libs and remove unused packages</h2>
 <p>ESP32 Coder keeps third-party libraries <strong>inside each project</strong>. Every library has its own subfolder under <code>\libs</code>, alongside the source files and <code>esp32coder.ini</code>. This makes projects easier to move between computers without relying on a separate global Arduino IDE library installation.</p>
 <div class="docs-notice"><strong>Particularly useful for imported Arduino projects:</strong> copy libraries from your Arduino IDE collection into <code>\libs</code> first. After the <strong>first successful compilation</strong>, Coder automatically removes project libraries that are not used by the current code or required by other dependencies.</div>
+<p class="docs-muted">Importing libraries from Arduino IDE is available only in Arduino C++ mode.</p>
 <h3 id="libraries-import">1. Import libraries into a project</h3>
 <ol>
 <li><strong>Open or create a project</strong> in ESP32 Coder. If you are migrating an Arduino sketch, import the folder containing the main <code>.ino</code> first.</li>
@@ -183,11 +186,11 @@ monitor_speed = 115200</code></pre>
 <section class="docs-section" id="build-upload"><div class="docs-step">07 / ARDUINO C++ · BUILD &amp; FLASH</div><h2>Check, build and flash</h2>
 <div class="docs-action-grid"><div><strong>Check</strong><p>Inspect project configuration and dependencies without flashing.</p></div><div><strong>Build</strong><p>Compile and generate a firmware BIN.</p></div><div><strong>Upload</strong><p>Build and flash using the selected COM port.</p></div></div>
 <p>For debugging, open <strong>Serial Monitor and Plotter</strong>. Match its baud rate to <code>Serial.begin(...)</code>; these examples use <code>115200</code>.</p></section>
-<div class="docs-mode-divider" id="mode-micropython"><span class="docs-mode-kicker">Mode 02</span><h2>MicroPython</h2><p>Python scripts, running them on the board, copying files and MicroPython libraries.</p></div>
-<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON · FIRST PROJECT</div><h2>Your first MicroPython project</h2>
+<div class="docs-mode-divider" id="mode-micropython"><span class="docs-mode-kicker">Mode 02</span><h2>MicroPython (beta)</h2><p>Python scripts, running them on the board, copying files and MicroPython (beta) libraries.</p></div>
+<section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON (BETA) · FIRST PROJECT</div><h2>Your first MicroPython (beta) project</h2>
 <ol>
-<li>Connect your ESP32 over USB, select the board and its COM port in Coder, and switch the editor language to <strong>MicroPython</strong>.</li>
-<li>In <strong>Components → MicroPython</strong>, install Python and mpremote if needed. If the board needs MicroPython firmware, click <strong>Download firmware .bin</strong>, then <strong>Flash .bin…</strong> and select the image for your board. Flashing requires esptool.</li>
+<li>Connect your ESP32 over USB, select the board and its COM port in Coder, and switch the editor language to <strong>MicroPython (beta)</strong>.</li>
+<li>In <strong>Components → MicroPython (beta)</strong>, install Python and mpremote if needed. If the board needs MicroPython firmware, click <strong>Download firmware .bin</strong>, then <strong>Flash .bin…</strong> and select the image for your board. Flashing requires esptool.</li>
 <li>In <strong>Quick Start</strong>, click <strong>New Project</strong> and enter a name such as <code>HelloESP32</code>. Coder creates <code>\Projects\HelloESP32\main.py</code>. Paste the example below into <code>main.py</code> and press <kbd>Ctrl+S</kbd>.</li>
 <li>Click <strong>Run</strong>. Look for three lines in <strong>Output</strong>, from <code>Hello from ESP32! 1</code> through <code>Hello from ESP32! 3</code>. All you need for this example is the board and a USB cable.</li>
 <li>To run it at boot, keep <code>main.py</code> open and click <strong>Copy to board</strong>. After copying, open the serial monitor at <code>115200</code> baud and press <strong>RESET</strong> or <strong>EN</strong> on the board. MicroPython runs <code>/main.py</code>.</li>
@@ -217,7 +220,7 @@ for step in range(1, 4):
 <details><summary>Importer cannot find .ino or platformio.ini</summary><p>Select the project root: a folder containing the main .ino for Arduino IDE or platformio.ini for PlatformIO.</p></details>
 <details><summary>COM port missing</summary><p>Check the USB cable, USB-UART driver and whether another serial monitor has claimed the port. Refresh the port list.</p></details>
 <details><summary>Projects or cache do not persist</summary><p>Run the unpacked application from a dedicated writable folder, never from the ZIP or a temporary archive directory.</p></details>
-</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v1.1.22</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
+</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v1.1.24</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
 <span id="site-total-visits" class="site-total-visits" data-counter-locale="en" aria-label="Total site visits"></span>
 <script defer src="visit-counter.js?v=lang24h2"></script>
 </body></html>
