@@ -46,18 +46,27 @@
     stage.style.removeProperty('margin-inline');
     stage.removeAttribute('data-fit-scale');
   };
+  const isVisible = item => {
+    if (!item.getClientRects().length) return false;
+    if (typeof item.checkVisibility === 'function' && !item.checkVisibility()) return false;
+    // Closed FAQ answers keep layout boxes in some engines; only the summary is visible.
+    const closed = item.closest('details:not([open])');
+    if (!closed) return true;
+    const summary = closed.querySelector(':scope > summary');
+    return !!summary && (item === summary || summary.contains(item));
+  };
   const fitProbes = (stage, space) => {
     const outer = stage.getBoundingClientRect();
     if (outer.height > space + 2 || stage.scrollHeight > stage.clientHeight + 3) return false;
     // Check content rather than decorative, absolutely-positioned glows.
     for (const item of stage.querySelectorAll(probes)) {
-      if (!item.getClientRects().length) continue;
+      if (!isVisible(item)) continue;
       const rect = item.getBoundingClientRect();
       if (rect.bottom > outer.bottom - 8 || rect.top < outer.top + 7) return false;
     }
     // A few short stages (especially FAQ) can overflow inside a flex card.
     for (const item of stage.querySelectorAll('h1,h2,h3,p,summary,details,article')) {
-      if (!item.getClientRects().length) continue;
+      if (!isVisible(item)) continue;
       const rect = item.getBoundingClientRect();
       if (rect.bottom > outer.bottom - 7 || rect.top < outer.top + 7) return false;
     }
@@ -195,10 +204,6 @@
       if (!inFit) resize();
     }).observe(header);
   }
-  // Dynamic FAQ cards and delayed font/image loading can affect slide height.
-  stages.forEach(stage => stage.addEventListener('toggle', e => {
-    if (e.target.tagName === 'DETAILS') resize();
-  }, true));
   addEventListener('load', resize, { once: true });
   if (document.fonts?.ready) document.fonts.ready.then(resize).catch(() => {});
   // The release version and verification badges arrive asynchronously.
