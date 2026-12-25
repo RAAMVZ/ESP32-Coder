@@ -204,14 +204,6 @@
       if (!inFit) resize();
     }).observe(header);
   }
-  // FAQ cards expand in place; re-fit only after the 460ms flip animation settles.
-  // A single cancellable timer avoids measuring 3D flip frames or stale open states.
-  let faqResizeTask = 0;
-  stages.forEach(stage => stage.addEventListener('toggle', e => {
-    if (e.target.tagName !== 'DETAILS') return;
-    clearTimeout(faqResizeTask);
-    faqResizeTask = setTimeout(resize, 520);
-  }, true));
   addEventListener('load', resize, { once: true });
   if (document.fonts?.ready) document.fonts.ready.then(resize).catch(() => {});
   // The release version and verification badges arrive asynchronously.
