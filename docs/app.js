@@ -25,7 +25,7 @@
     zip:'Download ZIP for Windows',
     size:'ZIP size',date:'Published',nozip:'No ZIP asset was found in this release — check its GitHub files.'
   };
-  const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(String(config.publishedVersion||'')) ? (String(config.publishedVersion).startsWith('v')?String(config.publishedVersion):'v'+String(config.publishedVersion)) : 'v1.1.7';
+  const fallbackVersion='v1.1.24';
   const root=match ? `https://github.com/${match[1]}/${match[2]}` : 'https://github.com/RAAMVZ/ESP32-Coder';
   const latestUrl=`${root}/releases/latest`;
   const releasesUrl=`${root}/releases`;
@@ -77,7 +77,22 @@
     if(!zip && elements.button)elements.button.textContent=text.open;
     if(!zip && elements.status)elements.status.textContent=text.nozip;
   })
-  .catch(()=>{if(elements.status)elements.status.textContent=text.fail;if(elements.button)elements.button.textContent=text.open;})
+  .catch(async()=>{
+    // GitHub API may be rate-limited; Shields.io exposes the latest release tag with CORS.
+    let fallbackTag='';
+    try{
+      const response=await fetch(`https://img.shields.io/github/v/release/${match[1]}/${match[2]}.json?cacheBust=${Date.now()}`,{cache:'no-store'});
+      if(response.ok){const data=await response.json();const raw=String((data&&(data.value||data.message))||'').trim();if(/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(raw))fallbackTag=raw.startsWith('v')?raw:'v'+raw;}
+    }catch(_){}
+    if(fallbackTag){
+      if(elements.version)elements.version.textContent=fallbackTag;
+      document.querySelectorAll('[data-latest-version]').forEach(el=>{el.textContent=fallbackTag;el.href=latestUrl;});
+      if(elements.status)elements.status.textContent=text.found;
+    }else{
+      if(elements.status)elements.status.textContent=text.fail;
+    }
+    if(elements.button)elements.button.textContent=text.open;
+  })
   .finally(()=>clearTimeout(timeout));
 })();
 
