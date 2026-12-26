@@ -4,7 +4,7 @@
 
 ### Free portable offline IDE for ESP32 on Windows
 
-Arduino C++ and MicroPython in one standalone app, with Arduino IDE and PlatformIO project import.<br>
+Arduino C++, MicroPython (beta) and Rust (beta) in one standalone app, with Arduino IDE and PlatformIO project import (Arduino C++ only).<br>
 No VS Code or plugins required.
 
 [![Latest release](https://img.shields.io/github/v/release/RAAMVZ/ESP32-Coder?label=release&color=2ea44f)](https://github.com/RAAMVZ/ESP32-Coder/releases/latest)
@@ -20,7 +20,7 @@ No VS Code or plugins required.
 
 <br>
 
-<img src="docs/assets/interface-en-coder-css.png" width="900" alt="ESP32 Coder main window: project tree, code editor and build output" />
+<img src="docs/assets/interface-light-en-coder-css.png?v=shots-26-12" width="900" alt="ESP32 Coder main window in the light theme: project tree, code editor and build output" />
 
 </div>
 
@@ -31,7 +31,7 @@ No VS Code or plugins required.
 | | |
 |---|---|
 | ◎ **Works offline** | Fully offline once components are installed. A VPN may interfere with downloads and updates. |
-| ▣ **All in one app** | Editor, compiler, flasher, Serial Monitor and Plotter. |
+| ▣ **All in one app** | Editor, compiler, flasher, Serial Monitor and Plotter, with Arduino C++, MicroPython (beta) and Rust (beta) modes. |
 | ϟ **Turbo builds** | Multicore parallel compilation, persistent object cache, ccache. |
 | ◇ **Smart dependency scan** | Finds required libraries via `#include` and skips unused sources. |
 | ⬡ **Whole ESP32 family** | ESP32, S2, S3, C3, C6 and H2 boards and modules. |
@@ -43,8 +43,8 @@ No VS Code or plugins required.
 1. Download the **ZIP archive** from the [latest release](https://github.com/RAAMVZ/ESP32-Coder/releases/latest)
    *(the separate `.exe` asset is used by the built-in updater)*.
 2. Unpack it anywhere — no installation required — and run **ESP32 Coder**.
-3. Open **Components** and install the tools for Arduino C++ or MicroPython. Shared tools include esptool and 7-Zip.
-4. Create or import a project, select your board and port, then upload firmware or transfer your MicroPython files.
+3. Open **Components** and install the tools for Arduino C++, MicroPython (beta) or Rust (beta). Shared tools include esptool and 7-Zip.
+4. Create or import an Arduino C++ project, or create a MicroPython (beta)/Rust (beta) project, select your board and port, then upload firmware, flash a Rust ELF via espflash, or transfer MicroPython files.
 
 Want to try it right away? Grab a sample project:
 [ESP32 Smart Monitor](docs/assets/ESP32_Smart_Monitor_Coder.zip) ·
@@ -55,8 +55,8 @@ Want to try it right away? Grab a sample project:
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/serial-en-coder-css.png" alt="Serial Monitor" /><br><b>Serial Monitor</b></td>
-    <td align="center"><img src="docs/assets/plotter-en-coder-css.png" alt="Plotter" /><br><b>Real-time Plotter</b></td>
+    <td align="center"><img src="docs/assets/serial-en-coder-css.png?v=shots-26-12" alt="Serial Monitor" /><br><b>Serial Monitor</b></td>
+    <td align="center"><img src="docs/assets/plotter-en-coder-css.png?v=shots-26-12" alt="Plotter" /><br><b>Real-time Plotter</b></td>
   </tr>
 </table>
 
@@ -66,14 +66,23 @@ Want to try it right away? Grab a sample project:
 <summary><b>Projects</b></summary>
 
 - Create and open projects, browse recent projects, restore deleted items
-- Import Arduino IDE and PlatformIO projects; work with multiple files
+- Import Arduino IDE and PlatformIO projects (Arduino C++ only); work with multiple files
 - A dedicated `libs/` folder for each project's libraries
+</details>
+
+<details>
+<summary><b>Rust (beta)</b></summary>
+
+- Cargo projects with `Cargo.toml`, `src\main.rs`, `build.rs` and `.cargo\config.toml` generated for the selected chip
+- Verify with `cargo check --release` and build with `cargo build --release`
+- Components: rustup, Rust stable (rustc, cargo, rust-src), Rust targets, espup, Espressif Rust toolchain and espflash
+- Flash the built Cargo ELF firmware via espflash; crates from `Cargo.toml` are shown in the Rust library tab
 </details>
 
 <details>
 <summary><b>Code editor</b></summary>
 
-- Syntax highlighting for C/C++, HTML, CSS and JavaScript; autocomplete, folding, file tabs
+- Syntax highlighting for C/C++, Python, Rust, HTML, CSS and JavaScript; autocomplete, folding, file tabs
 - Matching brackets and HTML tags, nesting guides
 - Regex search & replace; jump to files, symbols and definitions (`Ctrl+P`, `F12`)
 - Line operations: comment, duplicate, move
@@ -85,6 +94,7 @@ Want to try it right away? Grab a sample project:
 - Verify and build ESP32 firmware with multicore parallel compilation
 - Object cache reused across builds and restarts; ccache support
 - Build progress, cache statistics, ⚡ / ♻️ markers, cancel at any time
+- Build Rust (beta) projects with Cargo for the selected chip (Xtensa via the esp toolchain, RISC-V via stable Rust)
 - Static analysis with cppcheck; copy errors for AI analysis in one click
 </details>
 
@@ -93,7 +103,7 @@ Want to try it right away? Grab a sample project:
 
 - Library Manager: install, update, pin versions, import from a folder
 - Search libraries on GitHub; detect dependencies from `#include`
-- Components Manager: shared esptool and 7-Zip, Arduino ESP32 Core, SDK and toolchain, plus Python, mpremote and MicroPython firmware
+- Components Manager: shared esptool and 7-Zip, Arduino ESP32 Core, SDK and toolchain, plus Python, mpremote and MicroPython firmware, and Rust components (rustup, Rust stable, targets, espup, Espressif Rust toolchain, espflash)
 - Version check for core, SDK, tools and libraries
 </details>
 
@@ -102,6 +112,7 @@ Want to try it right away? Grab a sample project:
 
 - Inspect board information, including chip and flash details; upload compiled firmware or flash a ready-made `.bin` via esptool
 - Build and flash LittleFS filesystem images separately
+- Build and flash Rust (beta) firmware from the Cargo ELF via espflash
 - Serial Monitor and graphical Plotter
 </details>
 
@@ -118,7 +129,7 @@ Every release is checked and signed, and the reports are public:
 <details>
 <summary><b>Do I need Arduino IDE or VS Code?</b></summary>
 
-No. ESP32 Coder is a standalone Windows app. Required SDKs and toolchains are installed from its interface.
+No. ESP32 Coder is a standalone Windows app with Arduino C++, MicroPython (beta) and Rust (beta) modes. Required SDKs, toolchains and Rust components are installed from its interface.
 </details>
 
 <details>
