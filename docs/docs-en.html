@@ -89,7 +89,7 @@
 <div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Mode 01</span><h2>Arduino C++</h2><p>Coder projects, Arduino IDE and PlatformIO imports (Arduino C++ only), libraries and firmware builds.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · NATIVE PROJECT</div><h2>Open a native ESP32 Coder example</h2>
 <p>The <strong>ESP32_Smart_Monitor</strong> example contains eight source files for a Wi-Fi access point, a small HTTP/JSON status endpoint, ADC sampling, and Preferences-based settings. Its ZIP now includes <code>esp32coder.ini</code> and <code>\libs</code>, which make it a native Coder project.</p>
-<pre class="docs-tree"><code>\ESP32_Smart_Monitor
+<pre class="docs-tree"><code>\ESP32 Coder\Projects\ESP32_Smart_Monitor
 ├── \libs                ← project-local libraries
 ├── ESP32_Smart_Monitor.cpp
 ├── AppConfig.h
@@ -121,7 +121,7 @@ ADC: 1.68 V | Avg: 1.54 V</code></pre>
 
 void setup() { Serial.begin(115200); pinMode(LED_PIN, OUTPUT); }
 void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW); delay(500); }</code></pre>
-<ol><li><a download="" href="assets/Arduino_Import_Example.zip">Download the Arduino import example ↓</a> and extract it <strong>outside</strong> Coder's Projects directory.</li><li>Choose <strong>Open → Import Arduino IDE project</strong>.</li><li>Select the <code>Arduino_Blink_Serial</code> <strong>folder</strong> containing the .ino file.</li><li>Set a new project name and confirm. The imported project appears under <code>\Projects</code>.</li><li>Confirm the board and dependencies, then choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
+<ol><li><a download="" href="assets/Arduino_Import_Example.zip">Download the Arduino import example ↓</a> and extract it <strong>outside</strong> Coder's Projects directory.</li><li>Choose <strong>Open → Import Arduino IDE project</strong>.</li><li>Select the <code>Arduino_Blink_Serial</code> <strong>folder</strong> containing the .ino file.</li><li>Set a new project name and confirm. The imported project appears under <code>\ESP32 Coder\Projects</code>.</li><li>Confirm the board and dependencies, then choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
 <div class="docs-note">Coder adapts Arduino sketch sources for C++ compilation and creates a native <code>esp32coder.ini</code>. Your Arduino IDE original is left unchanged.</div><p>For larger Arduino sketches, you can <a href="#libraries-doc">copy the shared Arduino libraries into <code>\libs</code> and automatically prune unused libraries after a successful build</a>.</p></section>
 <section class="docs-section" id="platformio"><div class="docs-step">05 / ARDUINO C++ · PLATFORMIO IMPORT</div><h2>Import a PlatformIO project</h2>
 <p>Select the <strong>root project folder</strong> containing <code>platformio.ini</code>, not <code>\src</code> by itself.</p>
@@ -150,7 +150,7 @@ monitor_speed = 115200</code></pre>
 <li>Confirm and allow the copy to finish. Coder places the imported libraries <strong>in the current project's <code>\libs</code> directory</strong>, shows copy progress, and does not pre-filter all files by ESP32 architecture.</li>
 <li>Inspect <code>\libs</code> in the project tree. A normal copy-based import leaves the original Arduino IDE library directory unchanged.</li>
 </ol>
-<pre class="docs-tree"><code>\Projects
+<pre class="docs-tree"><code>\ESP32 Coder\Projects
 └── \MyProject1
     ├── MyProject1.cpp
     ├── esp32coder.ini
@@ -167,7 +167,7 @@ monitor_speed = 115200</code></pre>
 <li>Libraries used directly or transitively are retained. Recognized unused library folders are removed <strong>from the project only</strong> (normally <code>\libs</code>; cleanup can also cover project-local <code>\lib</code> and <code>\.pio\libdeps</code>).</li>
 <li>The Output console shows <code>LIBRARY CLEANUP REPORT AFTER SUCCESSFUL VERIFY/BUILD</code>, including the number of libraries scanned, removed, and kept. You can reinstall or reimport a library later if needed.</li>
 </ol>
-<pre class="docs-tree"><code>\MyProject1
+<pre class="docs-tree"><code>\ESP32 Coder\Projects\MyProject1
 ├── MyProject1.cpp
 ├── esp32coder.ini
 └── \libs
@@ -191,7 +191,7 @@ monitor_speed = 115200</code></pre>
 <ol>
 <li>Connect your ESP32 over USB, select the board and its COM port in Coder, and switch the editor language to <strong>MicroPython (beta)</strong>.</li>
 <li>In <strong>Components → MicroPython (beta)</strong>, install Python and mpremote if needed. If the board needs MicroPython firmware, click <strong>Download firmware .bin</strong>, then <strong>Flash .bin…</strong> and select the image for your board. Flashing requires esptool.</li>
-<li>In <strong>Quick Start</strong>, click <strong>New Project</strong> and enter a name such as <code>HelloESP32</code>. Coder creates <code>\Projects\HelloESP32\main.py</code>. Paste the example below into <code>main.py</code> and press <kbd>Ctrl+S</kbd>.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New Project</strong> and enter a name such as <code>HelloESP32</code>. Coder creates <code>\ESP32 Coder\Projects\HelloESP32\main.py</code>. Paste the example below into <code>main.py</code> and press <kbd>Ctrl+S</kbd>.</li>
 <li>Click <strong>Run</strong>. Look for three lines in <strong>Output</strong>, from <code>Hello from ESP32! 1</code> through <code>Hello from ESP32! 3</code>. All you need for this example is the board and a USB cable.</li>
 <li>To run it at boot, keep <code>main.py</code> open and click <strong>Copy to board</strong>. After copying, open the serial monitor at <code>115200</code> baud and press <strong>RESET</strong> or <strong>EN</strong> on the board. MicroPython runs <code>\main.py</code>.</li>
 </ol>
