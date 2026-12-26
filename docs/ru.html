@@ -29,7 +29,7 @@
 <meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" name="twitter:image"/>
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
 <link href="assets/esp32coder-icon.png?v=117-cutout" rel="apple-touch-icon"/>
-<link href="style.css?v=mobile-brand-align-1" rel="stylesheet"/>
+<link href="style.css?v=site-fixes-1" rel="stylesheet"/>
 <script defer="" src="site-config.js?v=v1.1.25"></script>
 <script defer="" src="app.js?v=zip-download-1"></script>
 <script defer src="slide-navigation.js?v=faq-fit-5"></script>
@@ -167,10 +167,10 @@
 <div aria-hidden="true" class="flash-panel-lines"></div>
 <div class="flash-cards">
 <article class="flash-card"><div class="file-emblem"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>.BIN</span></div><div><span class="flash-number">01 — ARDUINO C++</span><h3>Прошивка Arduino C++</h3><p>Готовый BIN, собранный проект или образ LittleFS — через COM-порт.</p></div></article>
-<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Прошивка MicroPython (beta)</h3><p>Загрузка прошивки .bin на плату и копирование main.py и файлов проекта.</p></div></article>
+<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Прошивка MicroPython (beta)</h3><p>Прошивка .bin через esptool (0x1000/0x0) и копирование main.py и файлов проекта через mpremote.</p></div></article>
 <article class="flash-card"><div class="file-emblem rust-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>RS</span></div><div><span class="flash-number">03 — RUST (BETA)</span><h3>Прошивка Rust (beta)</h3><p>Cargo собирает ELF, а espflash записывает его на плату по COM-порту.</p></div></article>
 </div>
-<div class="flash-bottom"><span>ⓘ Важно: формат прошивки зависит от режима — BIN и LittleFS для Arduino C++, .bin и файлы для MicroPython (beta), ELF через espflash для Rust (beta).</span><a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать инструмент ↗</a></div>
+<div class="flash-bottom"><span>ⓘ Важно: формат прошивки зависит от режима — BIN и LittleFS для Arduino C++, .bin через esptool и файлы через mpremote для MicroPython (beta), ELF через espflash для Rust (beta).</span><a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать инструмент ↗</a></div>
 </div>
 </section>
 <section class="section container stance-section feed-stage" id="standalone">
