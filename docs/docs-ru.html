@@ -72,7 +72,7 @@
 <div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Режим 01</span><h2>Arduino C++</h2><p>Проекты Coder, импорт Arduino IDE и PlatformIO (только для Arduino C++), библиотеки и сборка прошивки.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · ПРОЕКТ CODER</div><h2>Готовый проект ESP32 Coder</h2>
 <p>Демонстрационный <strong>ESP32_Smart_Monitor</strong> — проект с восемью исходными файлами: Wi-Fi точка доступа, HTTP-страница с JSON, чтение ADC и настройки через Preferences. Архив теперь содержит конфигурацию <code>esp32coder.ini</code> и каталог <code>\libs</code> — это формат проекта Coder.</p>
-<pre class="docs-tree"><code>\ESP32_Smart_Monitor
+<pre class="docs-tree"><code>\ESP32 Coder\Projects\ESP32_Smart_Monitor
 ├── \libs                ← библиотеки проекта
 ├── ESP32_Smart_Monitor.cpp
 ├── AppConfig.h
@@ -104,7 +104,7 @@ ADC: 1.68 V | Avg: 1.54 V</code></pre>
 
 void setup() { Serial.begin(115200); pinMode(LED_PIN, OUTPUT); }
 void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW); delay(500); }</code></pre>
-<ol><li><a download="" href="assets/Arduino_Import_Example.zip">Скачайте пример Arduino IDE ↓</a> и распакуйте его <strong>вне</strong> папки Coder Projects.</li><li>В программе нажмите <strong>«Открыть» → «Импорт проекта Arduino IDE»</strong>.</li><li>Выберите <strong>папку</strong> <code>Arduino_Blink_Serial</code> (в ней лежит <code>.ino</code>).</li><li>Укажите имя нового проекта и подтвердите импорт — он появится в <code>\Projects</code>.</li><li>Проверьте плату, библиотеки, затем нажмите <strong>«Проверить»</strong> или <strong>«Собрать»</strong>.</li></ol>
+<ol><li><a download="" href="assets/Arduino_Import_Example.zip">Скачайте пример Arduino IDE ↓</a> и распакуйте его <strong>вне</strong> папки Coder Projects.</li><li>В программе нажмите <strong>«Открыть» → «Импорт проекта Arduino IDE»</strong>.</li><li>Выберите <strong>папку</strong> <code>Arduino_Blink_Serial</code> (в ней лежит <code>.ino</code>).</li><li>Укажите имя нового проекта и подтвердите импорт — он появится в <code>\ESP32 Coder\Projects</code>.</li><li>Проверьте плату, библиотеки, затем нажмите <strong>«Проверить»</strong> или <strong>«Собрать»</strong>.</li></ol>
 <div class="docs-note">ESP32 Coder адаптирует Arduino-скетч к C++ и создаёт собственный <code>esp32coder.ini</code>. Оригинал из Arduino IDE остаётся на месте.</div><p>После импорта большого скетча удобно <a href="#libraries-doc">скопировать общие библиотеки Arduino IDE в <code>\libs</code> и после успешной сборки программа автоматически удалит лишние</a>.</p></section>
 <section class="docs-section" id="platformio"><div class="docs-step">05 / ARDUINO C++ · ИМПОРТ PLATFORMIO</div><h2>Как импортировать проект PlatformIO</h2>
 <p>Для импорта выберите <strong>корневую папку</strong> проекта, где находится <code>platformio.ini</code>. Не выбирайте отдельно <code>\src</code>.</p>
@@ -133,7 +133,7 @@ monitor_speed = 115200</code></pre>
 <li>Подтвердите импорт и дождитесь копирования. Coder переносит библиотеки <strong>в папку текущего проекта <code>\libs</code></strong>, отображает ход копирования и не отсеивает их заранее по архитектуре ESP32.</li>
 <li>Откройте дерево проекта и проверьте содержимое <code>\libs</code>. При обычном копировании исходные папки библиотек Arduino IDE сохраняются без изменений.</li>
 </ol>
-<pre class="docs-tree"><code>\Projects
+<pre class="docs-tree"><code>\ESP32 Coder\Projects
 └── \MyProject1
     ├── MyProject1.cpp
     ├── esp32coder.ini
@@ -150,7 +150,7 @@ monitor_speed = 115200</code></pre>
 <li>Coder оставляет библиотеки, которые использует проект, а также библиотеки, необходимые им как зависимости. Излишние распознанные папки библиотек удаляются <strong>из локального каталога проекта</strong> (<code>\libs</code>; очистка также поддерживает проектные <code>\lib</code> и <code>\.pio\libdeps</code>).</li>
 <li>В консоли появляется отчёт <code>LIBRARY CLEANUP REPORT AFTER SUCCESSFUL VERIFY/BUILD</code> с количеством проверенных, удалённых и сохранённых библиотек. При необходимости недостающую библиотеку можно снова импортировать или установить.</li>
 </ol>
-<pre class="docs-tree"><code>\MyProject1
+<pre class="docs-tree"><code>\ESP32 Coder\Projects\MyProject1
 ├── MyProject1.cpp
 ├── esp32coder.ini
 └── \libs
@@ -174,7 +174,7 @@ monitor_speed = 115200</code></pre>
 <ol>
 <li>Подключите ESP32 по USB, выберите модель платы и её COM-порт в Coder. Переключите язык редактора на <strong>MicroPython (beta)</strong>.</li>
 <li>В разделе <strong>«Компоненты» → «MicroPython (beta)»</strong> при необходимости установите Python и mpremote. Если на плате ещё нет MicroPython, нажмите <strong>«Скачать прошивку .bin»</strong>, затем <strong>«Прошить .bin…»</strong> и выберите скачанный образ для своей платы. Для записи нужна установленная утилита esptool.</li>
-<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong>, например <code>HelloESP32</code>. Coder создаст <code>\Projects\HelloESP32\main.py</code>. Вставьте код ниже в <code>main.py</code> и нажмите <kbd>Ctrl+S</kbd>.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong>, например <code>HelloESP32</code>. Coder создаст <code>\ESP32 Coder\Projects\HelloESP32\main.py</code>. Вставьте код ниже в <code>main.py</code> и нажмите <kbd>Ctrl+S</kbd>.</li>
 <li>Нажмите <strong>«Запустить»</strong>. Во вкладке <strong>«Вывод»</strong> появятся три строки от <code>Hello from ESP32! 1</code> до <code>Hello from ESP32! 3</code>. Примеру достаточно платы и USB-кабеля.</li>
 <li>Для автозапуска нажмите <strong>«Копировать на плату»</strong>, пока открыт <code>main.py</code>. После копирования откройте монитор порта на <code>115200</code> бод и нажмите на плате <strong>RESET</strong> или <strong>EN</strong>. MicroPython запустит <code>\main.py</code>.</li>
 </ol>
