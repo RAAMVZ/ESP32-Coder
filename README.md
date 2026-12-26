@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="760" alt="ESP32 Coder" src="https://github.com/user-attachments/assets/28c7906b-d9ff-42d0-a3f7-4f18bd040dce" />
+<img width="760" alt="ESP32 Coder" src="docs/assets/esp32coder-logo-rounded.png" />
 
 ### Free portable offline IDE for ESP32 on Windows
 
