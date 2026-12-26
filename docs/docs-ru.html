@@ -54,14 +54,14 @@
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>ESP32 Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">последний релиз ESP32 Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>ESP32 Coder</code> целиком</strong>. В результате получится <code>C:\Dev\ESP32 Coder</code>.</li><li>Запускайте <code>esp32coder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
 <pre class="docs-tree"><code>C:\Dev\ESP32 Coder
-├── esp32coder.exe
-├── \runtime          (компоненты)
 ├── \Projects
 │   └── \MyProject1
 │       ├── \libs
 │       ├── MyProject1.cpp
 │       └── esp32coder.ini
-└── \build_temp       (возможна после сборки)</code></pre><p class="docs-muted">В обычном случае build_temp создаётся рядом с программой при сборке. Если путь содержит кириллицу или находится в OneDrive, Coder может перенести временную сборку в локальный каталог Windows.</p>
+├── \runtime          (компоненты)
+├── \build_temp       (возможна после сборки)
+└── esp32coder.exe</code></pre><p class="docs-muted">В обычном случае build_temp создаётся рядом с программой при сборке. Если путь содержит кириллицу или находится в OneDrive, Coder может перенести временную сборку в локальный каталог Windows.</p>
 <h3 id="shared-projects">Общая папка проектов для нескольких ПК</h3>
 <p>В локальной программе откройте <strong>«Быстрый старт» → «Задать папку проектов»</strong>. Выберите папку <code>Projects</code> на сетевом ресурсе или в синхронизируемом облаке, например <code>\\Компьютер\ESP32 Coder\Projects</code>. Программа проверит, что в папках проектов есть файл <code>esp32coder.ini</code>, и проверит доступ на запись. Удалённая копия программы может оставаться закрытой.</p>
 <p>Для редактирования нужен доступ на запись. При работе с облачной папкой клиент синхронизации передаёт изменения между компьютерами, а сборка выполняется локально.</p>
@@ -110,11 +110,11 @@ void loop() { digitalWrite(LED_PIN, HIGH); delay(500); digitalWrite(LED_PIN, LOW
 <p>Для импорта выберите <strong>корневую папку</strong> проекта, где находится <code>platformio.ini</code>. Не выбирайте отдельно <code>\src</code>.</p>
 <p class="docs-muted">Импорт проекта PlatformIO доступен только в режиме Arduino C++.</p>
 <p>Структура ниже относится к исходному проекту PlatformIO, а не к проекту Coder:</p><pre class="docs-tree"><code>\PlatformIO_Blink_Serial
-├── platformio.ini
 ├── \src
 │   └── main.cpp
-└── \include
-    └── BlinkConfig.h</code></pre><p>После импорта в Coder исходники main.cpp и BlinkConfig.h располагаются в корне новой папки проекта; также создаются esp32coder.ini и \libs.</p>
+├── \include
+│   └── BlinkConfig.h
+└── platformio.ini</code></pre><p>После импорта в Coder исходники main.cpp и BlinkConfig.h располагаются в корне новой папки проекта; также создаются esp32coder.ini и \libs.</p>
 <pre class="docs-code"><code>[env:esp32dev]
 platform = espressif32
 board = esp32dev
@@ -135,13 +135,13 @@ monitor_speed = 115200</code></pre>
 </ol>
 <pre class="docs-tree"><code>\ESP32 Coder\Projects
 └── \MyProject1
+    ├── \libs
+    │   ├── \ArduinoJson
+    │   ├── \ESP_Async_WebServer
+    │   ├── \Async_TCP
+    │   └── \Some_Unused_Library   ← пока тоже скопирована
     ├── MyProject1.cpp
-    ├── esp32coder.ini
-    └── \libs
-        ├── \ArduinoJson
-        ├── \ESP_Async_WebServer
-        ├── \Async_TCP
-        └── \Some_Unused_Library   ← пока тоже скопирована</code></pre>
+    └── esp32coder.ini</code></pre>
 <p class="docs-muted">Можно также добавлять отдельные библиотеки через менеджер, устанавливать их из GitHub (в русской версии доступен поиск через Trema — только для Arduino C++) или копировать папки непосредственно в <code>\libs</code>. Библиотеки, уже входящие в ESP32 Arduino Core, обычно отдельно копировать не нужно.</p>
 <h3 id="libraries-cleanup">2. Что происходит после первой успешной сборки</h3>
 <ol>
@@ -151,12 +151,12 @@ monitor_speed = 115200</code></pre>
 <li>В консоли появляется отчёт <code>LIBRARY CLEANUP REPORT AFTER SUCCESSFUL VERIFY/BUILD</code> с количеством проверенных, удалённых и сохранённых библиотек. При необходимости недостающую библиотеку можно снова импортировать или установить.</li>
 </ol>
 <pre class="docs-tree"><code>\ESP32 Coder\Projects\MyProject1
+├── \libs
+│   ├── \ArduinoJson
+│   ├── \ESP_Async_WebServer
+│   └── \Async_TCP       ← нужная зависимость сохранена
 ├── MyProject1.cpp
-├── esp32coder.ini
-└── \libs
-    ├── \ArduinoJson
-    ├── \ESP_Async_WebServer
-    └── \Async_TCP       ← нужная зависимость сохранена</code></pre>
+└── esp32coder.ini</code></pre>
 <h3 id="libraries-new">3. Тот же механизм для нового проекта</h3>
 <ol>
 <li>Создайте новый проект, например <code>MyProject2</code>: Coder создаст его папку и <code>\libs</code>.</li>
