@@ -1,7 +1,7 @@
 /*
  * ESP32 Coder — separate RU and EN visit counters.
  *
- * Each language uses its own public key and 24-hour browser de-duplication.
+ * Each language uses its own counter key and 24-hour browser de-duplication.
  * The old shared counter key is left untouched; historical visits cannot be
  * attributed to individual languages retroactively.
  * A successful live-site visit is counted at most once per 24-hour rolling
@@ -19,8 +19,9 @@
   const locale = element.getAttribute('data-counter-locale');
   if (locale !== 'ru' && locale !== 'en') return;
 
-  const endpoint = 'https://countapi.mileshilliard.com/api/v1/';
-  const publicKey = 'raamvz_esp32_coder_' + locale + '_v1';
+  const endpoint = 'https://abacus.jasoncameron.dev/';
+  const counterNamespace = 'raamvz.github.io';
+  const counterKey = 'esp32-coder-' + locale;
   const lastVisitKey = 'esp32-coder-last-visit-24h-' + locale + '-v2';
   const fallbackLockKey = 'esp32-coder-visit-lock-24h-' + locale + '-v2';
   const lockName = 'esp32-coder-visit-counter-24h-' + locale + '-v2';
@@ -66,7 +67,7 @@
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
     const timeout = controller ? setTimeout(function () { controller.abort(); }, 8000) : null;
     try {
-      const response = await fetch(endpoint + operation + '/' + encodeURIComponent(publicKey), {
+      const response = await fetch(endpoint + operation + '/' + encodeURIComponent(counterNamespace) + '/' + encodeURIComponent(counterKey), {
         method: 'GET',
         mode: 'cors',
         cache: 'no-store',
