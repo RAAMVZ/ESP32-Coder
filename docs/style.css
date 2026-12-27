@@ -2890,3 +2890,44 @@ html body .docs-sidebar a{display:block;padding:6px 9px;font-size:13.5px;line-he
   .core-chip svg{width:83px;height:83px;}
   .core-chip span{font-size:9px;}
 }
+
+/* ===== SEO landing pages (generated) ===== */
+.seo-page .docs-hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.06}
+.seo-page .docs-hero>p{max-width:830px}
+.seo-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.seo-hero-facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:22px 0 0}
+.seo-hero-facts li{margin:0;padding:7px 12px;border:1px solid #cfe6e0;border-radius:999px;background:#f3faf8;color:#17564d;font-size:12px;line-height:1.35;font-weight:650}
+.seo-sidebar-title{margin-top:20px}
+.seo-page .docs-section .seo-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 24px}
+.seo-page .docs-section .seo-card{padding:19px 20px;border:1px solid #dce8ec;border-radius:14px;background:#fff;box-shadow:0 4px 16px rgba(20,66,83,.04)}
+.seo-page .docs-section .seo-card h3{margin:0 0 8px;font-size:16px;line-height:1.3;color:#10262f}
+.seo-page .docs-section .seo-card p{margin:0;font-size:13px;line-height:1.7}
+.seo-page .docs-section .seo-card ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.65}
+.seo-table-wrap{overflow-x:auto;margin:22px 0 26px;border:1px solid #dce8ec;border-radius:14px;background:#fff}
+.seo-page .docs-section table.seo-table{width:100%;min-width:620px;border-collapse:collapse;margin:0;font-size:13px;line-height:1.65}
+.seo-page .docs-section .seo-table th,.seo-page .docs-section .seo-table td{padding:13px 16px;border-bottom:1px solid #e1ecef;text-align:left;vertical-align:top;color:#1f3a45}
+.seo-page .docs-section .seo-table th{background:#f1f8f6;color:#10262f;font-size:12px;font-weight:760;letter-spacing:.02em}
+.seo-page .docs-section .seo-table tr:last-child td{border-bottom:0}
+.seo-page .docs-section .seo-table td:first-child{width:24%;font-weight:700;color:#10262f}
+.seo-page .docs-section .seo-table .is-good{color:#087e72;font-weight:700}
+.seo-page .docs-section .seo-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.seo-page .docs-section .seo-related a{display:block;padding:17px 19px;border:1px solid #dce8ec;border-radius:14px;background:#fff;color:#10262f;text-decoration:none;box-shadow:0 4px 16px rgba(20,66,83,.04);transition:border-color .2s,box-shadow .2s}
+.seo-page .docs-section .seo-related a:hover{border-color:#9fd9cc;color:#10262f;box-shadow:0 8px 24px rgba(20,66,83,.08)}
+.seo-page .docs-section .seo-related span{display:block;margin-bottom:6px;font:750 10px var(--font-mono);letter-spacing:.1em;color:var(--mint)}
+.seo-page .docs-section .seo-related strong{display:block;font-size:15px;line-height:1.4;color:#10262f}
+.seo-cta{margin-top:12px;padding:30px 32px;border:1px solid #bfe5dc;border-radius:20px;background:linear-gradient(135deg,#eef9f6,#f7fbfd)}
+.seo-cta h2{font-size:clamp(25px,3vw,34px);margin:0 0 12px}
+.seo-cta p{margin:0;font-size:14px;line-height:1.75}
+.seo-cta .seo-hero-actions{margin-top:22px}
+.seo-page .docs-body p.seo-disclaimer{margin:22px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.seo-topics{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.seo-topics-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.seo-topics-head strong{font-size:16px;line-height:1.35;color:var(--ink)}
+.seo-topic-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.seo-topic-links a{display:block;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.seo-topic-links a:hover{border-color:#9fd9cc;box-shadow:0 6px 18px rgba(20,66,83,.07)}
+.seo-topic-links span{display:block;margin-bottom:5px;font:750 10px var(--font-mono);letter-spacing:.08em;color:var(--mint)}
+.seo-topic-links strong{display:block;font-size:12.5px;line-height:1.4;color:var(--ink)}
+@media(max-width:1190px){.seo-topic-links{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){.seo-page .docs-section .seo-cards{grid-template-columns:1fr}.seo-topic-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.seo-page .docs-section .seo-related{grid-template-columns:1fr}.seo-topic-links{grid-template-columns:1fr}.seo-cta{padding:24px 20px}.seo-hero-actions .btn{width:100%;text-align:center}}
