@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Trema IDE или ESP32 Coder: что выбрать для ESP32</title>
+<meta name="description" content="Сравнение Trema IDE и ESP32 Coder для ESP32: языки, платы, офлайн-работа, импорт Arduino IDE, библиотеки, ОС и лицензии. Честный разбор и когда что выбрать."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="ESP32 Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="Trema IDE или ESP32 Coder: что выбрать для ESP32"/>
+<meta property="og:description" content="Сравнение Trema IDE и ESP32 Coder для ESP32: языки, платы, офлайн-работа, импорт Arduino IDE, библиотеки, ОС и лицензии. Честный разбор и когда что выбрать."/>
+<meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html"/>
+<meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Trema IDE или ESP32 Coder: что выбрать для ESP32"/>
+<meta name="twitter:description" content="Сравнение Trema IDE и ESP32 Coder для ESP32: языки, платы, офлайн-работа, импорт Arduino IDE, библиотеки, ОС и лицензии. Честный разбор и когда что выбрать."/>
+<meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/esp32coder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.26"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/ESP32-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"Trema IDE или ESP32 Coder","item":"https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Trema IDE или ESP32 Coder: что выбрать для ESP32","description":"Сравнение Trema IDE и ESP32 Coder для ESP32: языки, платы, офлайн-работа, импорт Arduino IDE, библиотеки, ОС и лицензии. Честный разбор и когда что выбрать.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trema IDE бесплатна?","acceptedAnswer":{"@type":"Answer","text":"По данным trema.ru, домашний тариф бесплатен для личного некоммерческого использования. Для школ и компаний предусмотрены платные лицензии; актуальные условия смотрите на trema.ru/pricing."}},{"@type":"Question","name":"Входит ли поддержка ESP32 в Trema IDE по умолчанию?","acceptedAnswer":{"@type":"Answer","text":"По данным trema.ru/esp32, поддержка ESP32 не встроена в установщик и добавляется через менеджер плат отдельным пакетом весом около 2 ГБ."}},{"@type":"Question","name":"Можно ли перенести проект из Trema IDE в ESP32 Coder?","acceptedAnswer":{"@type":"Answer","text":"Если проект имеет формат Arduino IDE с папкой и файлом .ino, его можно импортировать в ESP32 Coder в режиме Arduino C++. Библиотеки проекта при необходимости устанавливаются или копируются в \\libs."}},{"@type":"Question","name":"Какая среда включена в реестр российского ПО?","acceptedAnswer":{"@type":"Answer","text":"Trema IDE включена в реестр российского ПО, запись № 36297 от 01.12.2026. ESP32 Coder в реестре не заявлен."}},{"@type":"Question","name":"Поддерживает ли Trema IDE MicroPython и Rust?","acceptedAnswer":{"@type":"Answer","text":"По публичной информации trema.ru на 27.12.2026 среда ориентирована на Arduino-совместимые скетчи и C++. Актуальный список языков и режимов проверяйте на сайте trema.ru. В ESP32 Coder есть режимы MicroPython (beta) и Rust (beta)."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Trema IDE или ESP32 Coder</span></div>
+<div class="eyebrow">СРАВНЕНИЕ</div>
+<h1>Trema IDE и ESP32 Coder: <em>что выбрать для ESP32</em></h1>
+<p>Обе среды русскоязычные и работают с ESP32, но решают разные задачи. Trema IDE — универсальная среда для Arduino-совместимых плат, ESP32 Coder — бесплатная специализированная IDE только для семейства ESP32.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>Сравнение по публичным данным trema.ru</li><li>Windows · Linux · Альт у Trema</li><li>Arduino C++ · MicroPython · Rust у Coder</li><li>Обе работают офлайн после установки</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#trema">01 · О Trema IDE</a>
+<a href="#coder">02 · Об ESP32 Coder</a>
+<a href="#compare">03 · Таблица</a>
+<a href="#choose-trema">04 · Когда Trema</a>
+<a href="#choose-coder">05 · Когда Coder</a>
+<a href="#both">06 · Использовать вместе</a>
+<a href="#faq">07 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="esp32-ide.html">ESP32 IDE на русском</a>
+<a href="arduino-ide-dlya-esp32.html">Arduino IDE для ESP32</a>
+<a href="esp32-ota.html">ESP32 OTA по Wi-Fi</a>
+<a href="esp32-littlefs.html">ESP32 LittleFS</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="trema"><div class="docs-step">01 / TREMA IDE</div><h2>Коротко о Trema IDE</h2>
+<p><strong>Trema IDE</strong> — русская среда разработки для микроконтроллерных плат от ООО «АЙРДУИНО». Она совместима с проектами Arduino IDE, работает на Windows, Linux и «Альт Образовании», а также включена в реестр российского ПО (№ 36297 от 01.12.2026).</p>
+<p>По данным <a href="https://trema.ru/esp32/" rel="nofollow noopener" target="_blank">trema.ru/esp32</a>, поддержка ESP32 не встроена в установщик, а добавляется через менеджер плат: пакет весит около 2 ГБ и загружается с российского зеркала. Trema поддерживает и другие семейства: Arduino AVR, MIK32, Raspberry Pi Pico/RP2040 и не только. Домашний тариф бесплатный, для школ и компаний предусмотрены платные лицензии.</p>
+<p>Среда ориентирована на Arduino-совместимые скетчи и C++; для неё есть собственные каталоги библиотек и пакетов плат.</p>
+</section>
+<section class="docs-section" id="coder"><div class="docs-step">02 / ESP32 CODER</div><h2>Коротко об ESP32 Coder</h2>
+<p><strong>ESP32 Coder</strong> — бесплатная портативная IDE для Windows x64, созданная только для ESP32/S2/S3/C3/C6/H2. В ней три режима: Arduino C++ (основной), MicroPython (beta) и Rust (beta).</p>
+<p>Проекты Arduino IDE и PlatformIO импортируются в режиме Arduino C++. Библиотеки ставятся из GitHub и через зеркало Trema (только Arduino C++), а также отдельно для MicroPython и Rust. После установки компонентов среда работает офлайн и не требует VPN. Приложение не включено в реестр российского ПО и не требует лицензионных ключей.</p>
+</section>
+<section class="docs-section" id="compare"><div class="docs-step">03 / СРАВНЕНИЕ</div><h2>Trema IDE и ESP32 Coder: таблица</h2>
+<div class="seo-table-wrap"><table class="seo-table">
+<thead><tr><th>Критерий</th><th>Trema IDE</th><th>ESP32 Coder</th></tr></thead>
+<tbody>
+<tr><td>Назначение</td><td>Универсальная среда для Arduino-совместимых плат</td><td>Специализированная IDE только для семейства ESP32</td></tr>
+<tr><td>Операционные системы</td><td>Windows, Linux, «Альт Образование»</td><td>Windows x64</td></tr>
+<tr><td>Языки</td><td>Arduino C++ (скетчи .ino и C++)</td><td>Arduino C++, MicroPython (beta), Rust (beta)</td></tr>
+<tr><td>Поддержка ESP32</td><td>Через менеджер плат: отдельный пакет около 2 ГБ (по данным trema.ru)</td><td>Профили ESP32/S2/S3/C3/C6/H2 и установка компонентов в разделе «Компоненты»</td></tr>
+<tr><td>Импорт Arduino IDE</td><td>Открывает проекты Arduino IDE</td><td>Импорт папки Arduino IDE (Arduino C++), а также импорт PlatformIO</td></tr>
+<tr><td>Библиотеки</td><td>Свой каталог и зеркало libraries.trema.ru</td><td>GitHub + зеркало Trema (Arduino C++), библиотеки MicroPython (beta), Rust-крейты</td></tr>
+<tr><td>Работа офлайн</td><td>Да, после установки пакетов</td><td>Да, после установки компонентов</td></tr>
+<tr><td>Цена</td><td>Дома бесплатно; школы и компании — платно</td><td>Бесплатно</td></tr>
+<tr><td>Реестр российского ПО</td><td>Есть, № 36297 от 01.12.2026</td><td>Не заявлен</td></tr>
+<tr><td>Школьные функции</td><td>Школьный режим, лицензии для классов, кабинет организации</td><td>Школьного режима нет; среда бесплатна и работает офлайн</td></tr>
+</tbody></table></div>
+<p>Данные о Trema IDE приведены по публичной информации trema.ru на 27.12.2026; актуальные условия проверяйте на сайте правообладателя.</p>
+</section>
+<section class="docs-section" id="choose-trema"><div class="docs-step">04 / ВЫБОР</div><h2>Когда выбрать Trema IDE</h2>
+<ul>
+<li>Нужна работа в Linux или «Альт Образовании», а не только в Windows.</li>
+<li>В работе несколько семейств плат: AVR, ESP32, Pico, MIK32 и другие — удобно держать их в одной среде.</li>
+<li>Для закупки или школы важно наличие в реестре российского ПО, лицензии по счёту, школьный режим и поддержка производителя.</li>
+<li>Нужны официальные образовательные материалы и кабинет организации.</li>
+</ul>
+<p>Trema IDE — разумный выбор, когда среда рассматривается как единая платформа для учреждения или нескольких разных проектов.</p>
+</section>
+<section class="docs-section" id="choose-coder"><div class="docs-step">05 / ВЫБОР</div><h2>Когда выбрать ESP32 Coder</h2>
+<ul>
+<li>Все или почти все проекты — на ESP32, и не хочется тащить универсальную IDE с пакетами для десятков плат.</li>
+<li>Нужна бесплатная портативная среда для Windows без лицензий, аккаунтов и привязки к организации.</li>
+<li>Помимо Arduino C++ интересны MicroPython (beta) и Rust (beta) в одном приложении.</li>
+<li>Нужен импорт проектов PlatformIO, с которым Trema напрямую не работает.</li>
+<li>Хочется русскоязычный интерфейс и работу офлайн без VPN.</li>
+</ul>
+</section>
+<section class="docs-section" id="both"><div class="docs-step">06 / СОВМЕСТИМОСТЬ</div><h2>Можно ли использовать обе среды</h2>
+<p>Да. ESP32 Coder не связан с Trema IDE и не конфликтует с ней: это отдельные программы. Если проект написан в формате Arduino IDE, его можно импортировать в ESP32 Coder и при необходимости вернуться к исходной папке — оригинал не изменяется.</p>
+<p>Любопытная деталь: в русской версии ESP32 Coder зеркало Trema используется как дополнительный источник библиотек Arduino C++. Это не делает проекты зависимыми от Trema IDE: библиотеки устанавливаются в папку <code>\libs</code> проекта.</p>
+<div class="docs-notice"><strong>Как выбрать</strong>Если нужна одна бесплатная среда для ESP32 на Windows — берите ESP32 Coder. Если нужна мультиплатформенная среда с Linux, школами и реестром — смотрите Trema IDE.</div>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">07 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Trema IDE бесплатна?</summary><p>По данным trema.ru, домашний тариф бесплатен для личного некоммерческого использования. Для школ и компаний предусмотрены платные лицензии; актуальные условия смотрите на trema.ru/pricing.</p></details>
+<details><summary>Входит ли поддержка ESP32 в Trema IDE по умолчанию?</summary><p>По данным trema.ru/esp32, поддержка ESP32 не встроена в установщик и добавляется через менеджер плат отдельным пакетом весом около 2 ГБ.</p></details>
+<details><summary>Можно ли перенести проект из Trema IDE в ESP32 Coder?</summary><p>Если проект имеет формат Arduino IDE с папкой и файлом .ino, его можно импортировать в ESP32 Coder в режиме Arduino C++. Библиотеки проекта при необходимости устанавливаются или копируются в \libs.</p></details>
+<details><summary>Какая среда включена в реестр российского ПО?</summary><p>Trema IDE включена в реестр российского ПО, запись № 36297 от 01.12.2026. ESP32 Coder в реестре не заявлен.</p></details>
+<details><summary>Поддерживает ли Trema IDE MicroPython и Rust?</summary><p>По публичной информации trema.ru на 27.12.2026 среда ориентирована на Arduino-совместимые скетчи и C++. Актуальный список языков и режимов проверяйте на сайте trema.ru. В ESP32 Coder есть режимы MicroPython (beta) и Rust (beta).</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="esp32-ide.html"><span>ESP32 IDE</span><strong>ESP32 IDE на русском</strong></a><a href="arduino-ide-dlya-esp32.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для ESP32</strong></a><a href="esp32-ota.html"><span>ESP32 OTA</span><strong>ESP32 OTA по Wi-Fi</strong></a><a href="esp32-littlefs.html"><span>ESP32 LITTLEFS</span><strong>ESP32 LittleFS</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте ESP32 Coder</h2><p>ESP32 Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой ESP32 Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+<p class="docs-muted seo-disclaimer">Сравнение подготовлено по публичным данным trema.ru (страницы /esp32/, /pricing/, главная) на 27.12.2026. Trema IDE — продукт ООО «АЙРДУИНО»; ESP32 Coder с ним не связан. Названия и товарные знаки принадлежат их правообладателям; условия и характеристики продуктов проверяйте на официальных сайтах.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">ESP32 Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/ESP32-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
