@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ESP32 OTA — прошивка по Wi-Fi и обновление без кабеля | ESP32 Coder</title>
+<meta name="description" content="Как обновлять ESP32 по Wi-Fi: OTA-скетч на Arduino C++, первичная прошивка через ESP32 Coder, выбор платы и COM-порта, безопасность и типичные ошибки."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/ESP32-Coder/esp32-ota.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="ESP32 Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="ESP32 OTA — прошивка по Wi-Fi и обновление без кабеля | ESP32 Coder"/>
+<meta property="og:description" content="Как обновлять ESP32 по Wi-Fi: OTA-скетч на Arduino C++, первичная прошивка через ESP32 Coder, выбор платы и COM-порта, безопасность и типичные ошибки."/>
+<meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/esp32-ota.html"/>
+<meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="ESP32 OTA — прошивка по Wi-Fi и обновление без кабеля | ESP32 Coder"/>
+<meta name="twitter:description" content="Как обновлять ESP32 по Wi-Fi: OTA-скетч на Arduino C++, первичная прошивка через ESP32 Coder, выбор платы и COM-порта, безопасность и типичные ошибки."/>
+<meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/esp32coder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.26"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/ESP32-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"ESP32 OTA по Wi-Fi","item":"https://raamvz.github.io/ESP32-Coder/esp32-ota.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ESP32 OTA — прошивка по Wi-Fi и обновление без кабеля | ESP32 Coder","description":"Как обновлять ESP32 по Wi-Fi: OTA-скетч на Arduino C++, первичная прошивка через ESP32 Coder, выбор платы и COM-порта, безопасность и типичные ошибки.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/ESP32-Coder/esp32-ota.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли прошить ESP32 по Wi-Fi без первичного подключения по USB?","acceptedAnswer":{"@type":"Answer","text":"Нет. Чтобы плата принимала обновления по сети, в неё сначала нужно записать загрузчик и скетч с поддержкой OTA по USB или COM-порту."}},{"@type":"Question","name":"Есть ли в ESP32 Coder кнопка OTA-обновления?","acceptedAnswer":{"@type":"Answer","text":"Нет. ESP32 Coder собирает и первично прошивает OTA-скетч по USB, а дальнейшее обновление выполняется средствами скетча и ESP32 Arduino Core: через ArduinoOTA, espota или веб-страницу OTAWebUpdater."}},{"@type":"Question","name":"Какие примеры OTA использовать?","acceptedAnswer":{"@type":"Answer","text":"В составе ESP32 Arduino Core есть BasicOTA на базе библиотеки ArduinoOTA и OTAWebUpdater на базе Update. Оба подходят как основа для собственного OTA-скетча."}},{"@type":"Question","name":"Нужен ли VPN для OTA?","acceptedAnswer":{"@type":"Answer","text":"Нет, если плата и компьютер находятся в вашей локальной сети. VPN может понадобиться только для первичной загрузки компонентов ESP32 Coder, если у вас ограничен доступ к серверам."}},{"@type":"Question","name":"Что делать, если после OTA плата перестала отвечать?","acceptedAnswer":{"@type":"Answer","text":"Подключите её по USB, выберите COM-порт в ESP32 Coder и прошейте заново рабочий скетч. Для плат с кнопкой BOOT может потребоваться зажать её в момент начала прошивки."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>ESP32 OTA по Wi-Fi</span></div>
+<div class="eyebrow">ESP32 OTA</div>
+<h1>ESP32 OTA: <em>как прошить ESP32 по Wi-Fi</em></h1>
+<p>OTA (Over-The-Air) позволяет обновлять прошивку ESP32 без подключения по USB. ESP32 Coder помогает на первом этапе: собрать OTA-скетч и записать его в плату. Дальше устройство обновляется по Wi-Fi.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>OTA-скетч на Arduino C++</li><li>Первичная прошивка по USB через ESP32 Coder</li><li>Дальше — обновление по сети</li><li>Без VPN и Arduino IDE</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#what">01 · Что такое OTA</a>
+<a href="#steps">02 · Пошагово</a>
+<a href="#how">03 · Как работает</a>
+<a href="#security">04 · Безопасность</a>
+<a href="#errors">05 · Ошибки</a>
+<a href="#faq">06 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="esp32-ide.html">ESP32 IDE на русском</a>
+<a href="arduino-ide-dlya-esp32.html">Arduino IDE для ESP32</a>
+<a href="esp32-littlefs.html">ESP32 LittleFS</a>
+<a href="trema-ide-esp32.html">Trema IDE или ESP32 Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="what"><div class="docs-step">01 / ОСНОВЫ</div><h2>Что такое OTA и зачем он нужен</h2>
+<p><strong>OTA (Over-The-Air)</strong> — обновление прошивки микроконтроллера по беспроводной сети. Для ESP32 это обычно Wi-Fi: плата подключается к роутеру, принимает новый образ и сама перезаписывает активный слот приложения.</p>
+<p>OTA особенно полезен, когда устройство уже установлено в корпусе, смонтировано на стене или в щите, и каждый раз добираться до него с USB-кабелем неудобно. Но есть важное условие: <strong>первая прошивка с поддержкой OTA всё равно записывается по USB</strong>.</p>
+<div class="docs-notice"><strong>ESP32 Coder и OTA</strong>В ESP32 Coder нет отдельной кнопки «Обновить ESP32 по Wi-Fi». IDE собирает и первично прошивает OTA-скетч по COM-порту. Само OTA-обновление выполняет загрузчик и код скетча: через <code>ArduinoOTA</code>, веб-страницу <code>OTAWebUpdater</code> или другой OTA-механизм.</div>
+</section>
+<section class="docs-section" id="steps"><div class="docs-step">02 / ПРАКТИКА</div><h2>Как настроить OTA на ESP32: пошагово</h2>
+<ol>
+<li><strong>Установите ESP32 Coder и компоненты.</strong> Скачайте ZIP с <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">последним релизом</a>, выберите плату и установите ESP32 Arduino Core и инструменты в разделе «Компоненты».</li>
+<li><strong>Создайте проект Arduino C++ с OTA-кодом.</strong> В составе ESP32 Arduino Core есть примеры <code>BasicOTA</code> (библиотека <code>ArduinoOTA</code>) и <code>OTAWebUpdater</code> (библиотека <code>Update</code>). Можно открыть их как основу или добавить OTA-обработчик в свой скетч.</li>
+<li><strong>Проверьте параметры платы и раздела памяти.</strong> Для OTA нужна схема разделов с двумя слотами приложений. Если вы используете нестандартную разметку, убедитесь, что OTA-раздел предусмотрен.</li>
+<li><strong>Соберите и прошейте по USB.</strong> В ESP32 Coder выберите плату и COM-порт, нажмите «Собрать», затем «Загрузить».</li>
+<li><strong>Подключитесь к Wi-Fi и узнайте IP.</strong> Откройте монитор порта на <code>115200</code> бод: OTA-скетч печатает имя хоста и IP-адрес после подключения к сети.</li>
+<li><strong>Обновляйте по сети.</strong> Для <code>OTAWebUpdater</code> откройте IP платы в браузере и загрузите новый бинарник. Для <code>ArduinoOTA</code> используйте сетевую загрузку Arduino IDE или утилиту <code>espota</code> из инструментов ESP32 Arduino Core.</li>
+</ol>
+</section>
+<section class="docs-section" id="how"><div class="docs-step">03 / ПОД КАПОТОМ</div><h2>Как ESP32 понимает, что пора обновляться</h2>
+<p>При включении ESP32 запускает загрузчик, который выбирает активный слот приложения. OTA-скетч поднимает Wi-Fi-соединение и принимает новый образ. После проверки образа и перезагрузки загрузчик запускает обновлённую прошивку; при неудаче можно предусмотреть откат.</p>
+<ul>
+<li><strong>Оба слота должны быть совместимы.</strong> Новая прошивка должна поддерживать OTA, иначе следующее обновление по Wi-Fi станет невозможным.</li>
+<li><strong>Веб-обновление удобно для теста.</strong> <code>OTAWebUpdater</code> поднимает простую страницу: выбрали файл — плата обновилась. Для продакшена такую страницу лучше закрыть паролем.</li>
+<li><strong>ArduinoOTA удобен в локальной сети.</strong> Плата появляется как сетевой порт и принимает прошивку по сети через <code>espota</code>.</li>
+</ul>
+</section>
+<section class="docs-section" id="security"><div class="docs-step">04 / БЕЗОПАСНОСТЬ</div><h2>Правила безопасного OTA</h2>
+<ul>
+<li>Задайте пароль для OTA-обновления и не публикуйте веб-интерфейс обновления в интернет.</li>
+<li>Используйте доверенную локальную сеть; проверьте, что клиент и плата не изолированы друг от друга в настройках роутера.</li>
+<li>Обеспечьте стабильное питание: прерывание записи может повредить прошивку.</li>
+<li>Храните резервную копию рабочего бинарника, чтобы восстановить плату по USB через ESP32 Coder.</li>
+<li>Для ответственных устройств проверяйте подпись или контрольную сумму образа на стороне платы.</li>
+</ul>
+</section>
+<section class="docs-section" id="errors"><div class="docs-step">05 / ЕСЛИ НЕ РАБОТАЕТ</div><h2>Типичные проблемы OTA на ESP32</h2>
+<ul>
+<li><strong>Плата не подключается к Wi-Fi.</strong> Проверьте SSID и пароль, диапазон 2,4 ГГц и уровень сигнала.</li>
+<li><strong>Не находится сетевой порт.</strong> Убедитесь, что компьютер и ESP32 в одной подсети, а в прошивке вызван обработчик OTA.</li>
+<li><strong>Ошибка при загрузке бинарника.</strong> Проверьте, что образ собран под ту же плату и схему разделов, а размер не превышает доступный слот.</li>
+<li><strong>После обновления плата не запускается.</strong> Восстановите связь по USB: подключите плату, выберите COM-порт в ESP32 Coder и прошейте рабочий скетч.</li>
+</ul>
+<p>Если OTA нужен только для учебного проекта, начните с примера <code>OTAWebUpdater</code>: он нагляднее и не требует настройки сетевого порта на компьютере.</p>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">06 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Можно ли прошить ESP32 по Wi-Fi без первичного подключения по USB?</summary><p>Нет. Чтобы плата принимала обновления по сети, в неё сначала нужно записать загрузчик и скетч с поддержкой OTA по USB или COM-порту.</p></details>
+<details><summary>Есть ли в ESP32 Coder кнопка OTA-обновления?</summary><p>Нет. ESP32 Coder собирает и первично прошивает OTA-скетч по USB, а дальнейшее обновление выполняется средствами скетча и ESP32 Arduino Core: через ArduinoOTA, espota или веб-страницу OTAWebUpdater.</p></details>
+<details><summary>Какие примеры OTA использовать?</summary><p>В составе ESP32 Arduino Core есть BasicOTA на базе библиотеки ArduinoOTA и OTAWebUpdater на базе Update. Оба подходят как основа для собственного OTA-скетча.</p></details>
+<details><summary>Нужен ли VPN для OTA?</summary><p>Нет, если плата и компьютер находятся в вашей локальной сети. VPN может понадобиться только для первичной загрузки компонентов ESP32 Coder, если у вас ограничен доступ к серверам.</p></details>
+<details><summary>Что делать, если после OTA плата перестала отвечать?</summary><p>Подключите её по USB, выберите COM-порт в ESP32 Coder и прошейте заново рабочий скетч. Для плат с кнопкой BOOT может потребоваться зажать её в момент начала прошивки.</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="esp32-ide.html"><span>ESP32 IDE</span><strong>ESP32 IDE на русском</strong></a><a href="esp32-littlefs.html"><span>ESP32 LITTLEFS</span><strong>ESP32 LittleFS</strong></a><a href="arduino-ide-dlya-esp32.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для ESP32</strong></a><a href="trema-ide-esp32.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или ESP32 Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте ESP32 Coder</h2><p>ESP32 Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой ESP32 Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">ESP32 Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/ESP32-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
