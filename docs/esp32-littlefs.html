@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ESP32 LittleFS: как загрузить папку data и файлы в ESP32 | ESP32 Coder</title>
+<meta name="description" content="ESP32 LittleFS в ESP32 Coder: сборка образа из папки data, выбор схемы разделов, загрузка файлов через COM, отличия от SPIFFS и типичные ошибки."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="ESP32 Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="ESP32 LittleFS: как загрузить папку data и файлы в ESP32 | ESP32 Coder"/>
+<meta property="og:description" content="ESP32 LittleFS в ESP32 Coder: сборка образа из папки data, выбор схемы разделов, загрузка файлов через COM, отличия от SPIFFS и типичные ошибки."/>
+<meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html"/>
+<meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="ESP32 LittleFS: как загрузить папку data и файлы в ESP32 | ESP32 Coder"/>
+<meta name="twitter:description" content="ESP32 LittleFS в ESP32 Coder: сборка образа из папки data, выбор схемы разделов, загрузка файлов через COM, отличия от SPIFFS и типичные ошибки."/>
+<meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/esp32coder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.26"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/ESP32-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"ESP32 LittleFS","item":"https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ESP32 LittleFS: как загрузить папку data и файлы в ESP32 | ESP32 Coder","description":"ESP32 LittleFS в ESP32 Coder: сборка образа из папки data, выбор схемы разделов, загрузка файлов через COM, отличия от SPIFFS и типичные ошибки.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем LittleFS отличается от SPIFFS?","acceptedAnswer":{"@type":"Answer","text":"LittleFS — более современная файловая система с лучшей устойчивостью к сбоям питания и выравниванием износа. В ESP32 Arduino Core для неё есть библиотека LittleFS; SPIFFS считается устаревшей."}},{"@type":"Question","name":"Где хранить файлы для LittleFS в ESP32 Coder?","acceptedAnswer":{"@type":"Answer","text":"В папке data внутри каталога проекта. ESP32 Coder упаковывает её содержимое в образ LittleFS и записывает в data-раздел платы."}},{"@type":"Question","name":"Можно ли залить LittleFS без открытого проекта?","acceptedAnswer":{"@type":"Answer","text":"Да, загрузка файлов LittleFS доступна и без открытия проекта, но для этого всё равно должны быть выбраны плата и схема разделов с подходящим data-разделом."}},{"@type":"Question","name":"Перезаписываются ли файлы на плате при каждой загрузке LittleFS?","acceptedAnswer":{"@type":"Answer","text":"Да. Образ собирается заново из папки data и полностью заменяет файловую систему в data-разделе. Предыдущие файлы на плате будут потеряны."}},{"@type":"Question","name":"Можно ли записать образ LittleFS в раздел FFat?","acceptedAnswer":{"@type":"Answer","text":"Нет. ESP32 Coder проверяет тип раздела и запрещает запись в FFat, чтобы не повредить FAT-файловую систему. Нужен раздел с типом SPIFFS/LittleFS."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>ESP32 LittleFS</span></div>
+<div class="eyebrow">ESP32 LITTLEFS</div>
+<h1>ESP32 LittleFS: <em>файлы и веб-страницы на плате</em></h1>
+<p>LittleFS позволяет хранить в flash ESP32 веб-страницы, настройки, картинки и другие файлы. В ESP32 Coder образ LittleFS собирается из папки data и записывается в плату через COM-порт.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>Папка data → образ LittleFS</li><li>Загрузка через COM-порт</li><li>mklittlefs + esptool</li><li>Нужен раздел SPIFFS/LittleFS</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#why">01 · Зачем LittleFS</a>
+<a href="#steps">02 · Пошагово</a>
+<a href="#code">03 · Пример</a>
+<a href="#limits">04 · Ограничения</a>
+<a href="#errors">05 · Ошибки</a>
+<a href="#faq">06 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="esp32-ide.html">ESP32 IDE на русском</a>
+<a href="arduino-ide-dlya-esp32.html">Arduino IDE для ESP32</a>
+<a href="esp32-ota.html">ESP32 OTA по Wi-Fi</a>
+<a href="trema-ide-esp32.html">Trema IDE или ESP32 Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="why"><div class="docs-step">01 / ЗАЧЕМ</div><h2>Зачем ESP32 файловая система LittleFS</h2>
+<p>У ESP32 есть энергонезависимая flash-память. Кроме кода программы в ней можно хранить файлы: HTML/CSS/JS для веб-интерфейса, JSON-настройки, изображения, шрифты и данные датчиков. Для этого используется отдельный раздел flash с файловой системой.</p>
+<p><strong>LittleFS</strong> — современная файловая система с поддержкой выравнивания износа и устойчивостью к сбоям питания. В Arduino-проектах для ESP32 она пришла на смену SPIFFS и поддерживается библиотекой <code>LittleFS</code>.</p>
+<div class="docs-notice"><strong>Что делает ESP32 Coder</strong>В режиме Arduino C++ кнопка «Файлы» упаковывает содержимое папки <code>data</code> проекта в образ LittleFS утилитой <code>mklittlefs</code> и записывает его в data-раздел платы через <code>esptool</code>.</div>
+</section>
+<section class="docs-section" id="steps"><div class="docs-step">02 / ПРАКТИКА</div><h2>Как загрузить файлы в ESP32 через LittleFS</h2>
+<ol>
+<li><strong>Подготовьте проект Arduino C++.</strong> Откройте существующий проект или создайте новый в ESP32 Coder.</li>
+<li><strong>Установите компоненты.</strong> В разделе «Компоненты» должны быть установлены ESP32 Arduino Core, <code>esptool</code> и <code>mklittlefs</code>.</li>
+<li><strong>Выберите плату и схему разделов.</strong> Нужна схема с разделом SPIFFS/LittleFS (подтип <code>0x82</code>). Например, подойдёт стандартная схема с SPIFFS/LittleFS; для больших наборов файлов выберите схему с увеличенным разделом.</li>
+<li><strong>Создайте папку <code>data</code></strong> в каталоге проекта и положите туда файлы. В коде обращайтесь к ним через <code>LittleFS</code>, например <code>/index.html</code> или <code>/config.json</code>.</li>
+<li><strong>Подключите плату и выберите COM-порт.</strong> Если открыт монитор порта, закройте его: порт должен быть свободен.</li>
+<li><strong>Нажмите «Файлы» → «Загрузка LittleFS».</strong> ESP32 Coder покажет предупреждение о перезаписи файловой системы, соберёт образ и запишет его в плату.</li>
+</ol>
+<p>После загрузки перезапустите плату и проверьте чтение файла в скетче — например, выведите список файлов или откройте веб-страницу с платы.</p>
+</section>
+<section class="docs-section" id="code"><div class="docs-step">03 / ПРИМЕР</div><h2>Минимальный скетч для чтения файла из LittleFS</h2>
+<pre class="docs-code"><code>#include &lt;LittleFS.h&gt;
+
+void setup() {
+  Serial.begin(115200);
+  if (!LittleFS.begin(true)) {
+    Serial.println("LittleFS mount failed");
+    return;
+  }
+  File f = LittleFS.open("/config.json", "r");
+  if (!f) {
+    Serial.println("File not found");
+    return;
+  }
+  Serial.println(f.readString());
+  f.close();
+}
+
+void loop() {}</code></pre>
+<p>Параметр <code>true</code> в <code>LittleFS.begin(true)</code> разрешает форматирование раздела, если файловая система ещё не создана. Используйте его осторожно: форматирование удаляет все файлы в разделе.</p>
+</section>
+<section class="docs-section" id="limits"><div class="docs-step">04 / ВАЖНО ЗНАТЬ</div><h2>Что важно учитывать</h2>
+<ul>
+<li><strong>Загрузка LittleFS перезаписывает файловую систему.</strong> Все файлы в data-разделе заменяются содержимым папки <code>data</code>; сохраните нужные данные заранее.</li>
+<li><strong>Раздел должен быть SPIFFS/LittleFS.</strong> ESP32 Coder откажется писать образ в раздел FFat, чтобы не повредить FAT-файловую систему.</li>
+<li><strong>Схема разделов и размер flash должны совпадать с платой.</strong> Если раздел выходит за пределы выбранного размера flash, загрузка будет отменена.</li>
+<li><strong>Не путайте LittleFS с OTA.</strong> OTA обновляет код приложения, LittleFS — файлы данных. Это разные разделы и разные операции.</li>
+</ul>
+</section>
+<section class="docs-section" id="errors"><div class="docs-step">05 / ЕСЛИ НЕ РАБОТАЕТ</div><h2>Типичные ошибки LittleFS на ESP32</h2>
+<ul>
+<li><strong>«Partition scheme has no SPIFFS/LittleFS partition».</strong> Выберите другую схему разделов с разделом SPIFFS/LittleFS.</li>
+<li><strong>Не найден <code>mklittlefs.exe</code> или <code>esptool</code>.</strong> Откройте «Компоненты» и установите недостающие инструменты.</li>
+<li><strong>Плата не отвечает при прошивке.</strong> Проверьте COM-порт и кабель с передачей данных; при необходимости зажмите BOOT в момент начала записи.</li>
+<li><strong>Скетч не видит файлы.</strong> Убедитесь, что он включает <code>LittleFS.h</code>, использует правильные пути и что образ был записан после последней правки папки <code>data</code>.</li>
+</ul>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">06 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Чем LittleFS отличается от SPIFFS?</summary><p>LittleFS — более современная файловая система с лучшей устойчивостью к сбоям питания и выравниванием износа. В ESP32 Arduino Core для неё есть библиотека LittleFS; SPIFFS считается устаревшей.</p></details>
+<details><summary>Где хранить файлы для LittleFS в ESP32 Coder?</summary><p>В папке data внутри каталога проекта. ESP32 Coder упаковывает её содержимое в образ LittleFS и записывает в data-раздел платы.</p></details>
+<details><summary>Можно ли залить LittleFS без открытого проекта?</summary><p>Да, загрузка файлов LittleFS доступна и без открытия проекта, но для этого всё равно должны быть выбраны плата и схема разделов с подходящим data-разделом.</p></details>
+<details><summary>Перезаписываются ли файлы на плате при каждой загрузке LittleFS?</summary><p>Да. Образ собирается заново из папки data и полностью заменяет файловую систему в data-разделе. Предыдущие файлы на плате будут потеряны.</p></details>
+<details><summary>Можно ли записать образ LittleFS в раздел FFat?</summary><p>Нет. ESP32 Coder проверяет тип раздела и запрещает запись в FFat, чтобы не повредить FAT-файловую систему. Нужен раздел с типом SPIFFS/LittleFS.</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="esp32-ide.html"><span>ESP32 IDE</span><strong>ESP32 IDE на русском</strong></a><a href="esp32-ota.html"><span>ESP32 OTA</span><strong>ESP32 OTA по Wi-Fi</strong></a><a href="arduino-ide-dlya-esp32.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для ESP32</strong></a><a href="trema-ide-esp32.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или ESP32 Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте ESP32 Coder</h2><p>ESP32 Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой ESP32 Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">ESP32 Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/ESP32-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
