@@ -62,4 +62,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://raamvz.github.io/ESP32-Coder/sigstore-ru.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://raamvz.github.io/ESP32-Coder/sigstore-en.html" />
   </url>
+  <url>
+    <loc>https://raamvz.github.io/ESP32-Coder/esp32-ide.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/ESP32-Coder/arduino-ide-dlya-esp32.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/ESP32-Coder/esp32-ota.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
 </urlset>
