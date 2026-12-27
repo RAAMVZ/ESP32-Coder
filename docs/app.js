@@ -25,7 +25,8 @@
     zip:'Download ZIP for Windows',
     size:'ZIP size',date:'Published',nozip:'No ZIP asset was found in this release — check its GitHub files.'
   };
-  const fallbackVersion='v1.1.24';
+  const configuredVersion=String(config.publishedVersion||'').trim();
+  const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(configuredVersion)?(configuredVersion.startsWith('v')?configuredVersion:'v'+configuredVersion):'v1.1.26';
   const root=match ? `https://github.com/${match[1]}/${match[2]}` : 'https://github.com/RAAMVZ/ESP32-Coder';
   const latestUrl=`${root}/releases/latest`;
   const releasesUrl=`${root}/releases`;
@@ -89,6 +90,9 @@
       document.querySelectorAll('[data-latest-version]').forEach(el=>{el.textContent=fallbackTag;el.href=latestUrl;});
       if(elements.status)elements.status.textContent=text.found;
     }else{
+      // Keep the publisher-confirmed version visible instead of a stale hard-coded value.
+      if(elements.version)elements.version.textContent=fallbackVersion;
+      document.querySelectorAll('[data-latest-version]').forEach(el=>{el.textContent=fallbackVersion;el.href=latestUrl;});
       if(elements.status)elements.status.textContent=text.fail;
     }
     if(elements.button)elements.button.textContent=text.open;
