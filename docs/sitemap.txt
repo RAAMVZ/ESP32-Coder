@@ -8,3 +8,8 @@ https://raamvz.github.io/ESP32-Coder/security-ru.html
 https://raamvz.github.io/ESP32-Coder/security-en.html
 https://raamvz.github.io/ESP32-Coder/sigstore-ru.html
 https://raamvz.github.io/ESP32-Coder/sigstore-en.html
+https://raamvz.github.io/ESP32-Coder/esp32-ide.html
+https://raamvz.github.io/ESP32-Coder/arduino-ide-dlya-esp32.html
+https://raamvz.github.io/ESP32-Coder/esp32-ota.html
+https://raamvz.github.io/ESP32-Coder/esp32-littlefs.html
+https://raamvz.github.io/ESP32-Coder/trema-ide-esp32.html
