@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>ESP32 IDE на русском — бесплатная среда для ESP32 | ESP32 Coder</title>
+<meta name="description" content="Бесплатная ESP32 IDE на русском для Windows: Arduino C++, MicroPython и Rust (beta), сборка, прошивка по COM, LittleFS, Serial Monitor и плоттер. Работает офлайн."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/ESP32-Coder/esp32-ide.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="ESP32 Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="ESP32 IDE на русском — бесплатная среда для ESP32 | ESP32 Coder"/>
+<meta property="og:description" content="Бесплатная ESP32 IDE на русском для Windows: Arduino C++, MicroPython и Rust (beta), сборка, прошивка по COM, LittleFS, Serial Monitor и плоттер. Работает офлайн."/>
+<meta property="og:url" content="https://raamvz.github.io/ESP32-Coder/esp32-ide.html"/>
+<meta content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="ESP32 IDE на русском — бесплатная среда для ESP32 | ESP32 Coder"/>
+<meta name="twitter:description" content="Бесплатная ESP32 IDE на русском для Windows: Arduino C++, MicroPython и Rust (beta), сборка, прошивка по COM, LittleFS, Serial Monitor и плоттер. Работает офлайн."/>
+<meta name="twitter:image" content="https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/esp32coder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.26"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/ESP32-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"ESP32 IDE на русском","item":"https://raamvz.github.io/ESP32-Coder/esp32-ide.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ESP32 IDE на русском — бесплатная среда для ESP32 | ESP32 Coder","description":"Бесплатная ESP32 IDE на русском для Windows: Arduino C++, MicroPython и Rust (beta), сборка, прошивка по COM, LittleFS, Serial Monitor и плоттер. Работает офлайн.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/ESP32-Coder/esp32-ide.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/ESP32-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ESP32 Coder — бесплатная программа?","acceptedAnswer":{"@type":"Answer","text":"Да. ESP32 Coder распространяется бесплатно через GitHub Releases; регистрация и лицензионные ключи не требуются."}},{"@type":"Question","name":"Нужны ли Arduino IDE, PlatformIO или VS Code?","acceptedAnswer":{"@type":"Answer","text":"Нет. ESP32 Coder — самостоятельное приложение. Для перехода можно импортировать проект Arduino IDE или PlatformIO, но импорт работает только в режиме Arduino C++."}},{"@type":"Question","name":"Работает ли ESP32 Coder без интернета и VPN?","acceptedAnswer":{"@type":"Answer","text":"После установки компонентов всех трёх режимов редактирование, сборка и прошивка работают локально без интернета и VPN. Первичная загрузка SDK, инструментов и библиотек требует подключения к сети."}},{"@type":"Question","name":"Какие платы ESP32 поддерживаются?","acceptedAnswer":{"@type":"Answer","text":"ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 и ESP32-H2. Конкретный список плат зависит от установленных компонентов и каталога Espressif."}},{"@type":"Question","name":"Можно ли писать на MicroPython и Rust?","acceptedAnswer":{"@type":"Answer","text":"Да, в ESP32 Coder есть режимы MicroPython (beta) и Rust (beta). Они помечены как beta, поэтому сборку и работу прошивки стоит проверять на своей плате."}},{"@type":"Question","name":"Чем ESP32 Coder отличается от Trema IDE?","acceptedAnswer":{"@type":"Answer","text":"Trema IDE — универсальная среда для Arduino-совместимых плат, в том числе для школ и организаций. ESP32 Coder — бесплатная специализированная IDE только для ESP32 с режимами Arduino C++, MicroPython и Rust. Подробное сравнение есть на странице «Trema IDE и ESP32 Coder»."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="ESP32 Coder" class="brand-logo-full" height="538" src="assets/esp32coder-logo.png?v=117-black" width="1881"/></a><a aria-label="Pico Coder" class="brand-partner" href="https://raamvz.github.io/Pico-Coder/"><img alt="Pico Coder" decoding="async" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>ESP32 IDE на русском</span></div>
+<div class="eyebrow">ESP32 IDE</div>
+<h1>ESP32 IDE на русском <em>для Windows</em></h1>
+<p>ESP32 Coder — специализированная среда разработки для семейства ESP32. Редактор, сборка, прошивка, монитор порта и плоттер — в одном приложении, без Arduino IDE, PlatformIO и VS Code.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>ESP32 / S2 / S3 / C3 / C6 / H2</li><li>Arduino C++ · MicroPython (beta) · Rust (beta)</li><li>Офлайн после установки компонентов</li><li>Windows x64 · портативный ZIP</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#what">01 · Что это</a>
+<a href="#features">02 · Возможности</a>
+<a href="#start">03 · Быстрый старт</a>
+<a href="#modes">04 · Три режима</a>
+<a href="#audience">05 · Кому подойдёт</a>
+<a href="#limits">06 · Ограничения</a>
+<a href="#faq">07 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="arduino-ide-dlya-esp32.html">Arduino IDE для ESP32</a>
+<a href="esp32-ota.html">ESP32 OTA по Wi-Fi</a>
+<a href="esp32-littlefs.html">ESP32 LittleFS</a>
+<a href="trema-ide-esp32.html">Trema IDE или ESP32 Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="what"><div class="docs-step">01 / ОБЗОР</div><h2>Что такое ESP32 Coder</h2>
+<p><strong>ESP32 Coder</strong> — самостоятельная портативная IDE для Windows, созданная для разработки под ESP32. Она не требует установки Arduino IDE, PlatformIO или VS Code: редактор, компилятор, прошивальщик, монитор порта и плоттер уже входят в один дистрибутив.</p>
+<p>Приложение работает с привычными Arduino-скетчами <code>.ino</code> и проектами формата Coder. Импорт из Arduino IDE и PlatformIO доступен в режиме <strong>Arduino C++</strong>. Дополнительно есть режимы <strong>MicroPython (beta)</strong> и <strong>Rust (beta)</strong>.</p>
+<div class="docs-notice"><strong>Работа без VPN и интернета</strong>После установки компонентов всех трёх режимов ESP32 Coder собирает и прошивает проекты локально. Интернет нужен только для первичной загрузки SDK, инструментов, библиотек и обновлений.</div>
+</section>
+<section class="docs-section" id="features"><div class="docs-step">02 / ВОЗМОЖНОСТИ</div><h2>Что входит в ESP32 Coder</h2>
+<div class="seo-cards">
+<article class="seo-card"><h3>Редактор и навигация</h3><p>Подсветка C/C++, автодополнение, карта кода, поиск и работа с многофайловыми проектами.</p></article>
+<article class="seo-card"><h3>Сборка с кэшем</h3><p>Турбокомпиляция использует несколько ядер CPU и повторно применяет неизменившиеся объектные файлы.</p></article>
+<article class="seo-card"><h3>Зависимости под контролем</h3><p>Автоматический анализ <code>#include</code> и очистка <code>\libs</code> после успешной сборки: лишние библиотеки не остаются в проекте.</p></article>
+<article class="seo-card"><h3>Прошивка и файлы</h3><p>Arduino C++: BIN и образ LittleFS. MicroPython (beta): прошивка <code>.bin</code> через esptool и файлы через mpremote. Rust (beta): ELF через espflash.</p></article>
+<article class="seo-card"><h3>Монитор порта и плоттер</h3><p>Чтение логов и построение графиков прямо в IDE — удобно для датчиков, ADC и отладки протоколов.</p></article>
+<article class="seo-card"><h3>Библиотеки</h3><p>Поиск на GitHub и через зеркало Trema (только Arduino C++), библиотеки MicroPython (beta) и Rust-крейты.</p></article>
+</div>
+<p>Поддерживаются платы семейства <strong>ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 и ESP32-H2</strong>. Доступные модели зависят от установленных компонентов и каталога Espressif.</p>
+</section>
+<section class="docs-section" id="start"><div class="docs-step">03 / СТАРТ</div><h2>Как начать работать с ESP32 за несколько шагов</h2>
+<ol>
+<li><strong>Скачайте ZIP-архив</strong> с <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">последним релизом ESP32 Coder</a> и распакуйте папку <code>ESP32 Coder</code> целиком, например в <code>C:\Dev\ESP32 Coder</code>.</li>
+<li><strong>Запустите <code>esp32coder.exe</code>.</strong> Отдельный EXE в релизе предназначен для автообновления — для первой установки выбирайте именно ZIP.</li>
+<li><strong>Выберите плату и установите компоненты.</strong> В меню «Плата, порт» укажите модель, затем в «Компонентах» установите ESP32 Arduino Core, SDK и инструменты для выбранного семейства.</li>
+<li><strong>Откройте пример или создайте проект.</strong> В новой установке доступен готовый <code>ESP32_Smart_Monitor</code>: Wi-Fi точка доступа, HTTP-страница, чтение ADC и настройки через Preferences.</li>
+<li><strong>Соберите и прошейте.</strong> Нажмите «Проверить» или «Собрать», затем «Загрузить» и выберите COM-порт. Результат смотрите в мониторе порта или плоттере.</li>
+</ol>
+<p>Подробные инструкции по импорту, библиотекам, MicroPython и Rust собраны в <a href="docs-ru.html">документации ESP32 Coder</a>.</p>
+</section>
+<section class="docs-section" id="modes"><div class="docs-step">04 / РЕЖИМЫ</div><h2>Arduino C++, MicroPython и Rust</h2>
+<p>ESP32 Coder объединяет три режима разработки. Переключение языка меняет набор команд, компонентов и формат прошивки.</p>
+<ul>
+<li><strong>Arduino C++</strong> — основной режим: проекты <code>.cpp/.ino</code>, импорт Arduino IDE и PlatformIO, библиотеки, сборка BIN, прошивка и LittleFS.</li>
+<li><strong>MicroPython (beta)</strong> — скрипты <code>main.py</code>, проверка синтаксиса, запуск на плате, копирование файлов и работа с REPL. Прошивка MicroPython записывается через esptool, файлы — через mpremote.</li>
+<li><strong>Rust (beta)</strong> — Cargo-проекты, сборка и прошивка ELF через espflash. Требуется установка rustup, Rust stable и целевых платформ.</li>
+</ul>
+<div class="docs-note">Режимы MicroPython и Rust помечены как beta: проверяйте сборку и поведение прошивки на своей плате. Импорт проектов Arduino IDE и PlatformIO относится только к Arduino C++.</div>
+</section>
+<section class="docs-section" id="audience"><div class="docs-step">05 / КОМУ ПОДОЙДЁТ</div><h2>Кому и когда подходит ESP32 Coder</h2>
+<p>ESP32 Coder будет удобен, если вы:</p>
+<ul>
+<li>переходите с Arduino IDE и хотите русскоязычную среду, заточенную именно под ESP32;</li>
+<li>работаете с PlatformIO, но хотите проще: без VS Code, конфигурационных файлов и ручной настройки окружения;</li>
+<li>делаете проекты в сети без стабильного доступа к зарубежным серверам — после установки компонентов IDE работает офлайн и не требует VPN;</li>
+<li>хотите попробовать MicroPython или Rust на ESP32 в той же среде, где пишете Arduino C++;</li>
+<li>цените портативность: папку с программой, компонентами и проектами можно переносить между компьютерами.</li>
+</ul>
+<p>Если нужна универсальная среда для AVR, ESP32 и Pico одновременно, посмотрите <a href="trema-ide-esp32.html">сравнение Trema IDE и ESP32 Coder</a>. Если проект уже написан под Arduino IDE — читайте, <a href="arduino-ide-dlya-esp32.html">как перенести скетчи ESP32</a>.</p>
+</section>
+<section class="docs-section" id="limits"><div class="docs-step">06 / ЧЕСТНО ОБ ОГРАНИЧЕНИЯХ</div><h2>Что важно знать заранее</h2>
+<ul>
+<li><strong>Только Windows.</strong> ESP32 Coder поставляется для Windows x64; версии для Linux и macOS не заявлены. Если нужна Linux или «Альт Образование», обратите внимание на <a href="trema-ide-esp32.html">Trema IDE</a> или Arduino IDE.</li>
+<li><strong>Только семейство ESP32.</strong> Для Arduino AVR есть <a href="https://raamvz.github.io/AVR-Coder/ru.html">AVR Coder</a>, для Raspberry Pi Pico — <a href="https://raamvz.github.io/Pico-Coder/ru.html">Pico Coder</a>.</li>
+<li><strong>OTA по Wi-Fi не является отдельной кнопкой IDE.</strong> OTA-обновление — функция прошивки: ESP32 Coder собирает и первично прошивает OTA-скетч по USB, дальнейшее обновление идёт по сети. Подробнее — в статье <a href="esp32-ota.html">ESP32 OTA</a>.</li>
+<li><strong>Программа не включена в реестр российского ПО.</strong> Это бесплатный проект на GitHub; если для закупки требуется реестр, проверьте Trema IDE.</li>
+</ul>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">07 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>ESP32 Coder — бесплатная программа?</summary><p>Да. ESP32 Coder распространяется бесплатно через GitHub Releases; регистрация и лицензионные ключи не требуются.</p></details>
+<details><summary>Нужны ли Arduino IDE, PlatformIO или VS Code?</summary><p>Нет. ESP32 Coder — самостоятельное приложение. Для перехода можно импортировать проект Arduino IDE или PlatformIO, но импорт работает только в режиме Arduino C++.</p></details>
+<details><summary>Работает ли ESP32 Coder без интернета и VPN?</summary><p>После установки компонентов всех трёх режимов редактирование, сборка и прошивка работают локально без интернета и VPN. Первичная загрузка SDK, инструментов и библиотек требует подключения к сети.</p></details>
+<details><summary>Какие платы ESP32 поддерживаются?</summary><p>ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6 и ESP32-H2. Конкретный список плат зависит от установленных компонентов и каталога Espressif.</p></details>
+<details><summary>Можно ли писать на MicroPython и Rust?</summary><p>Да, в ESP32 Coder есть режимы MicroPython (beta) и Rust (beta). Они помечены как beta, поэтому сборку и работу прошивки стоит проверять на своей плате.</p></details>
+<details><summary>Чем ESP32 Coder отличается от Trema IDE?</summary><p>Trema IDE — универсальная среда для Arduino-совместимых плат, в том числе для школ и организаций. ESP32 Coder — бесплатная специализированная IDE только для ESP32 с режимами Arduino C++, MicroPython и Rust. Подробное сравнение есть на странице «Trema IDE и ESP32 Coder».</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="arduino-ide-dlya-esp32.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для ESP32</strong></a><a href="esp32-ota.html"><span>ESP32 OTA</span><strong>ESP32 OTA по Wi-Fi</strong></a><a href="esp32-littlefs.html"><span>ESP32 LITTLEFS</span><strong>ESP32 LittleFS</strong></a><a href="trema-ide-esp32.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или ESP32 Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте ESP32 Coder</h2><p>ESP32 Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой ESP32 Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">ESP32 Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/ESP32-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
