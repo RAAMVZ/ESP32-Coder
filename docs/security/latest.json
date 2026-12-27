@@ -2,14 +2,14 @@
     "schema_version":  4,
     "application":  "ESP32 Coder",
     "status":  "passed",
-    "version":  "1.1.25",
-    "release_tag":  "v1.1.25",
-    "audit_session_utc":  "2026-12-25T21:22:16Z",
-    "audit_session_id":  "e2872c57038e49c686794abc497ce96a",
+    "version":  "1.1.26",
+    "release_tag":  "v1.1.26",
+    "audit_session_utc":  "2026-12-27T12:56:56Z",
+    "audit_session_id":  "3185908053a94e46a77512455e08c1eb",
     "filename":  "esp32coder.exe",
-    "sha256":  "30a7d85a5d31e6bc597e68826bb5a1b99062fde227bc8b0f707270465ad27f14",
-    "zip_filename":  "ESP32-Coder-1.1.25.zip",
-    "zip_sha256":  "98c0f7524f1c425a5e36e3970cbeb41f5c8eae24f1e8253b98cfe2f32fc17e17",
+    "sha256":  "1d59856804601f0a8b4ed13618da4e67190441f634abb573dc3a3fa7bf58931c",
+    "zip_filename":  "ESP32-Coder-1.1.26.zip",
+    "zip_sha256":  "13c78d5353306a078958c27486a5e73fc864b14ad4605ed9e91361e6b46b5954",
     "windows_authenticode":  {
                                  "verified":  false,
                                  "status":  "not_signed",
@@ -20,25 +20,25 @@
                   "microsoft_defender":  {
                                              "exe":  {
                                                          "filename":  "esp32coder.exe",
-                                                         "sha256":  "30a7d85a5d31e6bc597e68826bb5a1b99062fde227bc8b0f707270465ad27f14",
+                                                         "sha256":  "1d59856804601f0a8b4ed13618da4e67190441f634abb573dc3a3fa7bf58931c",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-25T21:22:24Z",
-                                                         "scan_started_utc":  "2026-12-25T21:22:20Z",
+                                                         "scan_utc":  "2026-12-27T12:57:09Z",
+                                                         "scan_started_utc":  "2026-12-27T12:57:05Z",
                                                          "engine_version":  "1.1.26110.10",
-                                                         "signature_version":  "1.467.173.0",
+                                                         "signature_version":  "1.467.197.0",
                                                          "exit_code":  0
                                                      },
                                              "zip":  {
-                                                         "filename":  "ESP32-Coder-1.1.25.zip",
-                                                         "sha256":  "98c0f7524f1c425a5e36e3970cbeb41f5c8eae24f1e8253b98cfe2f32fc17e17",
+                                                         "filename":  "ESP32-Coder-1.1.26.zip",
+                                                         "sha256":  "13c78d5353306a078958c27486a5e73fc864b14ad4605ed9e91361e6b46b5954",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-25T21:22:31Z",
-                                                         "scan_started_utc":  "2026-12-25T21:22:27Z",
+                                                         "scan_utc":  "2026-12-27T12:57:21Z",
+                                                         "scan_started_utc":  "2026-12-27T12:57:16Z",
                                                          "engine_version":  "1.1.26110.10",
-                                                         "signature_version":  "1.467.173.0",
+                                                         "signature_version":  "1.467.197.0",
                                                          "exit_code":  0
                                                      }
                                          }
               },
-    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.25"
+    "github_release":  "https://github.com/RAAMVZ/ESP32-Coder/releases/tag/v1.1.26"
 }
