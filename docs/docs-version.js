@@ -16,7 +16,7 @@
   };
   const render = version => nodes.forEach(el => { el.textContent = version; });
   const staticFallback = nodes.map(el => normalized(el.textContent)).find(Boolean);
-  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v1.1.26';
+  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v1.1.27';
   // The publisher-maintained config is the last confirmed version: show it at once,
   // even when GitHub API rate limits or Shields.io are unavailable.
   render(fallback);
