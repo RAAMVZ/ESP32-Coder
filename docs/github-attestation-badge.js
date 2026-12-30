@@ -19,10 +19,10 @@
       if (!report || !ar.ok) return;
       const proof = await ar.json();
       const current = window.ESP32_SITE_CONFIG && window.ESP32_SITE_CONFIG.publishedVersion;
-      if (!/^v\d+\.\d+\.\d+$/.test(current || '') || report.release_tag !== current || proof.release_tag !== current) return;
+      if (!/^v\d+\.\d+(?:\.\d+)?$/.test(current || '') || report.release_tag !== current || proof.release_tag !== current) return;
       if (!proof || proof.schema_version !== 1 ||
           proof.verified !== true ||
-          !/^v\d+\.\d+\.\d+$/.test(report.release_tag || '') ||
+          !/^v\d+\.\d+(?:\.\d+)?$/.test(report.release_tag || '') ||
           proof.release_tag !== report.release_tag ||
           report.version !== report.release_tag.slice(1) ||
           report.filename !== 'esp32coder.exe' || proof.filename !== report.filename ||
