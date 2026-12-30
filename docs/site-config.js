@@ -4,7 +4,7 @@ window.ESP32_SITE_CONFIG = Object.freeze({
   repository: 'RAAMVZ/ESP32-Coder',
   // Updated by the website publisher after a stable GitHub Release is published.
   // Offline fallback prevents a temporary GitHub API error from hiding the version.
-  publishedVersion: 'v1.1.28'
+  publishedVersion: 'v2027.1'
 });
 
 /* Resolve the displayed release version from the latest GitHub release.
@@ -15,9 +15,9 @@ window.ESP32_SITE_CONFIG = Object.freeze({
   const repo = String(cfg.repository || 'RAAMVZ/ESP32-Coder').trim();
   const valid = v => {
     const s = String(v || '').trim();
-    return /^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(s) ? (s.startsWith('v') ? s : 'v' + s) : '';
+    return /^v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.-]+)?$/.test(s) ? (s.startsWith('v') ? s : 'v' + s) : '';
   };
-  const fallback = valid(cfg.publishedVersion) || 'v1.1.27';
+  const fallback = valid(cfg.publishedVersion) || 'v2027.1';
   let memo = '';
   const get = async (url, pick) => {
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
