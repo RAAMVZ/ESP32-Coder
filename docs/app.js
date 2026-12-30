@@ -26,7 +26,7 @@
     size:'ZIP size',date:'Published',nozip:'No ZIP asset was found in this release — check its GitHub files.'
   };
   const configuredVersion=String(config.publishedVersion||'').trim();
-  const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(configuredVersion)?(configuredVersion.startsWith('v')?configuredVersion:'v'+configuredVersion):'v1.1.27';
+  const fallbackVersion=/^v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.-]+)?$/.test(configuredVersion)?(configuredVersion.startsWith('v')?configuredVersion:'v'+configuredVersion):'v2027.1';
   const root=match ? `https://github.com/${match[1]}/${match[2]}` : 'https://github.com/RAAMVZ/ESP32-Coder';
   const latestUrl=`${root}/releases/latest`;
   const releasesUrl=`${root}/releases`;
@@ -83,7 +83,7 @@
     let fallbackTag='';
     try{
       const response=await fetch(`https://img.shields.io/github/v/release/${match[1]}/${match[2]}.json?cacheBust=${Date.now()}`,{cache:'no-store'});
-      if(response.ok){const data=await response.json();const raw=String((data&&(data.value||data.message))||'').trim();if(/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(raw))fallbackTag=raw.startsWith('v')?raw:'v'+raw;}
+      if(response.ok){const data=await response.json();const raw=String((data&&(data.value||data.message))||'').trim();if(/^v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.-]+)?$/.test(raw))fallbackTag=raw.startsWith('v')?raw:'v'+raw;}
     }catch(_){}
     if(fallbackTag){
       if(elements.version)elements.version.textContent=fallbackTag;
