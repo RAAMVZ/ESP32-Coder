@@ -37,7 +37,7 @@
   async function resolvePublishedVersion() {
     const config = auditConfig();
     const configured = config && typeof config.publishedVersion === 'string' ? config.publishedVersion.trim() : '';
-    if (/^v\d+\.\d+\.\d+$/.test(configured)) return configured;
+    if (/^v\d+\.\d+(?:\.\d+)?$/.test(configured)) return configured;
     const repository = repositoryName(config);
     if (!repository) return '';
     try {
@@ -47,13 +47,13 @@
       if (!response.ok) return '';
       const release = await response.json();
       const tag = String(release && release.tag_name || '').trim();
-      return /^v\d+\.\d+\.\d+$/.test(tag) ? tag : '';
+      return /^v\d+\.\d+(?:\.\d+)?$/.test(tag) ? tag : '';
     } catch (_) { return ''; }
   }
 
   async function loadReport() {
     const current = await resolvePublishedVersion();
-    if (!/^v\d+\.\d+\.\d+$/.test(current || '')) return null;
+    if (!/^v\d+\.\d+(?:\.\d+)?$/.test(current || '')) return null;
     const config = auditConfig();
     const repository = repositoryName(config);
     const localProtocol = typeof location !== 'undefined' && location.protocol ? location.protocol : 'https:';
@@ -134,7 +134,7 @@
     };
     const config = window.ESP32_SITE_CONFIG || window.AVR_SITE_CONFIG || null;
     const current = config && typeof config.publishedVersion === 'string' ? config.publishedVersion : '';
-    if (!/^v\d+\.\d+\.\d+$/.test(current)) {
+    if (!/^v\d+\.\d+(?:\.\d+)?$/.test(current)) {
       apply('none', noneLabel, baseHref, noneAria);
       return;
     }
@@ -159,7 +159,7 @@
         if (!response.ok) return '';
         const release = await response.json();
         const tag = String(release && release.tag_name || '').trim();
-        return /^v\d+\.\d+\.\d+$/.test(tag) ? tag : '';
+        return /^v\d+\.\d+(?:\.\d+)?$/.test(tag) ? tag : '';
       } catch (_) { return ''; }
     };
     const [latest, codex, deepseek] = await Promise.all([
