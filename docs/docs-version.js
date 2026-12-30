@@ -9,14 +9,14 @@
   const nodes = [...document.querySelectorAll('[data-doc-version]')];
   if (!nodes.length) return;
   const settings = window.ESP32_SITE_CONFIG || {};
-  const validVersion = /^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/;
+  const validVersion = /^v?\d+\.\d+(?:\.\d+)?(?:[-+][\w.-]+)?$/;
   const normalized = v => {
     const s = String(v || '').trim();
     return validVersion.test(s) ? (s.startsWith('v') ? s : 'v' + s) : null;
   };
   const render = version => nodes.forEach(el => { el.textContent = version; });
   const staticFallback = nodes.map(el => normalized(el.textContent)).find(Boolean);
-  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v1.1.27';
+  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v2027.1';
   // The publisher-maintained config is the last confirmed version: show it at once,
   // even when GitHub API rate limits or Shields.io are unavailable.
   render(fallback);
