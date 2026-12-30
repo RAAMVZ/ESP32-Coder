@@ -22,7 +22,7 @@
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="x-default" rel="alternate"/>
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
 <link href="style.css?v=site-fixes-1" rel="stylesheet"/>
-<script defer src="site-config.js?v=v1.1.28"></script><script defer src="docs-version.js?v=version-fix-1"></script><script defer src="download-zip.js?v=version-fix-1"></script>
+<script defer src="site-config.js?v=v2027.1"></script><script defer src="docs-version.js?v=version-fix-1"></script><script defer src="download-zip.js?v=version-fix-1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://raamvz.github.io/ESP32-Coder/ru.html"}, {"@type": "ListItem", "position": 2, "name": "Документация", "item": "https://raamvz.github.io/ESP32-Coder/docs-ru.html"}]}</script>
 </head><body id="top">
 <div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
@@ -34,7 +34,7 @@
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Документы</span></div>
-<div class="eyebrow">РУКОВОДСТВО / ESP32 CODER <span class="wver" data-doc-version>v1.1.27</span></div>
+<div class="eyebrow">РУКОВОДСТВО / ESP32 CODER <span class="wver" data-doc-version>v2027.1</span></div>
 <h1>Начните работать <em>без лишних настроек</em></h1>
 <p>Установка, первый запуск и три режима: Arduino C++, MicroPython (beta) и Rust (beta). Импорт Arduino IDE и PlatformIO — только для Arduino C++.</p>
 <nav aria-label="Документация по режимам программирования" class="docs-mode-nav">
@@ -48,7 +48,8 @@
 <div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Библиотеки проекта</a><a href="#build-upload">07 · Сборка и прошивка</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">MicroPython (beta)</div><a href="#micropython">08 · Первый проект MicroPython (beta)</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust (beta) на ESP32</a></div>
-<div class="docs-nav-group"><div class="docs-nav-mode">Справка</div><a href="#troubleshooting">10 · Частые вопросы</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">ИИ</div><a href="#ai-tools">10 · Инструменты ИИ</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Справка</div><a href="#troubleshooting">11 · Частые вопросы</a></div>
 </aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / ОБЩЕЕ · УСТАНОВКА</div><h2>Установка — в отдельную папку</h2>
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>ESP32 Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
@@ -198,12 +199,21 @@ for step in range(1, 4):
 <p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust (beta)</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
 <p class="docs-muted">Режим Rust помечен как beta: проверяйте сборку и работу прошивки на своей плате.</p>
 </section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СПРАВКА · ЧАСТЫЕ ВОПРОСЫ</div><h2>Если что-то не получается</h2>
+<section class="docs-section" id="ai-tools"><div class="docs-step">10 / ИНСТРУМЕНТЫ ИИ</div><h2>Подготовка файлов проекта для нейросетей</h2>
+<p>Кнопка <strong>ИИ</strong> на панели вкладок (значок мозга рядом с кнопкой добавления файла) открывает меню инструментов для работы с ChatGPT, Claude, DeepSeek, АлисойAI, ГигаЧат и другими нейросетями. Кнопка доступна только при открытом проекте.</p>
+<ul>
+<li><strong>Создать общий txt-файл из файлов проекта и скопировать в буфер</strong> — отметьте нужные файлы в списке проекта, после чего приложение создаст в папке проекта файл <code>ALL_PROJECTFILES_AI.txt</code> из выбранных файлов и скопирует сам файл в буфер обмена. Вставьте его в Проводник или прикрепите к сообщению в нейросети.</li>
+<li><strong>Скопировать все файлы проекта в буфер</strong> — помещает выбранные файлы проекта в буфер обмена как реальные файлы (не текст). Их можно вставить через <code>Ctrl</code>+<code>V</code> в Проводник или прикрепить к запросу.</li>
+<li><strong>Выбор файлов</strong> — используйте флажки или выделяйте строки мышью; поддерживаются <code>Ctrl</code>, <code>Shift</code> и групповое выделение. Переключатель в строке применяет выбор к выделенной группе, а три пустые строки отделяют содержимое файлов в общем экспорте.</li>
+</ul>
+<p>Файл <code>ALL_PROJECTFILES_AI.txt</code> защищён от переименования и удаления через дерево проекта. Подготовка выполняется локально: исходники не отправляются в интернет автоматически — вы сами выбираете, куда вставить файл или вложение.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">11 / СПРАВКА · ЧАСТЫЕ ВОПРОСЫ</div><h2>Если что-то не получается</h2>
 <details><summary>Нет SDK или toolchain</summary><p>Выберите нужную плату и откройте «Компоненты». Дождитесь установки для соответствующего семейства ESP32 и повторите сборку.</p></details>
 <details><summary>Импорт не видит .ino или platformio.ini</summary><p>Выбирайте корневую папку: для Arduino — каталог с главным .ino, для PlatformIO — каталог с platformio.ini.</p></details>
 <details><summary>Нет COM-порта</summary><p>Проверьте USB-кабель, драйвер USB-UART и не занят ли порт другим монитором. После подключения обновите список портов.</p></details>
 <details><summary>Не сохраняются проекты или кэш</summary><p>Убедитесь, что программа распакована и запущена из отдельной папки, доступной для записи, а не из ZIP или временной папки.</p></details>
-</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">Документация · ESP32 Coder <span class="wver" data-doc-version>v1.1.27</span></p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="ru.html#articles">Статьи</a><a href="#top">Наверх ↑</a></div></div></footer>
+</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">Документация · ESP32 Coder <span class="wver" data-doc-version>v2027.1</span></p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="ru.html#articles">Статьи</a><a href="#top">Наверх ↑</a></div></div></footer>
 <span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
 <script defer src="visit-counter.js?v=abacus1"></script>
 </body></html>
