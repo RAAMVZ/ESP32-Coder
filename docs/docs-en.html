@@ -39,7 +39,7 @@
 <link href="https://raamvz.github.io/ESP32-Coder/docs-en.html" hreflang="x-default" rel="alternate"/>
 <link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
 <link href="style.css?v=site-fixes-1" rel="stylesheet"/>
-<script defer src="site-config.js?v=v1.1.28"></script><script defer src="docs-version.js?v=version-fix-1"></script><script defer src="download-zip.js?v=version-fix-1"></script>
+<script defer src="site-config.js?v=v2027.1.0"></script><script defer src="docs-version.js?v=version-fix-1"></script><script defer src="download-zip.js?v=version-fix-1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://raamvz.github.io/ESP32-Coder/en.html"}, {"@type": "ListItem", "position": 2, "name": "Documentation", "item": "https://raamvz.github.io/ESP32-Coder/docs-en.html"}]}</script>
 </head><body id="top">
 <div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
@@ -51,7 +51,7 @@
 </div></header>
 <main class="docs-page"><section class="container docs-hero">
 <div class="docs-breadcrumb"><a href="en.html">Home</a><span>/</span><span>Docs</span></div>
-<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v1.1.27</span></div>
+<div class="eyebrow">GUIDE / ESP32 CODER <span class="wver" data-doc-version>v2027.1</span></div>
 <h1>Get started <em>without a complex setup</em></h1>
 <p>Installation, first launch and three modes: Arduino C++, MicroPython (beta) and Rust (beta). Arduino IDE and PlatformIO import is available only for Arduino C++.</p>
 <nav aria-label="Documentation by programming mode" class="docs-mode-nav">
@@ -65,7 +65,8 @@
 <div class="docs-nav-group"><div class="docs-nav-mode">Arduino C++</div><a href="#coder-project">03 · Native project</a><a href="#arduino">04 · Arduino IDE import</a><a href="#platformio">05 · PlatformIO import</a><a href="#libraries-doc">06 · Project libraries</a><a href="#build-upload">07 · Build &amp; flash</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">MicroPython (beta)</div><a href="#micropython">08 · First MicroPython (beta) project</a></div>
 <div class="docs-nav-group"><div class="docs-nav-mode">Rust (beta)</div><a href="#rust">09 · Rust (beta) on ESP32</a></div>
-<div class="docs-nav-group"><div class="docs-nav-mode">Reference</div><a href="#troubleshooting">10 · Troubleshooting</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">AI</div><a href="#ai-tools">10 · AI tools</a></div>
+<div class="docs-nav-group"><div class="docs-nav-mode">Reference</div><a href="#troubleshooting">11 · Troubleshooting</a></div>
 </aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / GENERAL · INSTALLATION</div><h2>Run from a dedicated folder</h2>
 <div class="docs-notice"><strong>We recommend downloading the ZIP archive containing the <code>ESP32 Coder</code> folder.</strong> On the <a href="https://github.com/RAAMVZ/ESP32-Coder/releases/latest">latest GitHub release page</a>, choose the ZIP file. The separate <code>.exe</code> release asset is intended for automatic updates. Never run the app directly from the archive or a temporary directory: components, caches, projects, and settings need a permanent writable folder.</div>
@@ -215,12 +216,21 @@ for step in range(1, 4):
 <p>In the <strong>Library Manager</strong>, open the <strong>Rust (beta)</strong> tab to see <code>Cargo.toml</code> dependencies, search GitHub for Rust crates and add dependencies to <code>Cargo.toml</code>.</p>
 <p class="docs-muted">Rust mode is beta: verify builds and firmware behavior on your own board.</p>
 </section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / REFERENCE · TROUBLESHOOTING</div><h2>Common questions</h2>
+<section class="docs-section" id="ai-tools"><div class="docs-step">10 / AI TOOLS</div><h2>Preparing project files for neural networks</h2>
+<p>The <strong>AI</strong> button in the tab strip (the brain icon next to the add-file button) opens the tools menu for ChatGPT, Claude, DeepSeek and other neural networks. The button is available only while a project is open.</p>
+<ul>
+<li><strong>Create a common txt file from project files and copy to clipboard</strong> — tick the required files in the project list; the app creates <code>ALL_PROJECTFILES_AI.txt</code> in the project folder from the selected files and copies the file itself to the clipboard. Paste it into File Explorer or attach it to a chat message.</li>
+<li><strong>Copy all project files to clipboard</strong> — places the selected project files on the clipboard as real files (not text). Paste them with <code>Ctrl</code>+<code>V</code> into File Explorer or attach them to a request.</li>
+<li><strong>File selection</strong> — use checkboxes or select rows with the mouse; <code>Ctrl</code>, <code>Shift</code> and group selection are supported. The row switch applies the selection to the selected group, and three blank lines separate file contents in the common export.</li>
+</ul>
+<p><code>ALL_PROJECTFILES_AI.txt</code> is protected from renaming and deletion through the project tree. Preparation is local: sources are never sent to the internet automatically — you decide where to paste the file or attachment.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">11 / REFERENCE · TROUBLESHOOTING</div><h2>Common questions</h2>
 <details><summary>SDK or toolchain missing</summary><p>Select your target board and open Components. Install the correct package for that ESP32 family, then retry the build.</p></details>
 <details><summary>Importer cannot find .ino or platformio.ini</summary><p>Select the project root: a folder containing the main .ino for Arduino IDE or platformio.ini for PlatformIO.</p></details>
 <details><summary>COM port missing</summary><p>Check the USB cable, USB-UART driver and whether another serial monitor has claimed the port. Refresh the port list.</p></details>
 <details><summary>Projects or cache do not persist</summary><p>Run the unpacked application from a dedicated writable folder, never from the ZIP or a temporary archive directory.</p></details>
-</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v1.1.27</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
+</section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="ESP32 Coder" class="footer-brand-logo" height="512" src="assets/ESP32Coder.png?v=117-cutout" width="512"/></a><div class="footer-copy"><p>ESP32 Coder — a focused workspace for ESP32 development</p><p class="docs-footer-meta">Documentation · ESP32 Coder <span class="wver" data-doc-version>v2027.1</span></p></div><div class="footer-links"><a href="en.html">Home</a><a href="#top">Back to top ↑</a></div></div></footer>
 <span id="site-total-visits" class="site-total-visits" data-counter-locale="en" aria-label="Total site visits"></span>
 <script defer src="visit-counter.js?v=abacus1"></script>
 </body></html>
