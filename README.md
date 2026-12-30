@@ -20,7 +20,7 @@ No VS Code or plugins required.
 
 <br>
 
-<img src="docs/assets/interface-light-en-coder-css.png?v=shots-26-12" width="900" alt="ESP32 Coder main window in the light theme: project tree, code editor and build output" />
+<img src="docs/assets/interface-light-en-coder-css.png?v=shots-2027-1" width="900" alt="ESP32 Coder main window in the light theme: project tree, code editor and build output" />
 
 </div>
 
@@ -55,8 +55,8 @@ Want to try it right away? Grab a sample project:
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/serial-en-coder-css.png?v=shots-26-12" alt="Serial Monitor" /><br><b>Serial Monitor</b></td>
-    <td align="center"><img src="docs/assets/plotter-en-coder-css.png?v=shots-26-12" alt="Plotter" /><br><b>Real-time Plotter</b></td>
+    <td align="center"><img src="docs/assets/serial-en-coder-css.png?v=shots-2027-1" alt="Serial Monitor" /><br><b>Serial Monitor</b></td>
+    <td align="center"><img src="docs/assets/plotter-en-coder-css.png?v=shots-2027-1" alt="Plotter" /><br><b>Real-time Plotter</b></td>
   </tr>
 </table>
 
@@ -68,6 +68,17 @@ Want to try it right away? Grab a sample project:
 - Create and open projects, browse recent projects, restore deleted items
 - Import Arduino IDE and PlatformIO projects (Arduino C++ only); work with multiple files
 - A dedicated `libs/` folder for each project's libraries
+</details>
+
+<details>
+<summary><b>MicroPython (beta)</b></summary>
+
+- Install Python, mpremote and MicroPython firmware for the selected ESP32 board
+- Create MicroPython (beta) projects with `main.py`; **Check** validates all project `.py` files, including `lib/`, and highlights errors in the editor and Output
+- Run scripts and copy files to the board via mpremote; Serial Monitor and REPL
+- Search GitHub for MicroPython libraries and install `.py`, `.mpy` and JSON files into the project `lib/` folder
+- Flash MicroPython `.bin` firmware via esptool and transfer project files with mpremote
+
 </details>
 
 <details>
