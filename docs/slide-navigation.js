@@ -91,7 +91,7 @@
     root.classList.remove('feed-wheel-mode');
     root.classList.add('feed-native-scroll');
     stages.forEach(resetSizing);
-    const desktop = finePointer.matches && innerWidth >= 1020 && innerHeight >= 590 && CSS.supports('zoom', '0.9');
+    const desktop = innerWidth >= 900 && innerHeight >= 420 && CSS.supports('zoom', '0.9');
     root.style.setProperty('--header-h', `${Math.ceil(headerHeight())}px`);
     if (!desktop) {
       inFit = false;
@@ -102,8 +102,8 @@
     stages.forEach(stage => {
       const width = stage.getBoundingClientRect().width;
       let fits = false;
-      for (let i = 0; i <= 15; i++) {
-        const scale = Math.max(.70, 1 - i * .02);
+      for (let i = 0; i <= 25; i++) {
+        const scale = Math.max(.50, 1 - i * .02);
         setSize(stage, width, height, scale);
         if (fitProbes(stage, height)) { fits = true; break; }
       }
