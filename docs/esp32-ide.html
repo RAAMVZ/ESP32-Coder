@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<script data-ru-language-guard>
+(() => {
+    const language = navigator.languages?.[0] || navigator.language || '';
+    if (language && !/^ru(?:-|$)/i.test(language)) {
+        window.location.replace('en.html' + window.location.search + window.location.hash);
+    }
+})();
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>ESP32 IDE на русском — бесплатная среда для ESP32 | ESP32 Coder</title>
