@@ -24,7 +24,7 @@ function validPublic(d,p){
  if(!d||d.schema_version!==2||d.public_report!==true||d.audit_purpose!=='first-party-malicious-behavior'||d.status!=='completed'||
     d.provider!==p.provider||d.model!==p.model||
     d.signature_file!==p.sigName||!sha.test(d.exe_sha256||'')||!sha.test(d.zip_sha256||'')||
-    !/^\d+\.\d+\.\d+$/.test(d.version||'')||
+    !/^\d+\.\d+(?:\.\d+)?$/.test(d.version||'')||
     !Array.isArray(d.findings)||!d.coverage||!d.review||
     !Number.isInteger(d.coverage.reviewed_chunks)||!Number.isInteger(d.coverage.planned_chunks)||
     d.coverage.reviewed_chunks!==d.coverage.planned_chunks||d.coverage.reviewed_chunks<1||
@@ -132,7 +132,7 @@ tabs.addEventListener('click',event=>{
  const explicit=requested==='deepseek'?'deepseek':requested==='codex'?'codex':null;
  const results=await Promise.all([fetchProvider('codex'),fetchProvider('deepseek')]);
  loaded.codex=results[0];loaded.deepseek=results[1];
- const validTag=value=>typeof value==='string'&&/^v\d+\.\d+\.\d+$/.test(value.trim())?value.trim():'';
+ const validTag=value=>typeof value==='string'&&/^v\d+\.\d+(?:\.\d+)?$/.test(value.trim())?value.trim():'';
  const cfg=window.ESP32_SITE_CONFIG||window.AVR_SITE_CONFIG||{};
  const configured=validTag(cfg&&cfg.publishedVersion?String(cfg.publishedVersion):'');
  const hasMatch=tag=>!!tag&&Object.keys(providers).some(k=>loaded[k]&&typeof loaded[k]==='object'&&loaded[k].release_tag===tag);
