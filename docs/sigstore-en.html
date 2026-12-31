@@ -30,7 +30,7 @@ function link(label,url){if(!/^https:\/\//.test(url))return;const a=document.cre
 // A verified manifest from an older release is NOT proof for the latest release.
 const sigstoreCfg=window.ESP32_SITE_CONFIG||window.AVR_SITE_CONFIG||{};
 let current=typeof sigstoreCfg.publishedVersion==='string'?sigstoreCfg.publishedVersion.trim():'';
-if(!/^v\d+\.\d+\.\d+$/.test(current)){
+if(!/^v\d+\.\d+(?:\.\d+)?$/.test(current)){
  const sigstoreRepo=typeof sigstoreCfg.repository==='string'&&/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(sigstoreCfg.repository)?sigstoreCfg.repository:'';
  if(sigstoreRepo){
   try{
@@ -38,12 +38,12 @@ if(!/^v\d+\.\d+\.\d+$/.test(current)){
    if(latestResponse.ok){
     const latestRelease=await latestResponse.json();
     const latestTag=String(latestRelease&&latestRelease.tag_name||'').trim();
-    if(/^v\d+\.\d+\.\d+$/.test(latestTag))current=latestTag;
+    if(/^v\d+\.\d+(?:\.\d+)?$/.test(latestTag))current=latestTag;
    }
   }catch(_){}
  }
 }
-const expectedTag=/^v\d+\.\d+\.\d+$/.test(current||'')?current:null;
+const expectedTag=/^v\d+\.\d+(?:\.\d+)?$/.test(current||'')?current:null;
 const noCurrent='No verified Sigstore evidence for the current release is published on this site yet.';
 try{const responses=await Promise.all([fetch('security/latest.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/attestation.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/ai-latest.json?cacheBust='+Date.now(),{cache:'no-store'}),fetch('security/deepseek-latest.json?cacheBust='+Date.now(),{cache:'no-store'})]);if(!responses[0].ok||!responses[1].ok)throw Error(noCurrent);const [release,a]=await Promise.all(responses.slice(0,2).map(x=>x.json()));
 const audits=await Promise.all(responses.slice(2).map(x=>x.ok?x.json():null));
@@ -51,7 +51,7 @@ if(!expectedTag||release.release_tag!==expectedTag||a.release_tag!==expectedTag)
 for(const audit of audits){if(audit&&audit.schema_version===2&&audit.status==='completed'&&
    (audit.provider==='OpenAI Codex CLI'||audit.provider==='DeepSeek API')&&audit.release_tag===expectedTag&&
    (audit.exe_sha256!==release.sha256||audit.zip_sha256!==release.zip_sha256))throw Error(noCurrent+' '+expectedTag);}
-if(!a||!release||a.schema_version!==1||a.verified!==true||release.release_tag!==a.release_tag||!/^v\d+\.\d+\.\d+$/.test(a.release_tag||'')||a.filename!=='esp32coder.exe'||release.filename!==a.filename||!sha.test(a.sha256)||!sha.test(a.zip_sha256)||a.sha256!==release.sha256||a.zip_sha256!==release.zip_sha256||a.github_release!==root+'/releases/tag/'+a.release_tag||a.github_release!==release.github_release||a.workflow!=='RAAMVZ/ESP32-Coder/.github/workflows/esp32-coder-release-attestation.yml'||a.bundle_url!==root+'/releases/download/'+a.release_tag+'/ESP32-Coder-'+a.release_tag+'.sigstore.json'||!/^https:\/\/github\.com\/RAAMVZ\/ESP32-Coder\/actions\/runs\/\d+$/.test(a.workflow_run_url))throw Error('Attestation manifest does not match the release assets');
+if(!a||!release||a.schema_version!==1||a.verified!==true||release.release_tag!==a.release_tag||!/^v\d+\.\d+(?:\.\d+)?$/.test(a.release_tag||'')||a.filename!=='esp32coder.exe'||release.filename!==a.filename||!sha.test(a.sha256)||!sha.test(a.zip_sha256)||a.sha256!==release.sha256||a.zip_sha256!==release.zip_sha256||a.github_release!==root+'/releases/tag/'+a.release_tag||a.github_release!==release.github_release||a.workflow!=='RAAMVZ/ESP32-Coder/.github/workflows/esp32-coder-release-attestation.yml'||a.bundle_url!==root+'/releases/download/'+a.release_tag+'/ESP32-Coder-'+a.release_tag+'.sigstore.json'||!/^https:\/\/github\.com\/RAAMVZ\/ESP32-Coder\/actions\/runs\/\d+$/.test(a.workflow_run_url))throw Error('Attestation manifest does not match the release assets');
 if(release.audit_session_utc&&a.audit_session_utc!==release.audit_session_utc)throw Error('Audit session identifiers do not match');
 panel.textContent='';row('Status','Verified by the publishing workflow');row('Release',a.release_tag);if(a.audit_session_utc)row('Audit session time (UTC)',a.audit_session_utc);if(a.verification_completed_utc)row('Sigstore verification completed (UTC)',a.verification_completed_utc);row('EXE SHA-256',a.sha256,true);row('ZIP SHA-256',a.zip_sha256,true);link('Original GitHub Actions workflow run',a.workflow_run_url);link('Sigstore bundle',a.bundle_url);link('GitHub Release',a.github_release);const title=document.createElement('h2');title.textContent='Independent verification command';panel.append(title);const code=document.createElement('pre');code.textContent='gh attestation verify esp32coder.exe --repo RAAMVZ/ESP32-Coder --signer-workflow RAAMVZ/ESP32-Coder/.github/workflows/esp32-coder-release-attestation.yml';panel.append(code);
 }catch(e){panel.textContent='Verification unavailable: '+(e?.message||'Unknown error')}
