@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<script data-ru-language-guard>
+(() => {
+    const language = navigator.languages?.[0] || navigator.language || '';
+    if (language && !/^ru(?:-|$)/i.test(language)) {
+        window.location.replace('security-en.html' + window.location.search + window.location.hash);
+    }
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
